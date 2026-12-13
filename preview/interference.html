@@ -665,6 +665,46 @@ function quiz(){
   });
 }
 
+
+/* ==========================================================================
+   Μικρή προβολή της ταλάντωσης του Σ μέσα στην κάτοψη
+   Ο φελλός στο Σ ανεβοκατεβαίνει με y(t) και αφήνει ίχνος των δύο τελευταίων
+   περιόδων. Χρησιμοποιεί μόνο τις συναρτήσεις wave()/distances() του εργαστηρίου.
+   ========================================================================== */
+function buildInset(){
+  const sc=$id('scene');if(!sc)return;
+  const lab=document.createElement('label');lab.className='toggle';
+  lab.innerHTML='<input id="slInsetOn" type="checkbox" checked> Μικρή προβολή ταλάντωσης του Σ';
+  const g=$id('waterGrid')?.closest('label');if(g){g.before(lab,document.createElement('br'))}
+  $id('slInsetOn').onchange=()=>{sc.querySelector('#slInset')?.remove();draw()};
+  const draw=()=>{
+    if(sc.querySelector('#slInset')||!$id('slInsetOn')?.checked)return;
+    const vb=sc.viewBox.baseVal,z=vb.width/640,X0=vb.x+10*z,Y0=vb.y+10*z,W=170*z,H=96*z;
+    const [r1,r2]=distances(),tA=Math.min(r1,r2)/s.u,tB=Math.max(r1,r2)/s.u,hidden=$id('hide').checked;
+    const y=t=>wave(r1,t)+wave(r2,t),amax=2*s.A||1,win=Math.min(2/s.f,20);
+    const cx=X0+W-26*z,mid=Y0+H/2+6*z,sy=v=>mid-(v/amax)*(H/2-16*z),gx0=X0+8*z,gx1=cx-14*z;
+    const phase=s.t<tA?'ηρεμία':s.t<tB?'ένα κύμα':'συμβολή';
+    let h=`<g id="slInset" pointer-events="none"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="${8*z}" fill="#0a1323" fill-opacity=".9" stroke="#61758e" stroke-width="${z}"/>`+
+      `<text x="${X0+8*z}" y="${Y0+14*z}" fill="#ffd477" font-size="${11*z}" font-weight="700">Σ · ${phase}</text>`+
+      `<line x1="${gx0}" y1="${mid}" x2="${cx+12*z}" y2="${mid}" stroke="#61758e" stroke-width="${z}" stroke-dasharray="${2*z} ${3*z}"/>`;
+    if(!hidden){
+      const t0=Math.max(0,s.t-win);let p='';
+      for(let i=0;i<=90;i++){const t=t0+(s.t-t0)*i/90,x=gx1-(s.t-t)/win*(gx1-gx0);p+=(i?'L':'M')+x.toFixed(2)+' '+sy(y(t)).toFixed(2)+' '}
+      const v=y(s.t);
+      h+=`<path d="${p}" fill="none" stroke="#ffd477" stroke-width="${1.6*z}"/>`+
+        `<line x1="${cx}" y1="${Y0+20*z}" x2="${cx}" y2="${Y0+H-6*z}" stroke="#a8bad1" stroke-width="${z}"/>`+
+        `<line x1="${gx1}" y1="${sy(v)}" x2="${cx}" y2="${sy(v)}" stroke="#ffd477" stroke-width="${z}" stroke-dasharray="${2*z} ${2*z}"/>`+
+        `<circle cx="${cx}" cy="${sy(v)}" r="${5*z}" fill="#ffd477"/>`+
+        `<text x="${X0+W-6*z}" y="${Y0+14*z}" fill="#a8bad1" font-size="${10*z}" text-anchor="end">y = ${fmt(v)} cm</text>`;
+    }else h+=`<text x="${X0+W/2}" y="${mid+4*z}" fill="#a8bad1" font-size="${10*z}" text-anchor="middle">απόκρυψη αποτελεσμάτων</text>`;
+    sc.insertAdjacentHTML('beforeend',h+'</g>');
+    if(SL.isLight())SL.remap(sc.querySelector('#slInset'));
+  };
+  new MutationObserver(draw).observe(sc,{childList:true});
+  new MutationObserver(()=>{sc.querySelector('#slInset')?.remove();draw()}).observe(sc,{attributes:true,attributeFilter:['viewBox']});
+  draw();
+}
+
 window.SL_LAB={
   scenes:['scene','graph','sumGraph','sumVectors','ampGraph','axisScene','axisGraph'],
   tabs:'#studyNav',
@@ -673,7 +713,7 @@ window.SL_LAB={
   teacherToolbar,teacherBuilt,
   init(){
     $id('waterTab')?.parentElement.classList.add('sl-modebar');
-    wrapMore();buildSticky();quiz();
+    wrapMore();buildSticky();quiz();buildInset();
   }
 };
 })();
