@@ -32,3 +32,6 @@ label.toggle:has(#waterMid),label[for=waterRatio],#waterRatio,label.toggle:has(#
 #dPrompt{color:var(--white);font-size:17px;line-height:1.6}
 #dPrompt .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange);border-radius:6px;background:color-mix(in srgb,var(--sl-orange) 8%,transparent);font-weight:650}
 #dExplanation{color:var(--white);font-size:16px;line-height:1.6}
+
+/* Η διάταξη «Αρχή της επαλληλίας» αφαιρέθηκε (απόφαση διδάσκοντα 13/12/2026) */
+#sumTab,#sumPanel,#teacherMode option[value=sum]{display:none!important}

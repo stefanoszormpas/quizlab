@@ -9,7 +9,7 @@
 const $id=id=>document.getElementById(id);
 if(typeof render!=='function'||typeof teacherBuild!=='function'||typeof quizRender!=='function')return;
 
-const MODES={water:'Υγρό',sum:'Επαλληλία',axis:'Ευθεία πηγών'};
+const MODES={water:'Επιφάνεια υγρού',axis:'Ευθεία πηγών'};   // η «Επαλληλία» αφαιρέθηκε
 /* σύντομες ετικέτες προβολών για τη λεπτή εργαλειοθήκη */
 const VIEW_SHORT={scene:'Κάτοψη',graph:'y–t',sumGraph:'y–t',sumVectors:'Διανύσματα',ampGraph:'A′–Δr',axisScene:'Ευθεία',axisGraph:'A′–x'};
 /* Κουμπιά κίνησης ανά διάταξη: [id πρωτοτύπου, ετικέτα (null = ίδια με το πρωτότυπο)] */
