@@ -1,0 +1,203 @@
+/* ==========================================================================
+   STEM LAB — κοινό κέλυφος (shell) · έκδοση 1 (πρότυπο: πιλοτικό LorentzLab, 13/12/2026)
+   Ύφος νεο επικεντρο (Σωστό-Λάθος): λευκό, σκούρο μπλε #062a5e, πορτοκαλί #ff7a00.
+   Δεν αγγίζει τη φυσική. Φορτώνεται μετά το αρχικό CSS του εργαστηρίου.
+   ========================================================================== */
+:root{--sl-navy:#062a5e;--sl-orange:#ff7a00;--sl-orange-text:#b85400;--sl-ink:#1b2433;--sl-mut:#5f6b7d;--sl-line:#d8dfeb;--sl-bg:#eef2f8;--sl-bar-h:62px}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+
+/* ---------- Μπάρα κορυφής ---------- */
+.sl-bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--sl-orange);box-shadow:0 2px 10px rgba(6,42,94,.08)}
+.sl-bar-in{max-width:1200px;margin:0 auto;padding:6px 24px;display:flex;align-items:center;gap:14px;min-height:var(--sl-bar-h)}
+.sl-bar-title{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.sl-bar-title a{color:var(--sl-navy);font-size:13px;font-weight:600;text-decoration:none;opacity:.8}
+.sl-bar-title a:hover{text-decoration:underline;opacity:1}
+.sl-bar-title b{color:var(--sl-navy);font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-bar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.sl-bar img{height:46px;width:auto;display:block}
+.sl-bar button{background:#fff;color:var(--sl-navy);border:1px solid #b9c6dc;border-radius:10px;padding:7px 12px;font-weight:650;font-size:14px;min-height:40px}
+.sl-bar button:hover{background:#f1f5fb}
+.sl-bar .sl-teach-btn{background:var(--sl-navy);color:#fff;border-color:var(--sl-navy)}
+.sl-bar .sl-teach-btn:hover{background:#0b3b80}
+main>header .appbrand{display:none!important}
+main{padding-top:18px}
+
+/* ---------- Χειριστήρια ---------- */
+.sl-more{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sl-more>summary{cursor:pointer;font-weight:700;padding:4px 0}
+.sl-more[open]>summary{margin-bottom:6px}
+.sl-playbar{display:none}
+button:disabled{opacity:.45;cursor:default}
+
+/* ---------- Κινητό ---------- */
+@media (max-width:760px){
+  :root{--sl-bar-h:52px}
+  .sl-bar-in{padding:4px 12px;gap:8px}
+  .sl-bar img{height:36px}
+  .sl-bar-title a{font-size:14px;font-weight:700}.sl-bar-title a span,.sl-bar-title b,#slTheme span{display:none}
+  #slTheme{min-width:44px;font-size:18px;padding:4px 10px}
+  .sl-bar .sl-teach-btn{display:none!important}
+  main{padding:10px 10px calc(84px + env(safe-area-inset-bottom))}
+  main>header{margin-bottom:10px}
+  main>header h1{font-size:24px}
+  /* κάτω μπάρα καρτελών */
+  .sl-tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;margin:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--sl-line);box-shadow:0 -4px 16px rgba(6,42,94,.10)}
+  .sl-tabs button{border:0;border-radius:10px;min-height:48px;font-size:15px;background:transparent;color:var(--sl-navy)}
+  .sl-tabs button.active{background:var(--sl-navy);color:#fff}
+  /* η σκηνή μένει πάνω όσο κυλάς τα χειριστήρια */
+  .sl-sticky{position:sticky;top:calc(var(--sl-bar-h) + 3px);z-index:20;margin:0 -10px 10px;padding:6px 10px 8px;background:var(--bg);box-shadow:0 6px 14px rgba(6,42,94,.10)}
+  .sl-sticky .stage svg{min-height:0;max-height:38vh}
+  .sl-playbar{display:flex;gap:6px;margin-top:6px}
+  .sl-playbar button{flex:1;min-height:44px;font-weight:700;padding:6px}
+  .sl-modebar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .sl-modebar button{white-space:nowrap}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teacher-open .sl-tabs{display:none!important}
+}
+
+/* ==========================================================================
+   ΛΕΥΚΟ ΘΕΜΑ (προεπιλογή)
+   ========================================================================== */
+html.sl-light{color-scheme:light}
+html.sl-light body{--bg:var(--sl-bg);--panel:#fff;--line:var(--sl-line);--muted:var(--sl-mut);--cyan:var(--sl-navy);--gold:var(--sl-orange-text);--white:var(--sl-ink);background:var(--sl-bg);color:var(--sl-ink)}
+html.sl-light main>header h1{color:var(--sl-navy)}
+html.sl-light button{background:#fff;color:var(--sl-navy);border:1px solid #b9c6dc}
+html.sl-light button:hover{background:#f1f5fb}
+html.sl-light button.active,html.sl-light button.primary{background:var(--sl-navy);color:#fff;border-color:var(--sl-navy)}
+html.sl-light button:focus-visible,html.sl-light input:focus-visible{outline:3px solid var(--sl-orange)}
+html.sl-light .card{background:#fff;border:1px solid var(--sl-line);border-top:4px solid var(--sl-orange);border-radius:18px;box-shadow:0 8px 28px rgba(6,42,94,.10)}
+html.sl-light .stage{background:#fff;border-color:var(--sl-line)}
+html.sl-light select{background:#fff;color:var(--sl-ink);border-color:#b9c6dc}
+html.sl-light input[type=range],html.sl-light input[type=checkbox]{accent-color:var(--sl-navy)}
+html.sl-light input[type=text]{background:#fff;color:var(--sl-ink);border-color:#b9c6dc}
+html.sl-light .metric{background:#fff;border-color:var(--sl-line)}
+html.sl-light .metric strong{color:var(--sl-navy)}
+html.sl-light .metric:last-child{border-color:var(--sl-orange)}
+html.sl-light .bar{background:#e3e9f2}
+html.sl-light .answers .correct{background:#e6f5ec;border-color:#1a7f45}
+html.sl-light .answers .wrong{background:#fdeceb;border-color:#b3261e}
+html.sl-light .feedback{background:#eaf0fa}
+html.sl-light .activity details{background:#f6f8fc}
+html.sl-light .activity summary{color:var(--sl-orange-text)}
+html.sl-light .flashface{background:#fff;border-color:#b9c6dc;color:var(--sl-ink)}
+html.sl-light .flashface.flipped{background:#eaf0fa;border-color:var(--sl-navy)}
+html.sl-light .flashbar{background:#d3dcea}
+html.sl-light .flashbar div{background:linear-gradient(90deg,var(--sl-navy),var(--sl-orange))}
+html.sl-light .sl-more{background:#f8fafd}
+html.sl-light .status{color:var(--sl-navy)}
+
+/* ---------- ΣΚΟΥΡΟ ΘΕΜΑ: μόνο η μπάρα ---------- */
+html.sl-dark .sl-bar{background:#0f1c30;border-bottom-color:var(--sl-orange)}
+html.sl-dark .sl-bar-title a,html.sl-dark .sl-bar-title b{color:#f3f7ff}
+html.sl-dark .sl-bar button{background:#243853;color:#f3f7ff;border-color:#45607e}
+html.sl-dark .sl-bar .sl-teach-btn{background:#62e4d3;color:#092620;border-color:#62e4d3}
+html.sl-dark .sl-bar .sl-logo{background:#fff;border-radius:8px;padding:2px 6px}
+@media (max-width:760px){html.sl-dark .sl-tabs{background:#0f1c30;border-top-color:#2b405b}html.sl-dark .sl-tabs button{color:#f3f7ff}html.sl-dark .sl-tabs button.active{background:#62e4d3;color:#092620}}
+
+/* ==========================================================================
+   TEACHER MODE — ολόκληρη η οθόνη πίνακας, Wacom Safe
+   ========================================================================== */
+.teacher-panel.sl-teacher{padding:0;gap:0;overflow:hidden;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+.sl-teacher>header{display:none!important}
+.sl-teacher .teacher-main{display:block;position:relative;flex:1;min-height:0;overflow:clip}
+.sl-teacher .teacher-visual{position:absolute;inset:0;display:flex;flex-direction:column;gap:0}
+.sl-teacher .teacher-tools{flex:none;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:4px 6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sl-teacher .teacher-tools button{min-height:38px;padding:4px 8px;font-size:13.5px;border-radius:8px;white-space:nowrap}
+.sl-teacher .sl-grp{display:flex;align-items:center;gap:3px;padding-right:6px;margin-right:2px;border-right:1px solid var(--line)}
+.sl-teacher .sl-grp:empty{display:none}
+.sl-teacher .sl-grp:last-child{border-right:0}
+.sl-teacher .sl-spacer{flex:1}
+.sl-teacher #teacherColor,.sl-teacher #teacherWidth{display:none}
+.sl-teacher .teacher-colors{display:flex;gap:3px}
+.sl-teacher .teacher-colors button{width:30px;height:30px;min-height:30px!important;padding:0!important;border-radius:50%!important;font-size:0!important;border:2px solid #8a99ad}
+.sl-teacher .teacher-colors button.sl-on{outline:3px solid var(--sl-orange);outline-offset:1px}
+.sl-teacher .sl-w button{min-width:38px;padding:0 6px}
+.sl-teacher .sl-w i{display:block;background:currentColor;border-radius:4px;width:22px;margin:auto}
+.sl-teacher .sl-lab{font-size:12px;font-weight:700;color:var(--muted);padding:0 2px}
+.sl-teacher .teacher-stage{flex:1;height:auto;min-height:0!important;border:0;border-radius:0}
+.sl-teacher #teacherHint{position:absolute;left:12px;bottom:8px;pointer-events:none;opacity:.65;font-size:13px;margin:0}
+/* συρτάρι παραμέτρων */
+.sl-teacher .teacher-side{position:absolute;top:var(--sl-tools-h,52px);right:0;bottom:0;width:min(400px,92vw);z-index:6;overflow:auto;touch-action:pan-y;-webkit-user-select:text;user-select:text;border-radius:0;border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(0,0,0,.22);transform:translateX(105%);transition:transform .18s ease;padding:12px}
+.sl-teacher.sl-drawer-open .teacher-side{transform:none}
+.sl-teacher .sl-drawer-head{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:4px}
+.sl-teacher .sl-drawer-sec{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sl-teacher .sl-drawer-sec label{display:flex;align-items:center;gap:6px}
+/* κάρτα αποτελεσμάτων πάνω στον πίνακα — δεν εμποδίζει την πένα */
+.sl-teacher .sl-results{position:absolute;top:calc(var(--sl-tools-h,52px) + 10px);right:12px;z-index:4;width:min(360px,40vw);max-height:calc(52% - var(--sl-tools-h,52px));overflow:hidden;pointer-events:none;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px}
+.sl-teacher:not(.sl-results-on) .sl-results{display:none}
+.sl-teacher .teacher-stage svg{cursor:var(--sl-cursor,crosshair)}
+@media (prefers-reduced-motion:reduce){.sl-teacher .teacher-side{transition:none}}
+/* λευκό φόντο teacher */
+.sl-teacher.teacher-light{--panel:#ffffff;--line:#d8dfeb;--bg:#f4f6fa;--white:#1b2433;--cyan:#062a5e;--gold:#b85400;--muted:#5f6b7d}
+.sl-teacher.teacher-light .teacher-stage{background:#fff}
+.sl-teacher.teacher-light .teacher-tools{background:#fff}
+.sl-teacher.teacher-light .teacher-tools button:not(.active):not(.primary){background:#fff;color:var(--sl-navy);border-color:#b9c6dc}
+.sl-teacher.teacher-light .teacher-tools .active,.sl-teacher.teacher-light .teacher-side .primary{background:var(--sl-navy);border-color:var(--sl-navy);color:#fff}
+.sl-teacher.teacher-light .teacher-colors button{border-color:#8a99ad}
+
+/* ---------- Teacher: κάρτα παραμέτρων μέσα στο πεδίο ---------- */
+.sl-tctl{position:absolute;right:12px;bottom:12px;z-index:5;width:min(340px,40vw);max-height:46%;overflow:auto;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 6px 22px rgba(0,0,0,.18);touch-action:none}
+.sl-tctl-head{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.sl-tctl-head button{min-height:30px!important;padding:0 10px!important}
+.sl-tctl.sl-min .sl-tctl-body{display:none}
+.sl-tctl-row{padding:5px 0;border-top:1px solid var(--line)}.sl-tctl-row[hidden]{display:none}
+.sl-tctl-top{display:flex;align-items:baseline;gap:6px}
+.sl-tctl-n{font:italic 700 18px/1 "Times New Roman",serif;min-width:20px}
+.sl-tctl-top output{font-weight:800;font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sl-tctl-u{font-size:13px;color:var(--muted)}
+.sl-tctl-ctl{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:center}
+.sl-tctl-ctl.sl-nor{grid-template-columns:1fr 1fr}
+.sl-tctl-ctl button{min-height:36px!important;padding:0!important;font-size:18px!important;font-weight:800}
+.sl-tctl-ctl input{margin:0;width:100%;height:28px}
+.sl-tctl-q{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.sl-tctl-q button{flex:1;min-height:30px!important;padding:0 4px!important;font-size:13px!important}
+
+/* ---------- Τυπογραφία κειμένου (flashcards, εξάσκηση) ---------- */
+.flashface strong{font-size:clamp(19px,1.9vw,23px);font-weight:600;line-height:1.6;max-width:62ch}
+.math-inline{font-size:1.06em}
+.sl-q{font-size:clamp(19px,1.8vw,22px)!important;font-weight:600;line-height:1.6}
+.answers button{font-size:17px;line-height:1.55}
+@media (max-width:760px){.flashface strong{font-size:18px}.sl-q{font-size:18px!important}.answers button{font-size:16px}}
+
+/* ---------- Αποτελέσματα εξάσκησης ---------- */
+.sl-done .sl-hide-done{display:none!important}
+#slResults{margin-top:6px}
+.sl-score{display:flex;gap:18px;align-items:center;border:2px solid var(--cyan);border-radius:18px;padding:16px 18px}
+.sl-grade{flex:none;width:118px;height:118px;border-radius:50%;display:flex;align-items:baseline;justify-content:center;padding-top:34px;background:var(--cyan);color:#fff}
+.sl-grade b{font-size:40px;line-height:1}.sl-grade span{font-size:16px;opacity:.85;margin-left:2px}
+html.sl-dark .sl-grade{color:#092620}
+.sl-score-txt{flex:1;min-width:0}
+.sl-big{font-size:21px;font-weight:750}
+.sl-pbar{height:10px;border-radius:6px;background:#d3dcea;overflow:hidden;margin:8px 0}
+.sl-pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sl-navy),var(--sl-orange))}
+.sl-msg{font-weight:600}.sl-best{font-size:14px;color:var(--muted);margin-top:4px}
+.sl-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+@media (max-width:560px){.sl-tools button{flex:1 1 auto}}
+.sl-review{display:flex;flex-direction:column;gap:10px}
+.sl-rv{border:1px solid var(--line);border-left:5px solid #1a7f45;border-radius:12px;padding:10px 14px;line-height:1.55}
+.sl-rv.no{border-left-color:#b3261e}
+.sl-rv-q{font-weight:650}.sl-rv-q span{color:var(--muted)}
+.sl-rv-a{margin-top:4px}.sl-rv.no .sl-rv-a{color:#b3261e}.sl-rv-c{color:#1a7f45;font-weight:600}
+html.sl-dark .sl-rv.no .sl-rv-a{color:#ff9cae}html.sl-dark .sl-rv-c{color:#62e4d3}
+.sl-rv-w{margin-top:6px;font-size:15px;color:var(--muted);background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:8px;padding:6px 10px}
+.sl-rv-tag{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+@media (max-width:560px){.sl-score{flex-direction:column;text-align:center}.sl-grade{width:100px;height:100px;padding-top:28px}.sl-grade b{font-size:34px}}
+.sl-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
+.sl-pick label{font-weight:700;font-size:15px}.sl-pick select{flex:1;min-width:220px;width:auto;margin:0}
+.sl-done .sl-pick{display:none}
+.sl-h3{font-size:18px;margin:20px 0 8px;color:var(--cyan)}
+.sl-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.sl-cat,.sl-lvl{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sl-cat.weak{border:2px solid var(--sl-orange);background:color-mix(in srgb,var(--sl-orange) 7%,transparent)}
+.sl-cat-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sl-cat-top b{font-size:15px}.sl-cat-top span{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.sl-cat .sl-pbar,.sl-lvl .sl-pbar{margin:6px 0}
+.sl-cat-ref{font-size:13px;color:var(--muted)}
+.sl-cat .sl-only{margin-top:8px;font-size:14px;padding:5px 10px}
+.sl-cat-few{font-size:12px;color:var(--muted);font-style:italic}
+.sl-lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sl-advice{margin-top:14px;border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--sl-orange) 10%,transparent);border:1px solid color-mix(in srgb,var(--sl-orange) 45%,transparent)}
+.sl-advice.good{background:color-mix(in srgb,#1a7f45 10%,transparent);border-color:color-mix(in srgb,#1a7f45 40%,transparent)}
+.sl-advice ol{margin:6px 0 10px;padding-left:22px;line-height:1.6}
+.sl-acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 4px}
+.sl-acts button{text-align:left;font-weight:650}

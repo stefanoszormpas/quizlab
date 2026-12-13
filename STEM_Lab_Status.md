@@ -12,6 +12,8 @@
 | WaveLab 01 v5 | Εγκεκριμένο από τον διδάσκοντα, 18 δράσεις, 35 κάρτες, 35 ερωτήσεις. [Οδεύοντα κύματα](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/traveling.html). Ζωντανή πρόσβαση Pages επιβεβαιωμένη από τον καθηγητή 01/12/2026. |
 | WaveLab 02 v5 | Εγκεκριμένο 08/12/2026, δημοσιευμένο στο main, 3 διατάξεις, 16 δράσεις, 36 κάρτες, 36 ερωτήσεις, Teacher Mode. [Συμβολή κυμάτων](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/interference.html). Επιβεβαίωση Pages εκκρεμεί. |
 
+| WaveLab 02 — νέο κέλυφος | Preview 13/12/2026: [preview/interference.html](https://stefanoszormpas.github.io/quizlab/preview/interference.html), παράγεται με `python3 shell/build.py interference`. Αναμένει έγκριση καθηγητή και δοκιμή Wacom· η επίσημη έκδοση δεν άλλαξε. |
+
 | MassSpecLab v7 | Εγκεκριμένο 09/12/2026, δημοσιευμένο στο main. [Φασματογράφος μάζας](https://stefanoszormpas.github.io/quizlab/physics/grade-c/electromagnetism/mass-spectrometer.html). Επιβεβαίωση Pages εκκρεμεί. |
 
 ## Οργάνωση

@@ -1,0 +1,26 @@
+/* ---------- WaveLab 02 — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+main>header>.buttons{display:none!important}           /* Μεγάλη προβολή / Πλήρης οθόνη → Teacher Mode στη μπάρα */
+.sl-modebar{margin-bottom:12px!important}
+
+/* λευκό θέμα — στοιχεία που υπάρχουν μόνο σε αυτό το εργαστήριο */
+html.sl-light .fine input,html.sl-light .distance-row input{background:#fff;border-color:#b9c6dc}
+html.sl-light .fine input{color:var(--sl-ink)}
+html.sl-light .distance-row input{color:var(--sl-orange-text);font-weight:700}
+html.sl-light .distance-box{border-color:var(--sl-line);background:#f8fafd}
+html.sl-light .distance-box legend{color:var(--sl-navy)}
+html.sl-light #distanceInfo.error{color:#b3261e}
+html.sl-light #advancedWater .control{background:#f6f8fc!important}
+html.sl-light #waterScaleInfo{color:var(--sl-orange-text)}
+/* χάρτης τελικού πλάτους: φωτεινό φόντο, σκούρο = μεγάλο πλάτος */
+html.sl-light #scene image{filter:invert(1) hue-rotate(180deg);opacity:.55}
+
+/* Teacher: οι επιλογές διάταξης/προβολής είναι κουμπιά στην εργαλειοθήκη */
+.sl-teacher #teacherMode,.sl-teacher #teacherView,.sl-teacher .teacher-side>label:not(.export-option){display:none!important}
+.sl-teacher .sl-modes button,.sl-teacher .sl-views button{font-weight:650}
+.sl-teacher .sl-results .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:5px}
+.sl-teacher .sl-results .metric{padding:5px 8px}
+.sl-teacher .sl-results .metric span{font-size:12px}
+.sl-teacher .sl-results .metric strong{font-size:16px}
+.sl-teacher .sl-results .status{font-size:14px;margin:6px 0 0}
+.sl-teacher #teacherControls .control{padding:5px 0}
+.sl-teacher.teacher-light #teacherControls .card{background:#fff}
