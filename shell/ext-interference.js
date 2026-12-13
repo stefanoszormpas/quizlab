@@ -222,6 +222,13 @@ function buildInset(){
   draw();
 }
 
+/* Δράσεις «Πρόβλεψε»: η ερώτηση πρόβλεψης (τελευταία γραμμή) ξεχωρίζει από το σκηνικό */
+function styleActions(){
+  const fmt=()=>{const el=$id('dPrompt');if(!el)return;const lines=el.textContent.split('\n');if(lines.length<2)return;
+    const q=lines.pop();el.textContent=lines.join('\n');const b=document.createElement('div');b.className='sl-predict';b.textContent=q;el.append(b)};
+  const o=showAction;showAction=function(){o();fmt()};fmt();
+}
+
 window.SL_LAB={
   scenes:['scene','graph','sumGraph','sumVectors','ampGraph','axisScene','axisGraph'],
   tabs:'#studyNav',
@@ -230,7 +237,7 @@ window.SL_LAB={
   teacherToolbar,teacherBuilt,
   init(){
     $id('waterTab')?.parentElement.classList.add('sl-modebar');
-    wrapMore();buildSticky();quiz();buildInset();
+    wrapMore();buildSticky();quiz();buildInset();styleActions();
   }
 };
 })();

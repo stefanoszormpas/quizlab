@@ -22,6 +22,10 @@ LABS = {
         'subject': 'Φυσική Γ΄ Λυκείου',
         'css': ['ext-interference.css'],
         'js': ['meta-interference.js', 'ext-interference.js'],
+        # Κείμενα δράσεων «Πρόβλεψε» (τίτλος, ερώτηση, ερμηνεία) — ξαναγραμμένα 13/12/2026 ώστε να
+        # είναι αυτοτελή· και αλλαγές ρυθμίσεων ανά δράση (αριθμός δράσης → [αρχικές, τελικές]).
+        'actions': 'actions-interference.json',
+        'action_settings': {9: [{'x': 0.25, 'y': 0, 't': 6}, {'x': 0, 'y': 3}]},
         # Εγκεκριμένη λευκή παλέτα του ίδιου του εργαστηρίου (εξαγωγή PNG σε λευκό φόντο).
         'palette': {
             '#0a1323': '#ffffff', '#62e4d3': '#00796b', '#91b5ff': '#2454a0', '#ffd477': '#a36100',
@@ -129,6 +133,19 @@ LABS = {
 }
 
 
+def rewrite_actions(html, texts, settings):
+    start = html.index('const eduActions=') + len('const eduActions=')
+    end = html.index(', eduCards=', start)
+    acts = json.loads(html[start:end])
+    if len(acts) != len(texts):
+        sys.exit(f'Δράσεις: {len(acts)} στο εργαστήριο, {len(texts)} στο αρχείο κειμένων')
+    for i, (a, t) in enumerate(zip(acts, texts), 1):
+        a[3], a[4], a[5] = t['title'], t['prompt'], t['answer']
+        if i in settings:
+            a[1], a[2] = settings[i]
+    return html[:start] + json.dumps(acts, ensure_ascii=False) + html[end:]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('lab', choices=sorted(LABS))
@@ -144,6 +161,9 @@ def main():
         if html.count(old) != 1:
             sys.exit(f'Η διόρθωση δεν εφαρμόζεται (βρέθηκε {html.count(old)} φορές): {old[:70]}…')
         html = html.replace(old, new)
+
+    if lab.get('actions'):
+        html = rewrite_actions(html, json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), lab.get('action_settings', {}))
 
     css = '\n'.join((SHELL / f).read_text(encoding='utf-8') for f in ['shell.css', *lab['css']])
     logo = 'data:image/png;base64,' + base64.b64encode((SHELL / 'assets/logo-neo-epikentro.png').read_bytes()).decode()

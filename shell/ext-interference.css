@@ -27,3 +27,8 @@ html.sl-light #scene image{filter:invert(1) hue-rotate(180deg);opacity:.55}
 
 /* Μόνο ενισχυτική/ακυρωτική συμβολή: χωρίς «Υπερβολές επιλεγμένου πλάτους» (απόφαση διδάσκοντα 13/12/2026) */
 label.toggle:has(#waterMid),label[for=waterRatio],#waterRatio,label.toggle:has(#axFrMid),label[for=axFrRatio],#axFrRatio{display:none!important}
+
+/* Δράσεις «Πρόβλεψε»: ευανάγνωστο σκηνικό και ερώτηση */
+#dPrompt{color:var(--white);font-size:17px;line-height:1.6}
+#dPrompt .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange);border-radius:6px;background:color-mix(in srgb,var(--sl-orange) 8%,transparent);font-weight:650}
+#dExplanation{color:var(--white);font-size:16px;line-height:1.6}
