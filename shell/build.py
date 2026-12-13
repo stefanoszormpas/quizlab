@@ -17,7 +17,7 @@ SHELL = ROOT / 'shell'
 
 LABS = {
     'interference': {
-        'src': 'physics/grade-c/waves/interference.html',
+        'src': 'shell/src/interference.html',
         'out': 'preview/interference.html',
         'subject': 'Φυσική Γ΄ Λυκείου',
         'css': ['ext-interference.css'],

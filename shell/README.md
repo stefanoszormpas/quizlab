@@ -12,5 +12,7 @@
 
 ```
 python3 shell/build.py interference                       # → preview/interference.html
-python3 shell/build.py interference --out physics/grade-c/waves/interference.html   # μετά την έγκριση
+python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html   # επίσημη έκδοση
 ```
+
+| `src/<lab>.html` | Το εγκεκριμένο αρχικό HTML του εργαστηρίου — πηγή για κάθε νέα παραγωγή |

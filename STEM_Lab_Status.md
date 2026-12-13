@@ -10,9 +10,7 @@
 | DynamicsLab v15 | Εγκεκριμένο, 6 ενότητες, 29 πειράματα, 73 δράσεις. [DynamicsLab](https://stefanoszormpas.github.io/quizlab/physics/grade-a/mechanics/dynamics.html). Καταχωρίστηκε στο GitHub και στον κατάλογο· ζωντανή πρόσβαση Pages προς επιβεβαίωση. |
 
 | WaveLab 01 v5 | Εγκεκριμένο από τον διδάσκοντα, 18 δράσεις, 35 κάρτες, 35 ερωτήσεις. [Οδεύοντα κύματα](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/traveling.html). Ζωντανή πρόσβαση Pages επιβεβαιωμένη από τον καθηγητή 01/12/2026. |
-| WaveLab 02 v5 | Εγκεκριμένο 08/12/2026, δημοσιευμένο στο main, 3 διατάξεις, 16 δράσεις, 36 κάρτες, 36 ερωτήσεις, Teacher Mode. [Συμβολή κυμάτων](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/interference.html). Επιβεβαίωση Pages εκκρεμεί. |
-
-| WaveLab 02 — νέο κέλυφος | Preview 13/12/2026: [preview/interference.html](https://stefanoszormpas.github.io/quizlab/preview/interference.html), παράγεται με `python3 shell/build.py interference`. Αναμένει έγκριση καθηγητή και δοκιμή Wacom· η επίσημη έκδοση δεν άλλαξε. |
+| WaveLab 02 — νέο κέλυφος | Εγκρίθηκε από τον διδάσκοντα και δημοσιεύτηκε 13/12/2026 στη θέση του v5. 2 διατάξεις, 11 δράσεις (νέα αυτοτελής μορφή), 36 κάρτες, 36 ερωτήσεις, Teacher Mode νέου κελύφους. [Συμβολή κυμάτων](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/interference.html). Πηγή `shell/src/interference.html`, παραγωγή με `shell/build.py`. Εκκρεμεί πρακτική δοκιμή Wacom. |
 
 | MassSpecLab v7 | Εγκεκριμένο 09/12/2026, δημοσιευμένο στο main. [Φασματογράφος μάζας](https://stefanoszormpas.github.io/quizlab/physics/grade-c/electromagnetism/mass-spectrometer.html). Επιβεβαίωση Pages εκκρεμεί. |
 
