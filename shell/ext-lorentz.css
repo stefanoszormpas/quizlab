@@ -1,0 +1,91 @@
+/* ---------- LorentzLab — ειδικοί κανόνες για το κοινό κέλυφος (από το εγκεκριμένο πιλοτικό) ---------- */
+#teacherOpen{display:none!important}                    /* Teacher Mode: κουμπί στη μπάρα */
+/* Χειριστήρια: −/+ κάτω από κάθε ρυθμιστικό */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+@media (max-width:760px){
+  #vectorOpen{display:none!important}
+  .modebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .modebar button{white-space:nowrap}
+  .viewtools{flex-wrap:wrap}
+  .control input[type=range]{height:28px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .large-open .sl-tabs{display:none!important}
+  .header-right .tabs.sl-tabs button{border:0;background:transparent}
+  .header-right .tabs.sl-tabs button.active{background:var(--sl-navy);color:#fff}
+  html.sl-dark .header-right .tabs.sl-tabs button.active{background:#62e4d3;color:#092620}
+}
+html.sl-light .large-stage{background:#fff}
+html.sl-light .large-metrics div{background:#fff;border:1px solid var(--sl-line)}
+.sl-teacher .sl-results .teacher-metrics div{font-size:14px}
+
+/* ---------- Επέκταση: Κατευθύνσεις Oxyz (LorentzLab) ---------- */
+.sl-vec-wrap{margin-top:10px}
+.sl-vec-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sl-vec-switch button{min-height:42px;font-weight:700}
+.sl-vec{margin-top:8px;display:flex;flex-direction:column;gap:6px}.sl-vec[hidden]{display:none}
+.sl-vec-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px}
+.sl-vec-lab{font-weight:700;font-size:15px}
+.sl-vec-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.sl-vec-btns button{min-height:40px;padding:2px;font-weight:700;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.sl-vec-out{font-size:15px;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);min-height:40px}
+html.sl-light .sl-vec-out{background:#eaf0fa;border-color:#c9d6ea}
+html.sl-light .sl-vec-out b{color:#d32f2f}
+html.sl-dark .sl-vec-out b{color:#62e4d3}
+body.sl-vec-on #view3d,body.sl-vec-on #viewAlong,body.sl-vec-on #viewSide,body.sl-vec-on #viewReset,body.sl-vec-on #large3d,body.sl-vec-on #orbitHint{display:none}
+@media (max-width:760px){
+  .sl-sticky .sl-vec-wrap{margin-top:6px}
+  .sl-sticky .sl-vec-switch button{min-height:36px;font-size:14px}
+  .sl-sticky .sl-vec-row{grid-template-columns:5.2em minmax(0,1fr);gap:4px}
+  .sl-sticky .sl-vec-lab{font-size:13px}
+  .sl-sticky .sl-vec-btns button{min-height:36px;font-size:14px}
+  .sl-sticky .sl-vec-out{font-size:13px;padding:5px 8px;min-height:0}
+}
+/* Κινητό: κουμπιά κατεύθυνσης μέσα στη σκηνή */
+.sl-vec-ov,.sl-vec-sym{display:none}
+@media (max-width:760px){
+  .sl-vec-switch{margin:0 0 10px}.sl-vec-switch button{white-space:nowrap;font-size:15px;padding:6px 4px}
+  .sl-vec-on .stage{position:relative}
+  .sl-vec-ov{display:block;position:absolute;inset:0;pointer-events:none}
+  .sl-vec-ov .sl-vec-row{position:absolute;top:6px;display:flex;align-items:center;gap:4px;pointer-events:auto;padding:3px 4px;border-radius:10px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line)}
+  .sl-vec-ov .sl-vec-row:first-child{left:6px}
+  .sl-vec-ov .sl-vec-row:last-child{right:6px;flex-direction:row-reverse}
+  .sl-vec-ov .sl-vec-lab{display:none}
+  .sl-vec-ov .sl-vec-sym{display:block;font:italic 700 20px/1 "Times New Roman",serif;width:16px;text-align:center}
+  .sl-vec-ov .sl-vec-btns{grid-template-columns:repeat(3,32px);gap:3px}
+  .sl-vec-ov .sl-vec-btns button{min-height:30px;height:30px;font-size:13px;padding:0;border-radius:7px}
+  html.sl-light .sl-vec-ov .sl-vec-row:first-child .sl-vec-sym{color:#1d5fd1}
+  html.sl-light .sl-vec-ov .sl-vec-row:last-child .sl-vec-sym{color:#7e22ce}
+  html.sl-dark .sl-vec-ov .sl-vec-row:first-child .sl-vec-sym{color:#ffd477}
+  html.sl-dark .sl-vec-ov .sl-vec-row:last-child .sl-vec-sym{color:#b8a6ff}
+  .sl-sticky .sl-vec-wrap{margin-top:4px}
+  .sl-sticky .sl-vec{margin-top:0}
+  .sl-sticky .sl-vec-out{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-vec-on .sl-sticky .stage svg{max-height:50vh}
+}
+
+/* ---------- Τυπογραφία κειμένου + μαθηματικών (flashcards, εξάσκηση) ----------
+   Τα μαθηματικά ακολουθούν το μέγεθος του κειμένου γύρω τους (αντί για σταθερά 18px),
+   και το κείμενο της κάρτας έχει μέγεθος ανάγνωσης, όπως στα Σωστό-Λάθος. */
+.flashface strong{font-size:clamp(19px,1.9vw,23px);font-weight:600;line-height:1.6;max-width:62ch}
+.flashface .math-inline,#question .math-inline,.answers .math-inline,#feedback .math-inline,.act-task .math-inline,#actExplanation .math-inline{font-size:1.08em}
+#question{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.6}
+.answers button{font-size:17px;line-height:1.55}
+@media (max-width:760px){.flashface strong{font-size:18px}#question{font-size:18px}.answers button{font-size:16px}}
+
+/* ---------- Επέκταση: Ελικοειδής κίνηση (σταθεροί άξονες) ---------- */
+.sl-hx{margin-top:10px;display:flex;flex-direction:column;gap:6px}.sl-hx[hidden]{display:none}
+.sl-hx-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-hx-btns{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+.sl-hx-btns button{min-height:40px;font-weight:750}
+.sl-hx-note{font-size:13px;color:var(--muted)}
+body.sl-helix-on .sl-vec-wrap,body.sl-helix-on .sl-vec-switch,body.sl-helix-on #viewTools>button:not(#teacherOpen):not(#vectorOpen),body.sl-helix-on #orbitHint,body.sl-helix-on #vectorOpen{display:none!important}
+.sl-thx{display:none!important}
+body.sl-helix-on .sl-thx{display:flex!important}
+@media (max-width:760px){.sl-sticky .sl-hx{margin-top:6px}.sl-sticky .sl-hx-note{display:none}.sl-sticky .sl-hx-btns button{min-height:36px}}
+
+/* ---------- Δράσεις «Πρόβλεψε» (§3.1): σκηνικό + ερώτηση σε πλαίσιο ---------- */
+#actTask{color:var(--white);font-size:17px;line-height:1.6}
+#actTask .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650}
+#actExplanation{color:var(--white);font-size:16px;line-height:1.6}
+html.sl-light #actTask,html.sl-light #actExplanation{color:var(--sl-ink)}

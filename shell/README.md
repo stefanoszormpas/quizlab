@@ -13,6 +13,10 @@
 ```
 python3 shell/build.py interference                       # → preview/interference.html
 python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html   # επίσημη έκδοση
+python3 shell/build.py lorentz                            # → preview/lorentz.html (μετά την έγκριση: --out physics/grade-c/electromagnetism/lorentz.html)
 ```
 
 | `src/<lab>.html` | Το εγκεκριμένο αρχικό HTML του εργαστηρίου — πηγή για κάθε νέα παραγωγή |
+| `actions-<lab>.json` | Κείμενα δράσεων «Πρόβλεψε» σε αυτοτελή μορφή (§3.1): τίτλος, σκηνικό + ερώτηση, ερμηνεία |
+
+Εργαστήρια στη ροή: **WaveLab 02 Συμβολή** (δημοσιευμένο), **LorentzLab** (προεπισκόπηση, 13/12/2026 — μεταφορά του πιλοτικού: Κατευθύνσεις Oxyz, Ελικοειδής κίνηση με σταθερούς άξονες, κάρτα παραμέτρων στο Teacher, εύρος ύλης χωρίς επιλογέα/φασματογράφο).

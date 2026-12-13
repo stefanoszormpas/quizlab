@@ -9,6 +9,7 @@
 Χρήση:
   python3 shell/build.py interference                  # → preview/interference.html
   python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html
+  python3 shell/build.py lorentz                       # → preview/lorentz.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -133,6 +134,41 @@ LABS = {
             "Object.entries(obj).map(([k,v])=>{const n=String(v).replace('.',',');if(k==='p')return '|r₁ − r₂| = '+({0:'0',0.25:'λ/4',0.5:'λ/2',0.75:'3λ/4',1:'λ',1.5:'3λ/2',2:'2λ'}[v]??n+'λ');const m=greek[k].match(/^(.+) \\((.+)\\)$/);return m?m[1]+' = '+n+' '+m[2]:greek[k]+' = '+n}).join(' · ')",
         )],
     },
+    'lorentz': {
+        'src': 'shell/src/lorentz.html',
+        'out': 'preview/lorentz.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        'css': ['ext-lorentz.css'],
+        'js': ['meta-lorentz.js', 'ext-lorentz.js'],
+        # Δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (§3.1, 13/12/2026). Οι δράσεις της διάταξης
+        # επιλογέα/φασματογράφου ('s') φεύγουν: ανήκουν στο MassSpecLab.
+        'actions': 'actions-lorentz.json',
+        'actions_format': 'activities',
+        'drop_action_modes': ['s'],
+        # Εγκεκριμένη λευκή παλέτα του πιλοτικού: κάθε χρώμα της σκηνής είναι «ρόλος».
+        'palette': {
+            '#0b1628': '#ffffff', '#0a1323': '#ffffff', '#122138': '#f6f8fb', '#45607e': '#c3ccd8', '#233c55': '#e1e7ef', '#344a65': '#e1e7ef',
+            '#a8bad1': '#3d4a5c', '#54758f': '#7a8ba0', '#37526e': '#8796a9',
+            '#62e4d3': '#0f766e',                                   # τροχιά
+            '#ffd477': '#1d5fd1', '#e9b65d': '#0284c7', '#b7a6ff': '#4338ca',   # υ, σωμάτιο, υ⊥, υ∥
+            '#b8a6ff': '#7e22ce',                                   # B, άξονας z
+            '#5fe3d2': '#d32f2f', '#b5a3fc': '#e65100',             # Fᴸ, Fᴱ
+            '#ff9cae': '#be123c', '#d9e4f5': '#9fb3cc', '#142238': '#ffffff',
+            '#ffffff': '#ffffff', 'white': 'white', '#f3f7ff': '#f3f7ff',   # το λευκό του πίνακα/σωματίου μένει λευκό
+        },
+        # Αλλαγές στον κώδικα (τρίτο στοιχείο = αναμενόμενες εμφανίσεις):
+        # (1) δικά τους χρώματα για Fᴸ και Fᴱ, ώστε στο λευκό θέμα να γίνονται κόκκινο/πορτοκαλί
+        #     χωρίς να αλλάζει η τροχιά (κυανό)· (2) υ∥ ξεχωριστό από το B· (3) κουμπί γραφίδας (§15.0).
+        'patches': [
+            ("cyan='#62e4d3',gold='#ffd477',purple='#b8a6ff',muted='#a8bad1',eps=1e-9;",
+             "cyan='#62e4d3',gold='#ffd477',purple='#b8a6ff',forceC='#5fe3d2',forceEC='#b5a3fc',muted='#a8bad1',eps=1e-9;"),
+            ("cyan,'Fᴸ'", "forceC,'Fᴸ'", 6),
+            ("purple,'Fᴱ'", "forceEC,'Fᴱ'"),
+            ("'#b8a6ff','υ∥'", "'#b7a6ff','υ∥'"),
+            ('ταχύτητα</span><span style="color:#62e4d3">', 'ταχύτητα</span><span style="color:#5fe3d2">'),
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
 }
 
 
@@ -150,6 +186,18 @@ def rewrite_actions(html, texts, settings, drop=()):
     return html[:start] + json.dumps(acts, ensure_ascii=False) + html[end:]
 
 
+def rewrite_activities(html, texts, drop=()):
+    """LorentzLab κ.ά.: const activities=[[τίτλος, ερώτηση, διάταξη, αρχικές, τελικές, κλειδί, ερμηνεία, γράφημα], …]"""
+    start = html.index('const activities=') + len('const activities=')
+    acts, end = json.JSONDecoder().raw_decode(html, start)
+    acts = [a for a in acts if a[2] not in drop]
+    if len(acts) != len(texts):
+        sys.exit(f'Δράσεις: {len(acts)} στο εργαστήριο, {len(texts)} στο αρχείο κειμένων')
+    for a, t in zip(acts, texts):
+        a[0], a[1], a[6] = t['title'], t['prompt'], t['answer']
+    return html[:start] + json.dumps(acts, ensure_ascii=False) + html[end:]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('lab', choices=sorted(LABS))
@@ -161,12 +209,15 @@ def main():
     home = a.home or ('../index.html' if out.parent.name == 'preview' else '../../../index.html')
 
     html = (ROOT / lab['src']).read_text(encoding='utf-8')
-    for old, new in lab['patches']:
-        if html.count(old) != 1:
-            sys.exit(f'Η διόρθωση δεν εφαρμόζεται (βρέθηκε {html.count(old)} φορές): {old[:70]}…')
+    for old, new, *n in lab['patches']:
+        want = n[0] if n else 1
+        if html.count(old) != want:
+            sys.exit(f'Η διόρθωση δεν εφαρμόζεται (βρέθηκε {html.count(old)} φορές, αναμένονταν {want}): {old[:70]}…')
         html = html.replace(old, new)
 
-    if lab.get('actions'):
+    if lab.get('actions_format') == 'activities':
+        html = rewrite_activities(html, json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), lab.get('drop_action_modes', []))
+    elif lab.get('actions'):
         html = rewrite_actions(html, json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), lab.get('action_settings', {}), lab.get('drop_action_modes', []))
 
     css = '\n'.join((SHELL / f).read_text(encoding='utf-8') for f in ['shell.css', *lab['css']])
