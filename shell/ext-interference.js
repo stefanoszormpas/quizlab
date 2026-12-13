@@ -29,7 +29,7 @@ const PARAMS={
 const DIST=[['r1','r₁'],['r2','r₂']];
 const QUICK={
   water:[['equal','Μεσοκάθετος'],['construct','Ενίσχυση'],['destruct','Απόσβεση']],
-  sum:[['[data-phase="0"]','Δr = 0'],['[data-phase="0.25"]','λ/4'],['[data-phase="0.5"]','λ/2'],['[data-phase="1"]','λ'],['[data-phase="1.5"]','3λ/2']],
+  sum:[['[data-phase="0"]','Δr = 0'],['[data-phase="0.5"]','λ/2'],['[data-phase="1"]','λ'],['[data-phase="1.5"]','3λ/2'],['[data-phase="2"]','2λ']],
   axis:[['axisCenter','Μέσο'],['axisOutside','Εκτός πηγών'],['axisReset','Επαναφορά']]
 };
 const pick=sel=>sel.startsWith('[')?document.querySelector(sel):$id(sel);
