@@ -45,6 +45,15 @@ LABS = {
             "const path=(fn,a,b)=>{const n=Math.max(2,Math.ceil(1200*(b-a)/tm));let p='';for(let i=0;i<=n;i++){let t=a+(b-a)*i/n;p+=(i?'L':'M')+xx(t).toFixed(2)+' '+(gy-scale*fn(t)).toFixed(2)+' '}return p};"
             "for(const [fn,col] of [[t=>wave(r1,t),'#62e4d3'],[t=>wave(r2,t),'#91b5ff']]){const end=Math.min(tB,tm);if(end>0)g+=`<path d=\"${path(fn,0,end)}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.5\"/>`;if(showAll&&tB<tm)g+=`<path d=\"${path(fn,tB,tm)}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.2\" opacity=\".35\"/>`}"
             "g+=`<path d=\"${path(t=>wave(r1,t)+wave(r2,t),0,tm)}\" fill=\"none\" stroke=\"#ffd477\" stroke-width=\"2.8\"/>`;",
+        ), (
+            # (4) «Αρχή της επαλληλίας»: το Δφ είναι η διαφορά φάσης των δύο ταλαντώσεων στο Σ
+            #     (από τη διαφορά δρόμου), όχι των πηγών — ζητήθηκε από τον διδάσκοντα 13/12/2026.
+            "['p','Διαφορά φάσης Δφ','π rad',0,2]",
+            "['p','Διαφορά φάσης στο Σ: Δφ = 2π|r₁ − r₂|/λ','π rad',0,2]",
+        ), (
+            # (5) Γραμμή «Ρυθμίσεις» των δράσεων στον συμβολισμό του βιβλίου (Δφ = π/2, A = 1 cm).
+            "Object.entries(obj).map(([k,v])=>greek[k]+' = '+String(v).replace('.',',')).join(' · ')",
+            "Object.entries(obj).map(([k,v])=>{const n=String(v).replace('.',',');if(k==='p')return 'Δφ = '+({0:'0',0.5:'π/2',1:'π',1.5:'3π/2',2:'2π'}[v]??n+'π');const m=greek[k].match(/^(.+) \\((.+)\\)$/);return m?m[1]+' = '+n+' '+m[2]:greek[k]+' = '+n}).join(' · ')",
         )],
     },
 }
