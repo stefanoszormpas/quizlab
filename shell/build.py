@@ -28,10 +28,23 @@ LABS = {
             '#a8bad1': '#334155', '#40516a': '#a7b5c7', '#61758e': '#64748b', '#60738f': '#64748b',
             '#283950': '#d0d8e2', '#ff9cae': '#b42348', '#d9e4f5': '#68788d', '#fff': '#18263a',
         },
-        # Επιτρεπτές αλλαγές στον κώδικα του εργαστηρίου (§15.0): μόνο ο έλεγχος κουμπιού γραφίδας.
+        # Αλλαγές στον κώδικα του εργαστηρίου: (1) έλεγχος κουμπιού γραφίδας (§15.0)·
+        # (2)–(3) «Χρονική εξέλιξη στο Σ»: η απομάκρυνση y του Σ σε όλο το διάστημα,
+        # οι y₁, y₂ μόνο μέχρι τη 2η άφιξη (ζητήθηκε από τον διδάσκοντα 13/12/2026).
         'patches': [(
             "teacherSvg.addEventListener('pointerdown',e=>{if(teacherTool==='orbit'||teacherPointer!==null||e.button>0)return;",
             "teacherSvg.addEventListener('pointerdown',e=>{if(e.button>0&&!(window.slPenButton&&window.slPenButton(e)))return;if(teacherTool==='orbit'||teacherPointer!==null)return;",
+        ), (
+            '<h2>Χρονική εξέλιξη στο Σ</h2><div class="legend"><span style="color:#62e4d3">y₁</span><span style="color:#91b5ff">y₂</span><span style="color:#ffd477">y = y₁ + y₂</span></div>',
+            '<h2>Χρονική εξέλιξη στο Σ</h2><div class="legend"><span style="color:#ffd477"><b>y = y₁ + y₂</b> · απομάκρυνση του Σ</span><span style="color:#62e4d3">y₁</span><span style="color:#91b5ff">y₂</span><span>(y₁, y₂ έως τη 2η άφιξη)</span>'
+            '<label class="toggle"><input id="graphAll" type="checkbox" onchange="render()"> y₁, y₂ αχνά και μετά τη 2η άφιξη</label></div>',
+        ), (
+            "for(const [fn,col] of [[t=>wave(r1,t),'#62e4d3'],[t=>wave(r2,t),'#91b5ff'],[t=>wave(r1,t)+wave(r2,t),'#ffd477']]){let p='';for(let i=0;i<=1200;i++){let t=tm*i/1200;p+=(i?'L':'M')+xx(t).toFixed(2)+' '+(gy-scale*fn(t)).toFixed(2)+' '}g+=`<path d=\"${p}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.8\"/>`}",
+            "const tA=Math.min(r1,r2)/s.u,tB=Math.max(r1,r2)/s.u,showAll=$('graphAll')&&$('graphAll').checked;"
+            "for(const [a,b,lab] of [[0,tA,'ηρεμία'],[tA,tB,'ένα κύμα'],[tB,tm,'συμβολή']]){const A0=Math.min(a,tm),B0=Math.min(b,tm);if(xx(B0)-xx(A0)>58)g+=`<text x=\"${(xx(A0)+xx(B0))/2}\" y=\"250\" fill=\"#a8bad1\" font-size=\"12\" text-anchor=\"middle\">${lab}</text>`}"
+            "const path=(fn,a,b)=>{const n=Math.max(2,Math.ceil(1200*(b-a)/tm));let p='';for(let i=0;i<=n;i++){let t=a+(b-a)*i/n;p+=(i?'L':'M')+xx(t).toFixed(2)+' '+(gy-scale*fn(t)).toFixed(2)+' '}return p};"
+            "for(const [fn,col] of [[t=>wave(r1,t),'#62e4d3'],[t=>wave(r2,t),'#91b5ff']]){const end=Math.min(tB,tm);if(end>0)g+=`<path d=\"${path(fn,0,end)}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.5\"/>`;if(showAll&&tB<tm)g+=`<path d=\"${path(fn,tB,tm)}\" fill=\"none\" stroke=\"${col}\" stroke-width=\"1.2\" opacity=\".35\"/>`}"
+            "g+=`<path d=\"${path(t=>wave(r1,t)+wave(r2,t),0,tm)}\" fill=\"none\" stroke=\"#ffd477\" stroke-width=\"2.8\"/>`;",
         )],
     },
 }
