@@ -11,7 +11,7 @@ if(typeof render!=='function'||typeof teacherBuild!=='function'||typeof quizRend
 
 const MODES={water:'Υγρό',sum:'Επαλληλία',axis:'Ευθεία πηγών'};
 /* σύντομες ετικέτες προβολών για τη λεπτή εργαλειοθήκη */
-const VIEW_SHORT={scene:'Κάτοψη',graph:'y–t',sumGraph:'y–t',sumVectors:'Διανύσματα',ampGraph:'A′–Δφ',axisScene:'Ευθεία',axisGraph:'A′–x'};
+const VIEW_SHORT={scene:'Κάτοψη',graph:'y–t',sumGraph:'y–t',sumVectors:'Διανύσματα',ampGraph:'A′–Δr',axisScene:'Ευθεία',axisGraph:'A′–x'};
 /* Κουμπιά κίνησης ανά διάταξη: [id πρωτοτύπου, ετικέτα (null = ίδια με το πρωτότυπο)] */
 const PLAY={
   water:[['play',null],['zero','t = 0'],['first','1η άφιξη'],['second','2η άφιξη'],['quarter','+ T/4']],
@@ -23,13 +23,13 @@ const RESULTS={water:['metrics','status'],sum:['sumMetrics','sumStatus'],axis:['
 /* Κάρτα παραμέτρων στο πεδίο: [id ρυθμιστικού, σύμβολο] — οι αλλαγές περνούν από τα ίδια χειριστήρια */
 const PARAMS={
   water:[['f','f'],['u','υ'],['d','d'],['A','A']],
-  sum:[['sA','A'],['sf','f'],['sp','Δφ']],
+  sum:[['sA','A'],['sf','f'],['sp','Δr']],
   axis:[['axd','d'],['axl','λ'],['axx','x'],['axA','A']]
 };
 const DIST=[['r1','r₁'],['r2','r₂']];
 const QUICK={
   water:[['equal','Μεσοκάθετος'],['construct','Ενίσχυση'],['destruct','Απόσβεση']],
-  sum:[['[data-phase="0"]','Δφ = 0'],['[data-phase="0.5"]','π/2'],['[data-phase="1"]','π'],['[data-phase="2"]','2π']],
+  sum:[['[data-phase="0"]','Δr = 0'],['[data-phase="0.25"]','λ/4'],['[data-phase="0.5"]','λ/2'],['[data-phase="1"]','λ'],['[data-phase="1.5"]','3λ/2']],
   axis:[['axisCenter','Μέσο'],['axisOutside','Εκτός πηγών'],['axisReset','Επαναφορά']]
 };
 const pick=sel=>sel.startsWith('[')?document.querySelector(sel):$id(sel);
