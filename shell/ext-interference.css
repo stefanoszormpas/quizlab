@@ -24,3 +24,6 @@ html.sl-light #scene image{filter:invert(1) hue-rotate(180deg);opacity:.55}
 .sl-teacher .sl-results .status{font-size:14px;margin:6px 0 0}
 .sl-teacher #teacherControls .control{padding:5px 0}
 .sl-teacher.teacher-light #teacherControls .card{background:#fff}
+
+/* Μόνο ενισχυτική/ακυρωτική συμβολή: χωρίς «Υπερβολές επιλεγμένου πλάτους» (απόφαση διδάσκοντα 13/12/2026) */
+label.toggle:has(#waterMid),label[for=waterRatio],#waterRatio,label.toggle:has(#axFrMid),label[for=axFrRatio],#axFrRatio{display:none!important}
