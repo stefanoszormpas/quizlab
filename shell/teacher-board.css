@@ -1,0 +1,27 @@
+/* ---------- Κοινός πίνακας Teacher Mode (teacher-board.js): βασική διάταξη ----------
+   Ίδιοι κανόνες με τον πίνακα του LaplaceLab· τα υπόλοιπα (ομάδες, συρτάρι, κάρτες) τα δίνει το shell.css. */
+.hidden{display:none!important}
+.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}
+.teacher-panel header{margin:0;flex:none;gap:8px;display:flex;justify-content:space-between;align-items:center}
+.teacher-panel header strong{color:var(--cyan)}
+.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}
+.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}
+.teacher-tools{flex:none;display:flex;flex-wrap:wrap;gap:5px}
+.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}
+.teacher-tools select{width:auto}
+.teacher-tools input[type=color]{height:44px;width:48px}
+.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}
+.teacher-side{background:var(--panel);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.teacher-metrics div{background:#0b1628;padding:5px 8px;border-radius:8px;font-size:.8em}
+.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}
+.teacher-panel p{font-size:.75em;margin:0}
+.teacher-open{overflow:hidden}
+.teacher-colors{display:flex;gap:3px;align-items:center}
+.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}
+.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}
+.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}
+.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}
+#teacherFormula{overflow-wrap:anywhere}
+#teacherSideLab .buttons{display:flex;flex-wrap:wrap;gap:6px}

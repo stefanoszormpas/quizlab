@@ -2,9 +2,12 @@
    STEM LAB — επέκταση MassSpecLab «Φασματογράφος μάζας» για το κοινό κέλυφος
    Δεν αλλάζει φυσική ή υπολογισμούς: αγκιστρώνεται στις συναρτήσεις του εργαστηρίου
    (setMode, update, activity, apply, quizStart, quizShow, tab …).
-   Το Teacher Mode του εργαστηρίου είναι η δική του λειτουργία διδασκαλίας μέσα στη σελίδα
-   (πένα, γόμα, PNG, πλήρης οθόνη)· το κέλυφος το ανοίγει από τη μπάρα.
+   Teacher Mode: ο κοινός πίνακας πλήρους οθόνης (teacher-board.js), όπως στα LorentzLab/LaplaceLab·
+   η παλιά λειτουργία διδασκαλίας μέσα στη σελίδα δεν χρησιμοποιείται πια.
    ========================================================================== */
+/* Ρυθμίσεις του κοινού πίνακα (διαβάζονται από το teacher-board.js, που φορτώνεται αμέσως μετά) */
+window.SL_BOARD={source:'#drawing',w:760,h:520,metrics:'metrics',formula:'formula',hide:'hide',
+  hidden:()=>typeof hide!=='undefined'&&hide,reset:()=>setMode(mode),file:'MassSpecLab'};
 (function(){
 'use strict';
 const $id=id=>document.getElementById(id);
@@ -51,9 +54,8 @@ function buildSticky(){
   bar.append(proxy('play','▶ Έναρξη'),proxy('reset','⟲ Αρχή'),proxy('hide','Απόκρυψη'));
   sticky.append(bar);
   const mq=matchMedia('(max-width:760px)');
-  const place=()=>{if(mq.matches&&!document.body.classList.contains('teacher')){if(stage.parentNode!==sticky){sticky.prepend(stage);$id('experiment').prepend(sticky)}}else if(stage.parentNode===sticky){home.after(stage);sticky.remove()}};
+  const place=()=>{if(mq.matches){if(stage.parentNode!==sticky){sticky.prepend(stage);$id('experiment').prepend(sticky)}}else if(stage.parentNode===sticky){home.after(stage);sticky.remove()}};
   mq.addEventListener('change',place);place();
-  new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
   const sync=()=>{const pl=bar.querySelector('[data-for=play]'),h=bar.querySelector('[data-for=hide]');
     const t=$id('play').textContent.trim();pl.textContent=(/Παύση/.test(t)?'❚❚ ':'▶ ')+t;
     h.textContent=/Εμφάνιση/.test($id('hide').textContent)?'Εμφάνιση':'Απόκρυψη'};
@@ -61,17 +63,60 @@ function buildSticky(){
   sync();
 }
 
-/* ---------- Teacher Mode (λειτουργία διδασκαλίας του εργαστηρίου) ---------- */
-function teacherSync(){
-  const b=$id('slTeach');if(!b)return;
-  const on=document.body.classList.contains('teacher');
-  b.textContent=on?'✕ Κλείσιμο Teacher':'Teacher Mode';b.classList.toggle('active',on);
+/* ==========================================================================
+   Teacher Mode — κοινός πίνακας
+   ========================================================================== */
+const STEP_T=STEP;
+function teacherToolbar(std){
+  const prx=(id,label,aria)=>{const b=SL.tbtn(label,aria,()=>$id(id).click());b.dataset.for=id;return b};
+  const play=SL.group('sl-play',prx('play','▶ Έναρξη','Έναρξη κίνησης'),prx('reset','⟲ Αρχή','Επαναφορά πειράματος'));
+  const sync=()=>{const t=$id('play').textContent.trim(),b=play.querySelector('[data-for=play]');b.textContent=(/Παύση/.test(t)?'❚❚ ':'▶ ')+t};
+  new MutationObserver(sync).observe($id('play'),{childList:true,characterData:true,subtree:true});sync();
+  return [std.view,std.draw,std.colors,std.width,std.edit,play,std.zoom,std.out,std.spacer,std.right];
 }
-function inkForTheme(){
-  // λευκό μελάνι στο σκούρο, μαύρο στο λευκό (όπως το κουμπί «Λευκό φόντο» του εργαστηρίου)
-  const light=SL.isLight(),from=light?'#ffffff':'#111111',to=light?'#111111':'#ffffff',c=$id('inkcolor');
-  if(c&&c.value===from){c.value=to;try{updateCursor()}catch(e){}}
-  try{let ch=false;for(const s of strokes)if(s.color===from){s.color=to;ch=true}if(ch)inkDraw()}catch(e){}
+/* Συρτάρι: διάταξη πειράματος (επιλογέας / φασματογράφος / επιταχυντής) */
+function buildSide(){
+  const box=$id('teacherSideLab');if(!box)return;
+  const t=document.createElement('strong');t.textContent='Πειραματική διάταξη';
+  const row=document.createElement('div');row.className='buttons';
+  const btns=[...document.querySelectorAll('.modebar [data-mode]')].map(o=>{const b=SL.tbtn(o.textContent,o.textContent,()=>{o.click();mark()});b.dataset.m=o.dataset.mode;return b});
+  const mark=()=>btns.forEach(b=>b.classList.toggle('active',b.dataset.m===mode));
+  row.append(...btns);box.append(t,row);mark();
+  const prev=teacherRender;teacherRender=function(){prev();mark()};
+}
+/* Κάρτα «Παράμετροι» μέσα στο πεδίο: τα μεγέθη της τρέχουσας διάταξης (ίδια p και ίδιο update()) */
+function buildParams(main){
+  if(!main)return;
+  const box=document.createElement('div');box.id='slTctl';box.className='sl-tctl';
+  box.innerHTML='<div class="sl-tctl-head"><b>Παράμετροι</b><button type="button" class="sl-tctl-tog" aria-label="Σύμπτυξη">▾</button></div><div class="sl-tctl-body"></div>';
+  main.append(box);
+  const body=box.querySelector('.sl-tctl-body');
+  box.querySelector('.sl-tctl-tog').onclick=e=>{box.classList.toggle('sl-min');e.currentTarget.textContent=box.classList.contains('sl-min')?'▸':'▾'};
+  const name=k=>defs[k][0].replace(/\s*\(.*\)$/,''),unit=k=>(defs[k][0].match(/\(([^)]*)\)$/)||[,''])[1];
+  let built='';
+  function build(){
+    const sig=mode+'|'+keys().join(',');if(built===sig)return;built=sig;
+    body.innerHTML=(mode==='m'?'<div class="sl-tctl-row"><div class="sl-tctl-q"><button type="button" data-two="0">Μία μάζα</button><button type="button" data-two="1">Δύο μάζες</button></div></div>':'')+
+      keys().map(k=>'<div class="sl-tctl-row" data-k="'+k+'"><div class="sl-tctl-top"><span class="sl-tctl-n">'+name(k)+'</span><output></output><span class="sl-tctl-u">'+unit(k)+'</span></div>'+
+      '<div class="sl-tctl-ctl"><button type="button" data-d="-1" aria-label="Μείωση">−</button><input type="range" min="'+defs[k][1]+'" max="'+defs[k][2]+'" step="0.1" aria-label="'+name(k)+'"><button type="button" data-d="1" aria-label="Αύξηση">+</button></div></div>').join('');
+    body.querySelectorAll('[data-two]').forEach(b=>b.onclick=()=>{const c=$id('massCount');if(c){c.value=b.dataset.two==='1'?'2':'1';c.onchange()}});
+    body.querySelectorAll('.sl-tctl-row[data-k]').forEach(r=>{
+      const k=r.dataset.k,rg=r.querySelector('input');
+      const set=x=>{x=Math.max(defs[k][1],Math.min(defs[k][2],x));const inp=$id('in'+k);if(!inp)return;inp.value=+(+x).toFixed(4);inp.dispatchEvent(new Event('input',{bubbles:true}))};
+      rg.addEventListener('input',()=>set(+rg.value));
+      r.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const st=STEP_T[k]||.1;set(Math.round((p[k]+(+b.dataset.d)*st)/st)*st)});
+    });
+  }
+  function refresh(){
+    if(!teacherOpen)return;build();
+    body.querySelectorAll('[data-two]').forEach(b=>b.classList.toggle('active',(b.dataset.two==='1')===twoMasses));
+    body.querySelectorAll('.sl-tctl-row[data-k]').forEach(r=>{const k=r.dataset.k;r.querySelector('output').textContent=Number(p[k]).toLocaleString('el-GR',{maximumFractionDigits:1});r.querySelector('input').value=p[k]});
+  }
+  const prev=teacherRender;teacherRender=function(){prev();refresh()};
+}
+function teacherBuilt(panel,res){
+  for(const id of ['teacherMetrics','teacherFormula'])if($id(id))res.append($id(id));
+  buildSide();buildParams(panel.querySelector('.teacher-main'));
 }
 
 /* ==========================================================================
@@ -103,13 +148,14 @@ function quizAdapter(){
 window.SL_LAB={
   scenes:['scene','graph'],
   tabs:'#tabs',
-  rerender(){inkForTheme();try{update()}catch(e){}},
-  openTeacher(){$id('teacher').click()},
+  rerender(){try{update()}catch(e){}},
+  openTeacher(){tab('experiment');teacherOpenBoard()},
+  teacherTheme(){try{teacherRender()}catch(e){}},
+  teacherToolbar,teacherBuilt,
   init(){
     styleActions();addSteps();
     new MutationObserver(addSteps).observe($id('controls'),{childList:true});
     buildSticky();quizAdapter();
-    new MutationObserver(teacherSync).observe(document.body,{attributes:true,attributeFilter:['class']});teacherSync();
   }
 };
 })();

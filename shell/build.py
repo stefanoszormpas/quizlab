@@ -201,8 +201,9 @@ LABS = {
         'src': 'shell/src/mass-spectrometer.html',
         'out': 'preview/mass-spectrometer.html',
         'subject': 'Φυσική Γ΄ Λυκείου',
-        'css': ['ext-massspec.css'],
-        'js': ['meta-massspec.js', 'ext-massspec.js'],
+        # Teacher Mode: κοινός πίνακας (teacher-board), όπως στα LorentzLab/LaplaceLab.
+        'css': ['teacher-board.css', 'ext-massspec.css'],
+        'js': ['meta-massspec.js', 'ext-massspec.js', 'teacher-board.js'],
         # Δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (§3.1, 14/12/2026): window.SL_ACTIONS (τα εφαρμόζει το ext).
         'actions': 'actions-massspec.json',
         'actions_format': 'global',
