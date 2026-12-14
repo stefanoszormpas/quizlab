@@ -35,3 +35,7 @@ label.toggle:has(#waterMid),label[for=waterRatio],#waterRatio,label.toggle:has(#
 
 /* Η διάταξη «Αρχή της επαλληλίας» αφαιρέθηκε (απόφαση διδάσκοντα 13/12/2026) */
 #sumTab,#sumPanel,#teacherMode option[value=sum]{display:none!important}
+
+/* Χειριστήρια: −/+ κάτω από τα ρυθμιστικά */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}

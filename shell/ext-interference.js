@@ -229,6 +229,20 @@ function styleActions(){
   const o=showAction;showAction=function(){o();fmt()};fmt();
 }
 
+/* ---------- Χειριστήρια: −/+ κάτω από τα ρυθμιστικά (όπως στα LorentzLab, LaplaceLab, MassSpecLab) ----------
+   Λογικό βήμα ανά μέγεθος· ο χρόνος t και τα κρυμμένα ρυθμιστικά μένουν χωρίς κουμπιά. */
+const STEP={u:.5,f:.5,A:.1,d:.5,x:.5,y:.5,axA:.1,axd:.5,axl:.1,axx:.25};
+function addSteps(){
+  for(const [id,st] of Object.entries(STEP)){
+    const inp=$id(id),c=inp&&inp.closest('.control');if(!c||c.querySelector('.sl-steps'))continue;
+    const d=document.createElement('div');d.className='sl-steps';
+    const name=(c.querySelector('label')?.childNodes[0]?.textContent||id).trim();
+    const mk=(s,dir)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label',(dir<0?'Μείωση ':'Αύξηση ')+name);
+      b.onclick=()=>{let x=Math.round((+inp.value+dir*st)/st)*st;x=Math.max(+inp.min,Math.min(+inp.max,+x.toFixed(4)));inp.value=x;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))};return b};
+    d.append(mk('−',-1),mk('+',1));c.append(d);
+  }
+}
+
 window.SL_LAB={
   scenes:['scene','graph','sumGraph','sumVectors','ampGraph','axisScene','axisGraph'],
   tabs:'#studyNav',
@@ -237,7 +251,7 @@ window.SL_LAB={
   teacherToolbar,teacherBuilt,
   init(){
     $id('waterTab')?.parentElement.classList.add('sl-modebar');
-    wrapMore();buildSticky();quiz();buildInset();styleActions();
+    addSteps();wrapMore();buildSticky();quiz();buildInset();styleActions();
   }
 };
 })();
