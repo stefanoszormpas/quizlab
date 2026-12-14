@@ -12,6 +12,7 @@
   python3 shell/build.py lorentz                       # → preview/lorentz.html
   python3 shell/build.py laplace                       # → preview/laplace.html
   python3 shell/build.py massspec                      # → preview/mass-spectrometer.html
+  python3 shell/build.py faraday                       # → preview/faraday.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -214,6 +215,27 @@ LABS = {
         'patches': [
             ('</style><body>', '</style></head><body>'),
         ],
+    },
+    'faraday': {
+        'src': 'shell/src/faraday.html',
+        'out': 'preview/faraday.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (14/12/2026), γραμμένο απευθείας για το κοινό κέλυφος, στο πρότυπο του MassSpecLab:
+        # κοινός πίνακας Teacher Mode (teacher-board), δράσεις «Πρόβλεψε» από το actions-faraday.json.
+        'css': ['teacher-board.css', 'ext-faraday.css'],
+        # math-faraday.js: τύποι MathJax προαποδοσμένοι με shell/tools/math-table.cjs (§11)
+        'js': ['meta-faraday.js', 'ext-faraday.js', 'teacher-board.js', 'math-faraday.js', 'math-render.js'],
+        'actions': 'actions-faraday.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος (§15.5): πεδίο B μωβ, επαγωγικό πεδίο ματζέντα, ρεύμα μαύρο βέλος πάνω στον αγωγό,
+        # δυνάμεις κόκκινες, αγωγός χάλκινος, πόλοι N κόκκινος / S μπλε.
+        'palette': {
+            '#b8a6ff': '#7e22ce', '#ff8fd8': '#c2185b', '#ffd477': '#111827', '#5fe3d2': '#d32f2f',
+            '#e9b65d': '#b45309', '#ff6b6b': '#e53935', '#6fa8ff': '#1e6fd9', '#ff9cae': '#b42348',
+            '#8fb8ff': '#2454a0', '#ffc46b': '#c2410c', '#6ee7b7': '#047857', '#c4b5fd': '#7e22ce', '#7a8ba6': '#64748b',
+            '#a8bad1': '#334155', '#142238': '#ffffff', '#0b1628': '#ffffff',
+        },
+        'patches': [],
     },
 }
 

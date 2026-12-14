@@ -1,0 +1,876 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FaradayLab</title><style>
+:root{color-scheme:dark;--bg:#0c1424;--panel:#142238;--line:#2b405b;--muted:#a8bad1;--cyan:#62e4d3;--gold:#ffd477;--white:#f3f7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.brand{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.brandmark img{display:block;width:min(180px,30vw);height:auto;opacity:.96}h1{font-size:clamp(24px,4vw,37px);line-height:1.16;margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0;color:var(--muted)}.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:var(--white);background:#243853;border:1px solid #45607e;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{background:#345274}button.active,button.primary{background:var(--cyan);color:#092620;border-color:var(--cyan);font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stage{background:#0a1323;border:1px solid var(--line);border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,Arial,sans-serif}.status{font-weight:750;color:var(--cyan);margin-top:12px}.control{padding:10px 0;border-bottom:1px solid var(--line)}.control label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.angle-fine{display:flex;gap:8px;justify-content:space-between;margin:8px 0 2px}.angle-fine button{min-height:44px;min-width:76px;font-weight:650;touch-action:manipulation}.angle-fine button:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px;cursor:pointer}.small{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(18px,2.5vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums}.bars{margin:10px 0}.bar{display:flex;height:25px;border-radius:5px;overflow:hidden;background:#283950}.bar div{transition:width .15s}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.formula{font-size:20px;color:var(--white);margin:9px 0}.graphhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.quiz{max-width:780px;margin:auto}.answers{display:grid;gap:10px;margin:18px 0}.answers button{text-align:left;padding:14px}.answers .correct{background:#16483e;border-color:var(--cyan)}.answers .wrong{background:#592d3d;border-color:#ff9cae}.feedback{padding:12px;background:#0c1729;border-radius:9px;min-height:55px}.hidden{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}.hideData .reveal{visibility:hidden}.hideData .graphdata{visibility:hidden}@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:13px}button{padding:8px 10px}.control label{font-size:15px}.header-right{width:100%;justify-content:space-between}.brandmark img{width:min(150px,46vw)}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+select{width:100%;margin-top:10px;padding:9px;background:#0c1729;color:var(--white);border:1px solid #45607e;border-radius:8px;font:inherit}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted)}input[type=checkbox]{accent-color:var(--cyan)}.metric:last-child{border-color:#62e4d3}.activity{border-top:1px solid var(--line);padding-top:16px}.act-meta{font-size:12px;color:var(--cyan);margin-top:12px;font-weight:650}.act-task{margin-top:8px;white-space:pre-line;line-height:1.55}.activity details{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0c1729}.activity summary{cursor:pointer;color:var(--gold);font-weight:650}.activity button:disabled{opacity:.45;cursor:default}.flashface{width:100%;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:#0c1729;border:1px solid #45607e;border-radius:15px;padding:28px;margin:16px 0}.flashface.flipped{background:#123b37;border-color:var(--cyan)}.flashface strong{font-size:clamp(20px,3vw,30px);line-height:1.4}.flashhint{font-size:13px;color:var(--muted)}.flashstats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.flashbar{height:8px;background:#243853;border-radius:8px;overflow:hidden;margin-top:12px}.flashbar div{height:100%;background:var(--cyan);transition:width .2s}.flashactions button{flex:1}.flashactions button:disabled{opacity:.4;cursor:default}.appbrand{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.schoolmark{display:inline-flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid var(--line);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0}.schoolmark img{width:29px;height:29px;object-fit:contain;border-radius:5px;display:block}.metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modebar{margin-bottom:12px}.stage svg{min-height:220px}.act-task{color:var(--white)}.symbols{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#scene.orbitable{touch-action:none;cursor:grab}#scene.orbitable.dragging{cursor:grabbing}.viewtools{margin:10px 0 3px;gap:6px}.viewtools button{font-size:13px;padding:6px 9px}.viewtools label{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted)}.viewtools input{accent-color:var(--cyan)}.flashface strong{overflow-wrap:anywhere;max-width:100%}.math-inline{display:inline-block;vertical-align:middle;max-width:100%}.math-inline svg{max-width:100%;height:auto;overflow:visible}.math-inline mjx-container{display:inline-block;margin:0!important}.flashface strong mjx-container svg{max-width:100%}#question,#feedback,.answers button{overflow-wrap:anywhere}
+.large-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}.large-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.large-stage{flex:1 1 200px;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.large-stage svg{width:100%;height:100%;max-height:58vh;touch-action:none}.large-controls{flex:none}.large-angle label{display:flex;justify-content:space-between;font-weight:700}.large-angle output{color:var(--gold)}.large-range{display:flex;align-items:center;gap:8px}.large-range input{flex:1;min-width:0;margin:8px 0}.large-range button,.large-head button,.large-controls button{min-height:44px;touch-action:manipulation}.large-range button:disabled{opacity:.42}.large-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.large-metrics div{background:var(--panel);padding:5px 8px;border-radius:6px;font-size:13px}.large-metrics strong{color:var(--cyan);display:block;font-size:16px}.large-controls label{align-self:center}.large-open{overflow:hidden}@media(orientation:landscape) and (max-height:520px){.large-overlay{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.large-head{grid-column:1/-1}.large-stage{min-height:0}.large-stage svg{max-height:100%}.large-controls{overflow:auto;min-height:0}.large-controls button{min-height:36px}}.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}.teacher-panel header{margin:0;flex:none;gap:8px}.teacher-panel header strong{color:var(--cyan)}.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}.teacher-tools{flex:none}.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}.teacher-tools select{width:auto}.teacher-tools input[type=color]{height:44px;width:48px}.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}.teacher-side{background:var(--panel);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}.teacher-side>label:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:750}.teacher-side output{font-size:clamp(26px,3vw,48px);color:var(--gold)}.teacher-pair{display:flex;gap:6px}.teacher-pair button{flex:1}.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-metrics div{background:#0b1628;padding:8px;border-radius:8px;font-size:.8em}.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}.teacher-side input[type=range]{margin:8px 0}.teacher-panel p{font-size:.75em;margin:0}.teacher-open{overflow:hidden}@media(max-width:850px){.teacher-main{grid-template-columns:1fr;min-height:auto}.teacher-stage{height:50vh;flex:auto}.teacher-side{overflow:visible}}.teacher-tools{gap:5px}.teacher-tools button{min-height:36px;padding:5px 9px;font-size:clamp(12px,1vw,17px)}.teacher-tools input[type=color]{height:36px}.teacher-colors{display:flex;gap:3px;align-items:center}.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}.teacher-side{gap:5px;padding:10px}.teacher-side button{min-height:34px;padding:4px 8px;font-size:clamp(13px,1vw,19px)}.teacher-side output{font-size:clamp(25px,2.5vw,42px)}.teacher-metrics div{padding:5px 8px}.teacher-side input[type=range]{margin:4px 0}.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}.teacher-light button:not(.active):not(.primary){background:#e8edf4;color:#182332;border-color:#a1b0c1}.teacher-light select{background:#fff;color:#182332}.teacher-light .teacher-colors button{background:#64748b;border-color:#64748b}.export-option{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.teacher-side details{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.8em}.teacher-side summary{cursor:pointer;font-weight:650}#teacherParams label{display:flex;justify-content:space-between;gap:4px;margin-top:6px}#teacherParams output{font-size:1em}#teacherParams input{margin:2px 0}.teacher-side{gap:4px}.teacher-side button{min-height:32px}.teacher-side>label select{font-size:.85em;padding:3px}.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}.vector-directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:4px 0 8px}.vector-directions button{padding:4px 2px;min-width:0}#vectorControls{font-size:.85em}#vectorControls label{display:block;margin:4px 0}#vectorResult{color:var(--cyan);font-weight:700;padding:5px 0}#teacherAngleControls>label{display:flex;justify-content:space-between;align-items:center;font-weight:750}#teacherAngleControls .teacher-pair{margin:4px 0}
+#scene{touch-action:none}.teacher .layout{grid-template-columns:7fr 3fr}.teacher #lower,.teacher #tabs{display:none}.teacher main{max-width:none}.teacher #scene{max-height:70vh}.teacher #tools{display:flex!important}.light .stage{background:white}.light #scene text{fill:#243853}.light #scene .field{stroke:#8090a0} @media(max-width:800px){.teacher .layout{grid-template-columns:1fr}} 
+.optrow button{flex:1 1 auto;padding:7px 10px;font-size:14px}.opt label{margin-bottom:6px}
+#task{white-space:pre-line}.status{min-height:1.5em}
+</style></head><body><main><header><div><div class="brand appbrand">STEM LAB / FARADAYLAB 01 <span class="schoolmark"><img src="data:image/png;base64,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" alt=""/><span>νεο επικεντρο</span></span></div><h1>Ηλεκτρομαγνητική επαγωγή</h1><p>Φυσική Γ΄ Λυκείου · Ηλεκτρομαγνητισμός · Ροή, νόμος Faraday, κανόνας Lenz</p></div><div class="tabs" id="tabs"><button data-tab="experiment" class="active">Πείραμα</button><button data-tab="flash">Flashcards</button><button data-tab="quiz">Εξάσκηση</button></div><button id="teacher">Λειτουργία διδασκαλίας</button></header>
+<section id="experiment"><div class="buttons modebar"><button data-mode="r">Ροή και στροφή πλαισίου</button><button data-mode="m">Μαγνήτης και πηνίο</button><button data-mode="f">Πτώση μαγνήτη από δακτύλιο</button><button data-mode="b">Μεταβαλλόμενο πεδίο B(t)</button></div>
+<div class="layout"><article class="card"><div class="stage"><svg id="scene" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"><g id="drawing"/></svg></div><p id="status" class="status"></p><div class="buttons"><button id="play" class="primary">Έναρξη</button><button id="hide">Απόκρυψη αποτελεσμάτων</button><button id="reset">Επαναφορά πειράματος</button></div><p class="small">Ιδεατή διάταξη. Η κίνηση και οι μεταβολές προβάλλονται επιβραδυμένες για παρατήρηση· η πτώση μαγνήτη είναι ποιοτική επίδειξη.</p></article>
+<article class="card"><h2>Ρύθμισε το πείραμα</h2><div id="controls"></div><div id="metrics" class="metrics reveal"></div></article></div>
+<div id="lower" class="layout" style="margin-top:16px"><article class="card"><h2>Γραφική παράσταση</h2><select id="gx"></select><div class="stage"><svg id="graph" viewBox="0 0 480 270"></svg></div><p id="formula" class="formula reveal"></p></article>
+<article class="card"><h2>Πρόβλεψε πριν δοκιμάσεις</h2><select id="acts"></select><p id="task"></p><div class="buttons"><button id="setup">1. Αρχικές ρυθμίσεις</button><button id="change">2. Δοκίμασε τη μεταβολή</button></div><details id="answer"><summary>3. Έλεγχος πρόβλεψης</summary><p id="explain"></p></details><div class="buttons"><button id="prev">Προηγούμενη</button><button id="nextAct">Επόμενη</button></div></article></div></section>
+<section id="flash" class="hidden"><article class="card quiz"><p id="fp"></p><button id="face" class="flashface"><strong id="ft"></strong><span>Πάτησε για αναστροφή</span></button><div class="buttons"><button id="known">Το γνωρίζω</button><button id="miss">Θέλει επανάληψη</button><button id="all">Όλες οι κάρτες</button><button id="retry">Επανάληψη δύσκολων</button><button id="toquiz">Στην εξάσκηση</button></div></article></section>
+<section id="quiz" class="hidden"><article class="card quiz"><p id="qp"></p><h2 id="question"></h2><div id="options" class="answers"></div><p id="feedback"></p><div class="buttons"><button id="nextQ">Επόμενη</button><button id="restart">Νέα προσπάθεια</button></div></article></section></main><script>
+/* FaradayLab — Επαγωγή (Φυσική Γ΄ Λυκείου, Τεύχος Β, §7.1–7.3) · πηγή εργαστηρίου για το κοινό κέλυφος */
+/* Δράσεις: [τίτλος, διάταξη, αρχικές ρυθμίσεις, μεταβολή, ερμηνεία]. Τα κείμενα έρχονται από το actions-faraday.json. */
+const activities=[
+ ["Κάθετο και παράλληλο πλαίσιο","r",{B:.5,A:2,th:0,N:1,R:2},{th:90},""],
+ ["Κλίση 60°","r",{B:.5,A:2,th:0,N:1,R:2},{th:60},""],
+ ["Στροφή κατά 180°","r",{B:.5,A:2,th:0,N:1,R:2},{rot:180},""],
+ ["Πλήρης στροφή","r",{B:.5,A:2,th:0,N:1,R:2},{rot:360},""],
+ ["Ακίνητος μαγνήτης δίπλα στο πηνίο","m",{N:50,R:10,dt:1,motion:"still",pole:"N",mover:"magnet",circ:"closed"},{play:1},""],
+ ["Ο βόρειος πόλος πλησιάζει","m",{N:50,R:10,dt:1,motion:"approach",pole:"N",mover:"magnet",circ:"closed"},{play:1},""],
+ ["Ο βόρειος πόλος απομακρύνεται","m",{N:50,R:10,dt:1,motion:"recede",pole:"N",mover:"magnet",circ:"closed"},{play:1},""],
+ ["Γρηγορότερη κίνηση","m",{N:50,R:10,dt:1,motion:"approach",pole:"N",mover:"magnet",circ:"closed"},{dt:.5,play:1},""],
+ ["Ανοικτό κύκλωμα","m",{N:50,R:10,dt:1,motion:"approach",pole:"N",mover:"magnet",circ:"open"},{play:1},""],
+ ["Διπλάσιες σπείρες, ίδια αντίσταση","m",{N:50,R:10,dt:1,motion:"approach",pole:"N",mover:"magnet",circ:"closed"},{N:100,play:1},""],
+ ["Κινείται το πηνίο, όχι ο μαγνήτης","m",{N:50,R:10,dt:1,motion:"approach",pole:"N",mover:"coil",circ:"closed"},{play:1},""],
+ ["Μαγνήτης μέσα από κλειστό δακτύλιο","f",{ring:"closed",pole:"N"},{play:1},""],
+ ["Κομμένος δακτύλιος","f",{ring:"cut",pole:"N"},{play:1},""],
+ ["Πού πήγε η ενέργεια;","f",{ring:"both",pole:"N"},{play:1},""],
+ ["Σταθερός ρυθμός αύξησης","b",{A:10000,N:1,R:.4,B1:0,B2:2,dt:.2,dir:"out",orient:"perp",back:0},{play:1},""],
+ ["Το B μένει σταθερό","b",{A:10000,N:1,R:.4,B1:0,B2:2,dt:.2,dir:"out",orient:"perp",back:0},{play:1},""],
+ ["Το B μειώνεται","b",{A:10000,N:1,R:.4,B1:2,B2:0,dt:.2,dir:"out",orient:"perp",back:0},{play:1},""],
+ ["Ίδια ΔΒ σε μισό χρόνο","b",{A:50,N:10,R:10,B1:.2,B2:1,dt:.02,dir:"out",orient:"perp",back:0},{dt:.01,play:1},""],
+ ["Πλαίσιο παράλληλο στο B","b",{A:10000,N:1,R:.4,B1:0,B2:2,dt:.2,dir:"out",orient:"par",back:0},{play:1},""]
+];
+/* Flashcards: [μπροστά, πίσω] — οι τύποι σε LaTeX ανάμεσα σε $…$ (αποδίδονται με MathJax στο build) */
+const cards=[
+[
+"Ορισμός μαγνητικής ροής σε ομογενές πεδίο",
+"$\\Phi = BA\\,\\text{συν}\\,\\theta$, όπου θ η γωνία του $\\vec B$ με την κάθετο στην επιφάνεια."
+],
+[
+"Πότε η μαγνητική ροή είναι μέγιστη;",
+"Όταν η επιφάνεια είναι κάθετη στις δυναμικές γραμμές ($\\theta = 0^\\circ$): $\\Phi = BA$."
+],
+[
+"Πότε η μαγνητική ροή είναι μηδέν;",
+"Όταν η επιφάνεια είναι παράλληλη στις δυναμικές γραμμές ($\\theta = 90^\\circ$)."
+],
+[
+"Τι είδους μέγεθος είναι η μαγνητική ροή;",
+"Μονόμετρο· παίρνει θετικές, αρνητικές τιμές και μηδέν."
+],
+[
+"Πότε η μαγνητική ροή είναι αρνητική;",
+"Όταν η γωνία θ του $\\vec B$ με την κάθετο είναι $90^\\circ < \\theta \\le 180^\\circ$."
+],
+[
+"Μονάδα μαγνητικής ροής",
+"$1\\ \\text{Wb} = 1\\ \\text{T}\\cdot\\text{m}^2 = 1\\ \\text{V}\\cdot\\text{s}$"
+],
+[
+"Ροή από κλειστή επιφάνεια (π.χ. σφαίρα)",
+"Μηδέν: όσες δυναμικές γραμμές μπαίνουν, τόσες βγαίνουν."
+],
+[
+"Μεταβολή της μαγνητικής ροής",
+"$\\Delta\\Phi = \\Phi_{\\text{τελ}} - \\Phi_{\\text{αρχ}}$"
+],
+[
+"$|\\Delta\\Phi|$ σε στροφή 180° από κάθετη θέση",
+"$2BA$: η ροή αλλάζει πρόσημο, από $BA$ γίνεται $-BA$."
+],
+[
+"$\\Delta\\Phi$ σε πλήρη στροφή 360°",
+"$\\Delta\\Phi = 0$· όμως από μια διατομή περνά φορτίο $\\dfrac{4BA}{R}$, με το ρεύμα να αλλάζει φορά."
+],
+[
+"Τι είναι η ηλεκτρομαγνητική επαγωγή;",
+"Η εμφάνιση ΗΕΔ σε κύκλωμα ως συνέπεια της μεταβολής της μαγνητικής ροής που το διαπερνά."
+],
+[
+"Αναγκαία συνθήκη για ΗΕΔ από επαγωγή",
+"Να μεταβάλλεται η μαγνητική ροή· δεν αρκεί να υπάρχει πεδίο."
+],
+[
+"Ανοικτό κύκλωμα με μεταβολή της ροής",
+"Επάγεται ΗΕΔ· δεν κυκλοφορεί ρεύμα, δεν εμφανίζονται πόλοι ούτε δυνάμεις."
+],
+[
+"Κλειστό κύκλωμα με μεταβολή της ροής",
+"ΗΕΔ, επαγωγικό ρεύμα, μαγνητικό πεδίο του ρεύματος, δύναμη και θερμότητα."
+],
+[
+"Πλαίσιο κινείται μεταφορικά ολόκληρο μέσα σε ομογενές πεδίο",
+"Η ροή μένει σταθερή, άρα δεν επάγεται ΗΕΔ."
+],
+[
+"Πλαίσιο διασχίζει περιοχή πεδίου",
+"Ρεύμα εμφανίζεται μόνο κατά την είσοδο και κατά την έξοδο."
+],
+[
+"Μετρά ποιο σώμα κινείται, ο μαγνήτης ή το πηνίο;",
+"Όχι· μετρά η σχετική κίνηση μαγνήτη και πηνίου."
+],
+[
+"Νόμος του Faraday",
+"$E = -N\\dfrac{\\Delta\\Phi}{\\Delta t}$"
+],
+[
+"Από τι εξαρτάται η μέση $|E|$;",
+"Είναι ανάλογη του ρυθμού μεταβολής $\\dfrac{|\\Delta\\Phi|}{\\Delta t}$ και του αριθμού $N$ των σπειρών."
+],
+[
+"Ένταση επαγωγικού ρεύματος",
+"$I = \\dfrac{|E|}{R} = \\dfrac{N|\\Delta\\Phi|}{R\\,\\Delta t}$"
+],
+[
+"Νόμος του Neumann",
+"$q = \\dfrac{N|\\Delta\\Phi|}{R}$"
+],
+[
+"Εξαρτάται το επαγωγικό φορτίο από το πόσο γρήγορα έγινε η μεταβολή;",
+"Όχι· μόνο από $N$, $\\Delta\\Phi$ και $R$."
+],
+[
+"Ίδια $\\Delta\\Phi$ στον μισό χρόνο",
+"Διπλάσια ΗΕΔ και διπλάσιο ρεύμα, ίδιο φορτίο."
+],
+[
+"Τι εκφράζει το «−» στον νόμο του Faraday;",
+"Τον κανόνα του Lenz: η ΗΕΔ αντιτίθεται στη μεταβολή της ροής."
+],
+[
+"Κανόνας του Lenz",
+"Το επαγωγικό ρεύμα έχει τέτοια φορά ώστε το μαγνητικό του πεδίο να αντιτίθεται στη μεταβολή της ροής που το προκάλεσε."
+],
+[
+"Ο κανόνας του Lenz είναι συνέπεια…",
+"…της αρχής διατήρησης της ενέργειας."
+],
+[
+"Μαγνήτης πλησιάζει κλειστό πηνίο",
+"Απέναντι στον μαγνήτη εμφανίζεται ομώνυμος πόλος: άπωση."
+],
+[
+"Μαγνήτης απομακρύνεται από κλειστό πηνίο",
+"Απέναντι στον μαγνήτη εμφανίζεται ετερώνυμος πόλος: έλξη."
+],
+[
+"Θετικός πόλος σε ανοικτό πηνίο",
+"Το άκρο από όπου θα έβγαινε το ρεύμα αν το κύκλωμα ήταν κλειστό."
+],
+[
+"Μαγνήτης πέφτει μέσα από κλειστό δακτύλιο",
+"$\\alpha < g$ και όσο πλησιάζει και όσο απομακρύνεται· μακριά από τον δακτύλιο $\\alpha = g$."
+],
+[
+"Μαγνήτης πέφτει μέσα από κομμένο δακτύλιο",
+"Ελεύθερη πτώση, $\\alpha = g$: επάγεται ΗΕΔ αλλά δεν κυκλοφορεί ρεύμα."
+],
+[
+"Επαγωγή λόγω $\\Delta B$ (πλαίσιο κάθετο στο $\\vec B$)",
+"$|E| = NA\\dfrac{\\Delta B}{\\Delta t}$· ο ρυθμός $\\dfrac{\\Delta B}{\\Delta t}$ είναι η κλίση της γραφικής $B(t)$."
+],
+[
+"Σταθερή κλίση της $B(t)$ ή της $\\Phi(t)$",
+"Σταθερή ΗΕΔ και σταθερό ρεύμα· στο οριζόντιο τμήμα $E = 0$."
+],
+[
+"Θερμότητα Joule με σταθερό ρεύμα",
+"$P = I^2R$ και $Q = I^2R\\,\\Delta t$"
+]
+];
+/* Ερωτήσεις: [εκφώνηση, σωστή, λάθος…] */
+const questions=[
+[
+"Επιφάνεια εμβαδού A βρίσκεται σε ομογενές πεδίο B και η κάθετός της σχηματίζει γωνία θ με τις δυναμικές γραμμές. Η μαγνητική ροή από την επιφάνεια είναι:",
+"$BA\\,\\text{συν}\\,\\theta$",
+"$BA\\,\\text{ημ}\\,\\theta$",
+"$BA$",
+"$\\dfrac{B}{A\\,\\text{συν}\\,\\theta}$"
+],
+[
+"Η ροή από επίπεδη επιφάνεια σε ομογενές πεδίο είναι μέγιστη όταν η επιφάνεια είναι:",
+"κάθετη στις δυναμικές γραμμές",
+"παράλληλη στις δυναμικές γραμμές",
+"σε γωνία 45° με τις γραμμές",
+"σε οποιαδήποτε θέση, γιατί η ροή είναι πάντα $BA$"
+],
+[
+"Η μαγνητική ροή είναι:",
+"μονόμετρο μέγεθος που μπορεί να είναι θετικό, αρνητικό ή μηδέν",
+"διανυσματικό μέγεθος με τη φορά του $\\vec B$",
+"μονόμετρο μέγεθος που είναι πάντα θετικό",
+"διανυσματικό μέγεθος κάθετο στην επιφάνεια"
+],
+[
+"Το 1 Wb ισούται με:",
+"1 V·s",
+"1 V/s",
+"1 T/m²",
+"1 A·s"
+],
+[
+"Η ροή από μια επιφάνεια είναι αρνητική όταν η γωνία θ του $\\vec B$ με την κάθετο είναι:",
+"$90^\\circ < \\theta \\le 180^\\circ$",
+"$0^\\circ \\le \\theta < 90^\\circ$",
+"$\\theta = 90^\\circ$",
+"ποτέ, η ροή δεν παίρνει αρνητικές τιμές"
+],
+[
+"Σφαίρα βρίσκεται μέσα σε μαγνητικό πεδίο. Η ολική ροή από την επιφάνειά της είναι:",
+"μηδέν",
+"θετική",
+"αρνητική",
+"ίση με B επί το εμβαδόν της σφαίρας"
+],
+[
+"Οι δυναμικές γραμμές ομογενούς πεδίου B σχηματίζουν γωνία φ με μια επίπεδη επιφάνεια εμβαδού A (όχι με την κάθετό της). Η ροή είναι:",
+"$BA\\,\\text{ημ}\\,\\varphi$",
+"$BA\\,\\text{συν}\\,\\varphi$",
+"$BA$",
+"$BA\\,\\text{εφ}\\,\\varphi$"
+],
+[
+"Πλαίσιο εμβαδού A είναι κάθετο σε ομογενές πεδίο B και στρέφεται κατά 180° γύρω από μια διάμετρό του. Η απόλυτη τιμή της μεταβολής της ροής είναι:",
+"$2BA$",
+"$BA$",
+"$0$",
+"$\\tfrac12 BA$"
+],
+[
+"Πλαίσιο εμβαδού A, αρχικά κάθετο σε ομογενές πεδίο B, κάνει πλήρη στροφή 360°. Η μεταβολή της ροής είναι:",
+"$0$",
+"$2BA$",
+"$4BA$",
+"$-2BA$"
+],
+[
+"Πλαίσιο εμβαδού A = 0,05 m² βρίσκεται σε ομογενές πεδίο B = 0,4 T και η κάθετός του σχηματίζει γωνία θ = 60° με το B. Η ροή είναι:",
+"0,01 Wb",
+"0,02 Wb",
+"0,017 Wb",
+"0,005 Wb"
+],
+[
+"Για να εμφανιστεί ΗΕΔ από επαγωγή σε αγώγιμο πλαίσιο πρέπει:",
+"να μεταβάλλεται η μαγνητική ροή που το διαπερνά",
+"απλώς να βρίσκεται μέσα σε μαγνητικό πεδίο",
+"να είναι κλειστό",
+"να είναι κάθετο στις δυναμικές γραμμές"
+],
+[
+"Η ροή από ανοικτό αγώγιμο πλαίσιο μεταβάλλεται. Τότε:",
+"επάγεται ΗΕΔ αλλά δεν κυκλοφορεί ρεύμα",
+"δεν επάγεται ούτε ΗΕΔ ούτε ρεύμα",
+"επάγεται ΗΕΔ και κυκλοφορεί ρεύμα",
+"κυκλοφορεί ρεύμα χωρίς ΗΕΔ"
+],
+[
+"Κλειστό πλαίσιο κινείται μεταφορικά με σταθερή ταχύτητα, ολόκληρο μέσα σε ομογενές μαγνητικό πεδίο. Στο πλαίσιο:",
+"δεν επάγεται ΗΕΔ",
+"επάγεται σταθερή ΗΕΔ",
+"επάγεται ΗΕΔ που αυξάνεται με την ταχύτητα",
+"κυκλοφορεί ρεύμα χωρίς ΗΕΔ"
+],
+[
+"Κλειστό πλαίσιο κινείται με σταθερή ταχύτητα, με το επίπεδό του κάθετο στις γραμμές, και διασχίζει περιοχή ομογενούς πεδίου μεγαλύτερη από το πλαίσιο. Ρεύμα εμφανίζεται:",
+"κατά την είσοδο και κατά την έξοδο",
+"μόνο κατά την είσοδο",
+"σε όλη τη διάρκεια της κίνησης μέσα στο πεδίο",
+"μόνο όσο είναι ολόκληρο μέσα στο πεδίο"
+],
+[
+"Κλειστό πλαίσιο έχει το επίπεδό του παράλληλο στις δυναμικές γραμμές ομογενούς πεδίου, του οποίου η ένταση μειώνεται. Στο πλαίσιο:",
+"δεν επάγεται ΗΕΔ και δεν κυκλοφορεί ρεύμα",
+"επάγεται ΗΕΔ και κυκλοφορεί ρεύμα",
+"επάγεται ΗΕΔ αλλά δεν κυκλοφορεί ρεύμα",
+"μετατοπίζεται φορτίο χωρίς ΗΕΔ"
+],
+[
+"Ραβδόμορφος μαγνήτης και κλειστός αγώγιμος δακτύλιος με αμπερόμετρο βρίσκονται στον ίδιο άξονα. Σε ποια περίπτωση ΔΕΝ εμφανίζεται ρεύμα;",
+"ο μαγνήτης μένει ακίνητος πολύ κοντά στον δακτύλιο",
+"ο μαγνήτης πλησιάζει τον δακτύλιο",
+"ο δακτύλιος πλησιάζει τον ακίνητο μαγνήτη",
+"ο μαγνήτης απομακρύνεται από τον δακτύλιο"
+],
+[
+"Τετράγωνο κλειστό πλαίσιο έχει το επίπεδό του παράλληλο στις γραμμές ομογενούς πεδίου. ΗΕΔ επάγεται όταν το πλαίσιο:",
+"στρέφεται γύρω από άξονα του επιπέδου του που είναι κάθετος στις γραμμές",
+"στρέφεται γύρω από άξονα παράλληλο στις γραμμές",
+"μετατοπίζεται παράλληλα προς τον εαυτό του",
+"μένει ακίνητο"
+],
+[
+"Η ροή από κάθε σπείρα πηνίου N σπειρών μεταβάλλεται κατά ΔΦ σε χρόνο Δt. Η ΗΕΔ από επαγωγή είναι:",
+"$E = -N\\dfrac{\\Delta\\Phi}{\\Delta t}$",
+"$E = N\\,\\Delta\\Phi\\,\\Delta t$",
+"$E = -\\dfrac{\\Delta\\Phi}{N\\,\\Delta t}$",
+"$E = -\\dfrac{\\Delta\\Phi}{\\Delta t}$"
+],
+[
+"Η μέση απόλυτη τιμή της ΗΕΔ από επαγωγή σε πηνίο είναι:",
+"ανάλογη του ρυθμού μεταβολής της ροής και του αριθμού των σπειρών",
+"ανάλογη του χρόνου που διαρκεί η μεταβολή",
+"ανεξάρτητη από τον αριθμό των σπειρών",
+"ανάλογη της ροής που διέρχεται τη στιγμή εκείνη"
+],
+[
+"Πηνίο N σπειρών σχηματίζει κλειστό κύκλωμα συνολικής αντίστασης R. Αν η ροή από κάθε σπείρα μεταβληθεί κατά ΔΦ, το φορτίο που μετατοπίζεται είναι:",
+"$q = \\dfrac{N|\\Delta\\Phi|}{R}$",
+"$q = \\dfrac{|\\Delta\\Phi|}{R}$",
+"$q = \\dfrac{N|\\Delta\\Phi|}{R\\,\\Delta t}$",
+"$q = N|\\Delta\\Phi|\\,R$"
+],
+[
+"Το επαγωγικό φορτίο που μετατοπίζεται σε κύκλωμα λόγω ορισμένης μεταβολής της ροής:",
+"δεν εξαρτάται από τη χρονική διάρκεια της μεταβολής",
+"είναι ανάλογο του ρυθμού μεταβολής της ροής",
+"είναι ανάλογο της αντίστασης του κυκλώματος",
+"είναι ανεξάρτητο από τη μεταβολή της ροής"
+],
+[
+"Κινούμε μαγνήτη κατά μήκος του άξονα πηνίου που σχηματίζει κλειστό κύκλωμα με γαλβανόμετρο. Η μεγαλύτερη ένδειξη εμφανίζεται όταν:",
+"πλησιάζουμε τον μαγνήτη γρήγορα",
+"πλησιάζουμε τον μαγνήτη αργά",
+"απομακρύνουμε τον μαγνήτη αργά",
+"ακινητοποιούμε τον μαγνήτη μέσα στο πηνίο"
+],
+[
+"Η ροή από ένα πλαίσιο μεταβάλλεται κατά ΔΦ σε χρόνο Δt, με ΗΕΔ E και φορτίο Q. Αν η ίδια μεταβολή γίνει σε χρόνο Δt/2, η ΗΕΔ και το φορτίο γίνονται:",
+"$2E$ και $Q$",
+"$2E$ και $2Q$",
+"$E$ και $2Q$",
+"$E/2$ και $Q$"
+],
+[
+"Κλειστό κυκλικό πλαίσιο με γαλβανόμετρο είναι κάθετο στις γραμμές μαγνητικού πεδίου. Το βγάζουμε από το πεδίο με ταχύτητα υ και μετατοπίζεται φορτίο Q. Αν το βγάλουμε με ταχύτητα 2υ, το φορτίο είναι:",
+"$Q$",
+"$2Q$",
+"$Q/2$",
+"$4Q$"
+],
+[
+"Με ποια μονάδα μετριέται το πηλίκο $\\dfrac{N|\\Delta\\Phi|}{R}$;",
+"1 C",
+"1 A",
+"1 V",
+"1 Wb"
+],
+[
+"Κυκλικό πλαίσιο N = 10 σπειρών, εμβαδού A = 50 cm², είναι κάθετο σε ομογενές πεδίο που αυξάνεται από 0,2 T σε 1 T σε 0,02 s. Η μέση απόλυτη τιμή της ΗΕΔ είναι:",
+"2 V",
+"0,2 V",
+"20 V",
+"2,5 V"
+],
+[
+"Κυκλικό πλαίσιο N = 10 σπειρών, εμβαδού A = 50 cm² και αντίστασης R = 10 Ω είναι κάθετο σε πεδίο που αυξάνεται από 0,2 T σε 1 T. Το επαγωγικό φορτίο είναι:",
+"$4\\cdot10^{-3}\\ \\text{C}$",
+"$4\\cdot10^{-4}\\ \\text{C}$",
+"0,2 C",
+"$4\\cdot10^{-2}\\ \\text{C}$"
+],
+[
+"Κυκλικός βρόχος εμβαδού A = 0,02 m² και αντίστασης R = 2 Ω είναι κάθετος σε ομογενές πεδίο B = 0,5 T και στρέφεται κατά 180° γύρω από μια διάμετρό του. Το φορτίο που μετατοπίζεται είναι:",
+"0,01 C",
+"0,005 C",
+"0,02 C",
+"0"
+],
+[
+"Σύμφωνα με τον κανόνα του Lenz, το επαγωγικό ρεύμα έχει τέτοια φορά ώστε:",
+"το μαγνητικό του πεδίο να αντιτίθεται στη μεταβολή της ροής που το προκάλεσε",
+"το μαγνητικό του πεδίο να ενισχύει τη μεταβολή της ροής",
+"να είναι πάντα αντίθετο από το εξωτερικό πεδίο",
+"να έχει πάντα τη φορά των δεικτών του ρολογιού"
+],
+[
+"Ο κανόνας του Lenz είναι συνέπεια της αρχής:",
+"διατήρησης της ενέργειας",
+"διατήρησης του φορτίου",
+"διατήρησης της ορμής",
+"διατήρησης της μηχανικής ενέργειας"
+],
+[
+"Ο βόρειος πόλος μαγνήτη πλησιάζει κλειστό πηνίο κατά μήκος του άξονα. Στο άκρο του πηνίου που βλέπει τον μαγνήτη εμφανίζεται:",
+"βόρειος πόλος και μαγνήτης–πηνίο απωθούνται",
+"νότιος πόλος και έλκονται",
+"βόρειος πόλος και έλκονται",
+"κανένας πόλος, γιατί ο μαγνήτης κινείται"
+],
+[
+"Ο βόρειος πόλος μαγνήτη απομακρύνεται από κλειστό πηνίο κατά μήκος του άξονα. Στο άκρο του πηνίου που βλέπει τον μαγνήτη εμφανίζεται:",
+"νότιος πόλος και μαγνήτης–πηνίο έλκονται",
+"βόρειος πόλος και απωθούνται",
+"νότιος πόλος και απωθούνται",
+"βόρειος πόλος και έλκονται"
+],
+[
+"Ο βόρειος πόλος μαγνήτη πλησιάζει κλειστό κυκλικό βρόχο κατά μήκος του άξονα. Όπως το βλέπει κανείς από την πλευρά του μαγνήτη, το επαγωγικό ρεύμα έχει φορά:",
+"αντίθετη των δεικτών του ρολογιού",
+"των δεικτών του ρολογιού",
+"που εναλλάσσεται συνεχώς",
+"δεν κυκλοφορεί ρεύμα"
+],
+[
+"Μαγνήτης πλησιάζει πηνίο του οποίου τα άκρα Κ και Λ δεν συνδέονται. Πώς βρίσκουμε ποιο άκρο είναι ο θετικός πόλος της ΗΕΔ;",
+"φανταζόμαστε το ρεύμα που θα κυκλοφορούσε αν το κύκλωμα ήταν κλειστό· θετικός είναι το άκρο από όπου θα έβγαινε",
+"θετικός είναι πάντα το άκρο που βρίσκεται πιο κοντά στον μαγνήτη",
+"δεν ορίζεται πολικότητα, γιατί δεν υπάρχει ρεύμα",
+"θετικός είναι το άκρο από όπου θα έμπαινε το ρεύμα"
+],
+[
+"Μαγνήτης αφήνεται να πέσει, χωρίς αντίσταση του αέρα, κατά μήκος του άξονα ακλόνητου κλειστού μεταλλικού δακτυλίου. Η επιτάχυνσή του είναι:",
+"μικρότερη από g όσο πλησιάζει και όσο απομακρύνεται",
+"μικρότερη από g όσο πλησιάζει και μεγαλύτερη από g όσο απομακρύνεται",
+"ίση με g σε όλη τη διαδρομή",
+"μεγαλύτερη από g όσο πλησιάζει"
+],
+[
+"Μαγνήτης αφήνεται να πέσει, χωρίς αντίσταση του αέρα, κατά μήκος του άξονα μεταλλικού δακτυλίου που έχει μια σχισμή. Η επιτάχυνσή του είναι:",
+"g σε όλη τη διαδρομή",
+"μικρότερη από g κοντά στον δακτύλιο",
+"μεγαλύτερη από g κοντά στον δακτύλιο",
+"μηδέν μέσα στον δακτύλιο"
+],
+[
+"Μαγνήτης πέφτει μέσα από ακλόνητο κλειστό δακτύλιο, χωρίς αντίσταση του αέρα. Η βαρυτική δυναμική του ενέργεια μετατρέπεται:",
+"σε κινητική ενέργεια και θερμότητα στον δακτύλιο",
+"μόνο σε κινητική ενέργεια",
+"μόνο σε θερμότητα στον δακτύλιο",
+"σε χημική ενέργεια του μετάλλου"
+],
+[
+"Μαγνήτης πέφτει στον άξονα οριζόντιου κυκλικού πλαισίου N = 4 σπειρών, συνολικής αντίστασης R = 2 Ω. Κάποια στιγμή έχει ταχύτητα υ = 2 m/s και το πλαίσιο διαρρέεται από ρεύμα I = 1 A. Τη στιγμή αυτή ο ρυθμός μεταβολής της ροής από κάθε σπείρα και η δύναμη που ασκεί το πλαίσιο στον μαγνήτη είναι:",
+"0,5 Wb/s και 1 N",
+"2 Wb/s και 1 N",
+"0,5 Wb/s και 2 N",
+"8 Wb/s και 0,5 N"
+],
+[
+"Ακίνητο πλαίσιο είναι κάθετο σε ομογενές πεδίο του οποίου η ένταση αυξάνεται με σταθερό ρυθμό. Η ΗΕΔ που επάγεται είναι:",
+"σταθερή",
+"μηδέν",
+"αυξανόμενη ανάλογα με τον χρόνο",
+"μειούμενη ανάλογα με τον χρόνο"
+],
+[
+"Η ροή από αγώγιμο πλαίσιο μίας σπείρας αυξάνεται γραμμικά από 0 έως τη στιγμή $t_1$ και μετά μένει σταθερή. Η ΗΕΔ από επαγωγή είναι:",
+"σταθερή και μη μηδενική από 0 έως $t_1$, μηδέν μετά",
+"αυξάνεται γραμμικά από 0 έως $t_1$, σταθερή μετά",
+"μηδέν από 0 έως $t_1$, σταθερή μετά",
+"σταθερή σε όλη τη διάρκεια"
+],
+[
+"Η ΗΕΔ από επαγωγή σε πλαίσιο μίας σπείρας είναι σταθερή σε ένα χρονικό διάστημα. Το εμβαδόν ανάμεσα στη γραφική $E(t)$ και τον άξονα των χρόνων εκφράζει (κατά απόλυτη τιμή):",
+"τη μεταβολή της μαγνητικής ροής",
+"τη μαγνητική ροή",
+"το ηλεκτρικό φορτίο",
+"τη μεταβολή της έντασης του ρεύματος"
+],
+[
+"Κυκλικός βρόχος βρίσκεται στο επίπεδο της σελίδας, σε ομογενές πεδίο με φορά προς τη σελίδα (⊗), του οποίου η ένταση μειώνεται. Όπως το βλέπει ο αναγνώστης, το επαγωγικό ρεύμα έχει φορά:",
+"των δεικτών του ρολογιού",
+"αντίθετη των δεικτών του ρολογιού",
+"δεν κυκλοφορεί ρεύμα",
+"που εξαρτάται από την αντίσταση του βρόχου"
+],
+[
+"Τετράγωνο πλαίσιο μίας σπείρας πλευράς 1 m είναι από σύρμα αντίστασης 0,1 Ω/m και βρίσκεται κάθετο σε πεδίο που αυξάνεται με ρυθμό 10 T/s. Το επαγωγικό ρεύμα και ο ρυθμός θερμότητας είναι:",
+"25 A και 250 W",
+"100 A και 1000 W",
+"25 A και 62,5 W",
+"10 A και 100 W"
+],
+[
+"Πλαίσιο N = 50 σπειρών, εμβαδού A = 0,1 m² και αντίστασης R = 5 Ω είναι κάθετο σε πεδίο που αυξάνεται ομαλά από 0 σε 0,4 T σε 2 s. Το ρεύμα και η θερμότητα σε αυτά τα 2 s είναι:",
+"0,2 A και 0,4 J",
+"0,2 A και 0,2 J",
+"1 A και 10 J",
+"0,4 A και 1,6 J"
+]
+];
+
+/* ---------- Βοηθητικά ---------- */
+const $=x=>document.getElementById(x), txt=(id,x)=>{const e=$(id);if(e)e.textContent=x};
+const fmt=x=>Number.isFinite(x)?(Math.abs(x)<.05?0:x).toLocaleString('el-GR',{maximumFractionDigits:1}).replace('-','−'):'—';
+/* Τιμή με κατάλληλο πρόθεμα (Wb → mWb → μWb), ώστε να φαίνεται με ένα δεκαδικό */
+function si(v,u){if(!Number.isFinite(v))return '—';const a=Math.abs(v);if(a<1e-9)return '0 '+u;if(a>=.95)return fmt(v)+' '+u;if(a>=.95e-3)return fmt(v*1e3)+' m'+u;return fmt(v*1e6)+' μ'+u}
+const C={bg:'#0b1628',muted:'#a8bad1',grid:'#233c55',frame:'#45607e',text:'#f3f7ff',
+  B:'#b8a6ff',Bind:'#ff8fd8',I:'#ffd477',F:'#5fe3d2',wire:'#e9b65d',N:'#ff6b6b',S:'#6fa8ff',plus:'#ff9cae',
+  gPhi:'#8fb8ff',gE:'#ffc46b',gI:'#6ee7b7',gB:'#c4b5fd',gRef:'#7a8ba6'};
+const line=(x,y,X,Y,c=C.muted,w=2,extra='')=>`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const label=(x,y,t,c=C.muted,size=15,anchor='middle',weight=400)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${t}</text>`;
+const arrow=(x,y,X,Y,c,w=2.5,h=10)=>{const a=Math.atan2(Y-y,X-x),L=Math.hypot(X-x,Y-y);if(L<1)return '';const hh=Math.min(h,L*.6);return line(x,y,X-Math.cos(a)*hh*.6,Y-Math.sin(a)*hh*.6,c,w)+`<path d="M${X.toFixed(1)} ${Y.toFixed(1)} L${(X-hh*Math.cos(a-.42)).toFixed(1)} ${(Y-hh*Math.sin(a-.42)).toFixed(1)} L${(X-hh*Math.cos(a+.42)).toFixed(1)} ${(Y-hh*Math.sin(a+.42)).toFixed(1)}Z" fill="${c}"/>`};
+const poly=(pts,c,w=2.5,extra='')=>`<polyline points="${pts.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+const dotOut=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${Math.max(1.2,r*.28)}" fill="${c}"/>`;
+const cross=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="1.6"/>`+line(x-r*.62,y-r*.62,x+r*.62,y+r*.62,c,1.6)+line(x-r*.62,y+r*.62,x+r*.62,y-r*.62,c,1.6);
+
+/* ---------- Παράμετροι ---------- */
+const defs={
+  B:['Μαγνητικό πεδίο B (T)',.1,1,.1], A:['Εμβαδόν A (10⁻² m²)',.5,5,.1], th:['Γωνία θ με την κάθετο (°)',0,360,5], N:['Σπείρες N',1,200,1], R:['Αντίσταση R (Ω)',.1,50,.1],
+  dt:['Χρόνος κίνησης Δt (s)',.2,4,.1],
+  A2:['Εμβαδόν A (cm²)',10,10000,10], B1:['Αρχικό πεδίο B₁ (T)',0,2,.1], B2:['Τελικό πεδίο B₂ (T)',0,2,.1], tb:['Χρόνος μεταβολής Δt (s)',.01,1,.01]
+};
+const initial={
+  r:{B:.5,A:2,th:0,N:1,R:2},
+  m:{N:50,R:10,dt:1,motion:'approach',pole:'N',mover:'magnet',circ:'closed'},
+  f:{ring:'closed',pole:'N'},
+  b:{A:10000,N:1,R:.4,B1:0,B2:2,dt:.2,dir:'out',orient:'perp',back:0}
+};
+let mode='r',p={},playing=false,hide=false,last=0,
+  thAbs=0,th0=0,rotFrom=0,rotTo=0,rotT=0,   // στροφή πλαισίου
+  tm=0,                                       // χρόνος (s) στις διατάξεις m και b
+  fall=null;                                  // προσομοίωση πτώσης
+/* κλειδιά ρυθμιστικών (στο p, με διαφορετικό όνομα στα defs όπου χρειάζεται) */
+const KEYS={r:[['B','B'],['A','A'],['th','th'],['N','N'],['R','R']],m:[['N','N'],['R','R'],['dt','dt']],f:[],b:[['A','A2'],['B1','B1'],['B2','B2'],['dt','tb'],['N','N'],['R','R']]};
+const keys=()=>KEYS[mode].map(k=>k[0]);
+const defOf=k=>defs[(KEYS[mode].find(x=>x[0]===k)||[k,k])[1]];
+/* επιλογές με κουμπιά */
+const OPTS={
+  m:[['motion','Κίνηση',[['approach','Πλησιάζει'],['recede','Απομακρύνεται'],['still','Ακίνητος']]],
+     ['mover','Κινείται',[['magnet','ο μαγνήτης'],['coil','το πηνίο']]],
+     ['pole','Πόλος προς το πηνίο',[['N','Βόρειος N'],['S','Νότιος S']]],
+     ['circ','Κύκλωμα',[['closed','Κλειστό'],['open','Ανοικτό']]]],
+  f:[['ring','Δακτύλιος',[['closed','Κλειστός'],['cut','Κομμένος'],['both','Σύγκριση']]],
+     ['pole','Πόλος προς τα κάτω',[['N','Βόρειος N'],['S','Νότιος S']]]],
+  b:[['orient','Πλαίσιο',[['perp','Κάθετο στο B'],['par','Παράλληλο στο B']]],
+     ['dir','Φορά του B',[['out','⊙ προς τον αναγνώστη'],['in','⊗ προς τη σελίδα']]],
+     ['back','Μετά τη μεταβολή',[[0,'Μένει σταθερό'],[1,'Επιστρέφει']]]]
+};
+
+/* ==========================================================================
+   Διάταξη r — Ροή και στροφή πλαισίου
+   ========================================================================== */
+const flux=(B,A,th)=>B*A*1e-2*Math.cos(th*Math.PI/180);           // Wb (A σε 10⁻² m²)
+function pathFlux(a,b){let s=0,n=Math.max(2,Math.ceil(Math.abs(b-a)*2)),prev=flux(p.B,p.A,a);for(let i=1;i<=n;i++){const v=flux(p.B,p.A,a+(b-a)*i/n);s+=Math.abs(v-prev);prev=v}return s}
+function sceneR(){
+  const cx=380,cy=265,P=(x,y,z)=>[cx+x-.5*z,cy-y+.32*z];
+  let s='';
+  // δυναμικές γραμμές (κατά +x)
+  const op=(.35+.65*p.B).toFixed(2);
+  for(const z of [-120,0,120])for(const y of [-150,-90,-30,30,90,150]){const a=P(-330,y,z),b=P(330,y,z);s+=`<g opacity="${op}">`+arrow(a[0],a[1],b[0],b[1],C.B,z===0?2.2:1.4,z===0?11:8)+'</g>'}
+  s+=label(705,cy-176,'B',C.B,18,'middle',700);
+  // πλαίσιο: περιστρέφεται γύρω από κατακόρυφη διάμετρο
+  const t=thAbs*Math.PI/180,half=52*Math.sqrt(p.A),u=[-Math.sin(t),0,Math.cos(t)],n=[Math.cos(t),0,Math.sin(t)];
+  const corner=(a,b)=>P(u[0]*a*half,b*half,u[2]*a*half);
+  const pts=[corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1),corner(-1,-1)];
+  s+=`<polygon points="${pts.slice(0,4).map(v=>v.map(q=>q.toFixed(1)).join(',')).join(' ')}" fill="${C.wire}" fill-opacity=".12" stroke="none"/>`;
+  s+=poly(pts,C.wire,4);
+  s+=line(...P(0,-half-40,0),...P(0,half+40,0),C.muted,1.4,'stroke-dasharray="6 5"')+label(...P(0,half+52,0).map((v,i)=>i?v:v+14),'άξονας',C.muted,12);
+  // κάθετος n
+  const nl=95,ne=P(n[0]*nl,0,n[2]*nl);s+=arrow(cx,cy,ne[0],ne[1],C.text,2.4)+label(ne[0]+(ne[0]>=cx?14:-14),ne[1]-8,'n',C.text,17,'middle',700);
+  // γωνία θ
+  const thd=((thAbs%360)+360)%360;
+  {let arc=[];const m=Math.min(thd,360);for(let i=0;i<=30;i++){const a=m*Math.PI/180*i/30;arc.push(P(Math.cos(a)*45,0,Math.sin(a)*45))}if(m>0)s+=poly(arc,C.I,1.6);s+=label(cx+58,cy+38,'θ = '+fmt(thd)+'°',C.I,16,'start',700)}
+  const Phi=flux(p.B,p.A,thAbs);
+  if(!hide){s+=label(120,470,'Φ = BA συνθ = '+si(Phi,'Wb'),C.text,17,'start',700);
+    s+=label(120,496,Math.abs(Phi)<1e-12?'Το πλαίσιο είναι παράλληλο στις γραμμές: Φ = 0':Phi>0?'Οι γραμμές μπαίνουν από την πλευρά της n: Φ > 0':'Οι γραμμές μπαίνουν από την αντίθετη πλευρά: Φ < 0',C.muted,14,'start')}
+  return s;
+}
+function metricsR(){
+  const Phi=flux(p.B,p.A,thAbs),dPhi=Phi-flux(p.B,p.A,th0),path=pathFlux(th0,thAbs);
+  return [['Φ',si(Phi,'Wb')],['ΔΦ από την αρχική θέση',si(dPhi,'Wb')],['Αλγεβρικό φορτίο NΔΦ/R',si(-p.N*dPhi/p.R,'C')],['Φορτίο από διατομή',si(p.N*path/p.R,'C')]];
+}
+
+/* ==========================================================================
+   Διάταξη m — Μαγνήτης και πηνίο
+   ========================================================================== */
+const DFAR=.30,DNEAR=.05,PHI0=4e-4,D0=.10,PX=800;      // m, Wb, m, px/m
+const phiAt=d=>(p.pole==='N'?1:-1)*PHI0/Math.pow(1+(d/D0)**2,1.5);   // ροή ανά σπείρα, θετική κατά +x
+function distAt(t){const T=p.dt;if(p.motion==='still')return DNEAR;const f=Math.max(0,Math.min(1,t/T));return p.motion==='approach'?DFAR+(DNEAR-DFAR)*f:DNEAR+(DFAR-DNEAR)*f}
+function stateM(t){
+  const T=p.motion==='still'?1:p.dt,d=distAt(t),Phi=phiAt(d),h=1e-4;
+  const moving=p.motion!=='still'&&t>0&&t<T;
+  const dPhi=moving?(phiAt(distAt(t+h))-phiAt(distAt(t-h)))/(2*h):0;
+  const E=-p.N*dPhi,I=p.circ==='closed'?E/p.R:0;
+  const q=p.circ==='closed'?p.N*Math.abs(Phi-phiAt(distAt(0)))/p.R:0;
+  return {T,d,Phi,dPhi,E,I,q};
+}
+function sceneM(){
+  const st=stateM(tm),Y=255,R=72,turns=6,pitch=22,coilW=turns*pitch;
+  let s='',coilL,faceX;
+  if(p.mover==='magnet'){coilL=480;faceX=coilL-st.d*PX}else{faceX=230;coilL=faceX+st.d*PX}
+  // άξονας
+  s+=line(30,Y,740,Y,C.grid,1.2,'stroke-dasharray="4 6"');
+  // μαγνήτης: το άκρο faceX βλέπει το πηνίο
+  const ML=150,MH=44,near=p.pole,far=p.pole==='N'?'S':'N',col=k=>k==='N'?C.N:C.S;
+  s+=`<rect x="${(faceX-ML).toFixed(1)}" y="${Y-MH/2}" width="${ML/2}" height="${MH}" fill="${col(far)}" rx="4"/><rect x="${(faceX-ML/2).toFixed(1)}" y="${Y-MH/2}" width="${ML/2}" height="${MH}" fill="${col(near)}" rx="4"/>`;
+  s+=label(faceX-ML*.75,Y+7,far,'#0b1628',22,'middle',800)+label(faceX-ML*.25,Y+7,near,'#0b1628',22,'middle',800);
+  // πηνίο: συνεχής έλικα (δεξιόστροφη κατά +x), μπροστινά τμήματα συνεχή, πίσω διακεκομμένα
+  const X=(ph)=>coilL+pitch*ph/(2*Math.PI)+.22*R*Math.sin(ph),Yc=ph=>Y-R*Math.cos(ph);
+  for(let k=0;k<turns;k++){
+    const back=[],front=[];
+    for(let i=0;i<=24;i++){const ph=2*Math.PI*k+Math.PI*i/24;front.push([X(ph),Yc(ph)])}
+    for(let i=0;i<=24;i++){const ph=2*Math.PI*k+Math.PI+Math.PI*i/24;back.push([X(ph),Yc(ph)])}
+    s+=poly(back,C.wire,2,'stroke-dasharray="5 4" opacity=".65"')+poly(front,C.wire,3.4);
+  }
+  const xK=X(0),xL=X(2*Math.PI*turns);
+  // κύκλωμα και γαλβανόμετρο
+  const gx=(xK+xL)/2,gy=440;
+  s+=poly([[xK,Y-R],[xK-20,Y-R-28],[xK-20,gy],[gx-26,gy]],C.wire,2.4);
+  if(p.circ==='closed')s+=poly([[xL,Y-R],[xL+20,Y-R-28],[xL+20,gy],[gx+26,gy]],C.wire,2.4);
+  else s+=poly([[xL,Y-R],[xL+20,Y-R-28],[xL+20,gy-40]],C.wire,2.4)+line(xL+20,gy-40,xL+44,gy-62,C.wire,2.4)+`<circle cx="${xL+20}" cy="${gy-40}" r="3.5" fill="${C.wire}"/><circle cx="${xL+20}" cy="${gy}" r="3.5" fill="${C.wire}"/>`+poly([[xL+20,gy],[gx+26,gy]],C.wire,2.4);
+  s+=`<circle cx="${gx}" cy="${gy}" r="26" fill="#142238" stroke="${C.muted}" stroke-width="2"/>`+label(gx,gy+18,'G',C.muted,12);
+  const defl=hide?0:Math.max(-1,Math.min(1,st.I/1e-2))*70*Math.PI/180;
+  s+=line(gx,gy+8,gx+30*Math.sin(defl),gy+8-30*Math.cos(defl),hide?C.muted:C.I,2.4);
+  s+=label(xK-34,Y-R-30,'Κ',C.text,16,'middle',700)+label(xL+38,Y-R-30,'Λ',C.text,16,'middle',700);
+  // εξωτερικό πεδίο μέσα στο πηνίο (+x αν βλέπει N)
+  const bdir=p.pole==='N'?1:-1,mid=(xK+xL)/2;
+  s+=arrow(mid-50*bdir,Y-22,mid+50*bdir,Y-22,C.B,2.6)+label(mid,Y+R+22,'B μαγνήτη',C.B,13,'middle',700);
+  const on=Math.abs(st.dPhi)>1e-7;
+  if(!hide&&on){
+    const bind=-Math.sign(st.dPhi);     // +1: επαγωγικό πεδίο κατά +x
+    if(p.circ==='closed'){
+      s+=arrow(mid+50*bind*-1,Y+24,mid+50*bind,Y+24,C.Bind,2.6)+label(mid,Y+R+40,'B επαγωγικό',C.Bind,13,'middle',700);
+      // ρεύμα στα μπροστινά τμήματα: προς τα κάτω όταν το επαγωγικό πεδίο είναι κατά +x
+      for(let k=0;k<turns;k++){const ph=2*Math.PI*k+Math.PI/2,x=X(ph),yy=Y;const dy=bind>0?1:-1;s+=arrow(x,yy-18*dy-8*dy,x,yy+18*dy-8*dy,C.I,2.6,9)}
+      // πόλοι του πηνίου
+      const left=bind>0?'S':'N',right=bind>0?'N':'S';
+      s+=label(xK-46,Y+96,left,col(left),24,'middle',800)+label(xL+44,Y+96,right,col(right),24,'middle',800);
+      // δυνάμεις: άπωση όταν πλησιάζουν, έλξη όταν απομακρύνονται
+      const repel=left===near,mag=Math.min(80,18+Math.abs(st.I)/1e-2*60);
+      const fm=repel?-1:1;   // στον μαγνήτη: −x άπωση
+      s+=arrow(faceX-ML/2,Y-MH/2-16,faceX-ML/2+fm*mag,Y-MH/2-16,C.F,3)+label(faceX-ML/2+fm*mag/2,Y-MH/2-26,'F',C.F,15,'middle',700);
+      s+=arrow(mid,Y-R-46,mid-fm*mag,Y-R-46,C.F,3);
+      s+=label(380,505,repel?'Ομώνυμοι πόλοι απέναντι: άπωση':'Ετερώνυμοι πόλοι απέναντι: έλξη',C.F,16,'middle',700);
+    }else{
+      const plus=bind>0?'Λ':'Κ',xp=plus==='Κ'?xK-20:xL+20;
+      s+=label(xp+(plus==='Κ'?-18:18),gy-18,'+',C.plus,28,'middle',800);
+      s+=label(380,505,'Ανοικτό κύκλωμα: ΗΕΔ ναι, ρεύμα και δύναμη όχι · θετικός πόλος το '+plus,C.plus,15,'middle',700);
+    }
+  }
+  if(!hide&&!on)s+=label(380,505,p.motion==='still'||tm>=st.T||tm<=0?'Η ροή δεν μεταβάλλεται: καμία ΗΕΔ':'',C.muted,15);
+  s+=label(60,40,'t = '+fmt(tm)+' s',C.muted,15,'start');
+  return s;
+}
+function peakM(){const T=stateM(0).T;let e=0;for(let i=1;i<200;i++)e=Math.max(e,Math.abs(stateM(T*i/200).E));return e}
+function metricsM(){const st=stateM(tm),pk=peakM();return [['Φ ανά σπείρα',si(st.Phi,'Wb')],['ΗΕΔ E',si(st.E,'V')],['Ρεύμα I',p.circ==='closed'?si(st.I,'A'):'0 A'],['Φορτίο q',si(st.q,'C')],['Μέγιστη |E| της κίνησης',si(pk,'V')],['Μέγιστο |I| της κίνησης',p.circ==='closed'?si(pk/p.R,'A'):'0 A']]}
+
+/* ==========================================================================
+   Διάταξη f — Πτώση μαγνήτη από δακτύλιο (ποιοτική)
+   ========================================================================== */
+const FA=.3,FG=9.8,FK=.3,Z0=.55,ZEND=-.62;
+const fphi=z=>1/Math.pow(1+(z/FA)**2,1.5), fdphi=z=>-3*z/(FA*FA)*Math.pow(1+(z/FA)**2,-2.5);
+function fallReset(){fall={t:0,mags:[{z:Z0,v:0,closed:true,Q:0},{z:Z0,v:0,closed:false,Q:0}]}}
+function fallStep(dt){for(const m of fall.mags){if(m.z<=ZEND)continue;const n=8;for(let i=0;i<n;i++){const h=dt/n,dP=fdphi(m.z),brake=m.closed?FK*dP*dP*m.v:0;m.v+=(-FG-brake)*h;m.Q+=m.closed?FK*dP*dP*m.v*m.v*h:0;m.z+=m.v*h}}fall.t+=dt}
+const fallActive=()=>p.ring==='both'?[0,1]:p.ring==='closed'?[0]:[1];
+function sceneF(){
+  if(!fall)fallReset();
+  const idx=fallActive(),cols=idx.length===2?[230,530]:[380],ringY=290,S=420,toY=z=>ringY-z*S;
+  let s='';
+  idx.forEach((k,j)=>{
+    const m=fall.mags[k],cx=cols[j],y=toY(m.z),closed=m.closed;
+    s+=label(cx,34,closed?'Κλειστός δακτύλιος':'Κομμένος δακτύλιος',C.text,16,'middle',700);
+    // δακτύλιος (πίσω μισό)
+    s+=`<path d="M${cx-78} ${ringY} A78 20 0 0 1 ${cx+78} ${ringY}" fill="none" stroke="${C.wire}" stroke-width="5" opacity=".7"/>`;
+    // μαγνήτης (κατακόρυφος)
+    const H=120,W=34,down=p.pole,up=p.pole==='N'?'S':'N',col=q=>q==='N'?C.N:C.S;
+    if(m.z>ZEND-.2){s+=`<rect x="${cx-W/2}" y="${(y-H/2).toFixed(1)}" width="${W}" height="${H/2}" fill="${col(up)}" rx="4"/><rect x="${cx-W/2}" y="${y.toFixed(1)}" width="${W}" height="${H/2}" fill="${col(down)}" rx="4"/>`;
+      s+=label(cx,y-H/4+7,up,'#0b1628',19,'middle',800)+label(cx,y+H/4+7,down,'#0b1628',19,'middle',800)}
+    // δακτύλιος (μπροστινό μισό) με ή χωρίς σχισμή
+    if(closed)s+=`<path d="M${cx-78} ${ringY} A78 20 0 0 0 ${cx+78} ${ringY}" fill="none" stroke="${C.wire}" stroke-width="5"/>`;
+    else s+=`<path d="M${cx-78} ${ringY} A78 20 0 0 0 ${cx-8} ${ringY+20}" fill="none" stroke="${C.wire}" stroke-width="5"/><path d="M${cx+8} ${ringY+20} A78 20 0 0 0 ${cx+78} ${ringY}" fill="none" stroke="${C.wire}" stroke-width="5"/>`;
+    const dP=fdphi(m.z)*m.v,active=Math.abs(dP)>.5&&m.z>ZEND;   // ρυθμός μεταβολής ροής (ποιοτικά)
+    const brake=closed?FK*fdphi(m.z)**2*m.v:0,ratio=Math.abs(brake)/FG;
+    if(!hide&&m.z>ZEND){
+      // βάρος και δύναμη δακτυλίου
+      s+=arrow(cx+W/2+16,y,cx+W/2+16,y+54,C.muted,3)+label(cx+W/2+30,y+48,'w',C.muted,15,'start',700);
+      if(ratio>.03)s+=arrow(cx-W/2-16,y,cx-W/2-16,y-Math.min(90,54*ratio),C.F,3)+label(cx-W/2-30,y-Math.min(90,54*ratio)+12,'F',C.F,15,'end',700);
+      s+=label(cx,488,ratio>.03?'α < g':'α = g',ratio>.03?C.F:C.muted,20,'middle',800);
+      if(active){
+        // φορά του μαγνητικού πεδίου του μαγνήτη (κατά τον πόλο που βλέπει κάτω): m̂ = −y για N κάτω
+        const mhat=p.pole==='N'?-1:1,dPhi=fdphi(m.z)*m.v,bind=-Math.sign(dPhi)*mhat;   // +1: επαγωγικό πεδίο προς τα πάνω
+        if(closed){
+          const top=bind>0?'N':'S',bot=bind>0?'S':'N';
+          s+=label(cx-104,ringY-10,top,col(top),20,'middle',800)+label(cx-104,ringY+26,bot,col(bot),20,'middle',800);
+          s+=arrow(cx-24*bind,ringY+20,cx+24*bind,ringY+20,C.I,3,10);
+        }else s+=`<rect x="${cx-84}" y="${ringY+96}" width="168" height="26" rx="6" fill="${C.bg}" opacity=".9"/>`+label(cx,ringY+114,'ΗΕΔ ναι, ρεύμα όχι',C.plus,14,'middle',700);
+      }
+    }
+    // ποιοτική ενεργειακή μπάρα
+    if(!hide){const U=Math.max(0,m.z-ZEND),K=m.v*m.v/(2*FG),Q=m.Q/FG,tot=Z0-ZEND,bx=cx+92,bh=200,by=70;
+      const hU=bh*U/tot,hK=bh*K/tot,hQ=bh*Math.max(0,tot-U-K)/tot;
+      s+=`<rect x="${bx}" y="${by}" width="22" height="${bh}" fill="none" stroke="${C.frame}"/>`;
+      let yy=by+bh;for(const [h,c,t] of [[hU,C.gPhi,'U'],[hK,C.gI,'K'],[closed?hQ:0,C.gE,'Q']]){if(h>.5){s+=`<rect x="${bx}" y="${(yy-h).toFixed(1)}" width="22" height="${h.toFixed(1)}" fill="${c}"/>`}yy-=h}
+      s+=label(bx+11,by+bh+18,'U K Q',C.muted,11)}
+  });
+  if(!hide)s+=`<g>${label(40,512,'U: δυναμική · K: κινητική · Q: θερμότητα στον δακτύλιο (ποιοτικά)',C.muted,12,'start')}</g>`;
+  return s;
+}
+
+/* ==========================================================================
+   Διάταξη b — Μεταβαλλόμενο πεδίο B(t)
+   ========================================================================== */
+function segs(){const a=[{t0:0,t1:p.dt,b0:p.B1,b1:p.B2},{t0:p.dt,t1:2*p.dt,b0:p.B2,b1:p.B2}];if(p.back)a.push({t0:2*p.dt,t1:3*p.dt,b0:p.B2,b1:p.B1});return a}
+const totalB=()=>(p.back?3:2)*p.dt;
+function Bat(t){for(const g of segs())if(t<=g.t1)return g.b0+(g.b1-g.b0)*Math.max(0,t-g.t0)/(g.t1-g.t0);return segs().at(-1).b1}
+function dBat(t){for(const g of segs())if(t<g.t1-1e-12)return t<g.t0?0:(g.b1-g.b0)/(g.t1-g.t0);return 0}
+function stateB(t){
+  const A=p.A*1e-4,perp=p.orient==='perp',B=Bat(t),Phi=perp?B*A:0,dPhi=perp&&t<totalB()?dBat(t)*A:0;
+  const E=-p.N*dPhi,I=E/p.R;
+  // φορτίο και θερμότητα έως τη στιγμή t (τμηματικά σταθερός ρυθμός)
+  let q=0,Q=0;for(const g of segs()){const a=g.t0,b=Math.min(t,g.t1);if(b<=a)continue;const r=perp?p.N*A*(g.b1-g.b0)/(g.t1-g.t0)/p.R:0;q+=Math.abs(r)*(b-a);Q+=r*r*p.R*(b-a)}
+  return {B,Phi,dPhi,E,I,q,Q,P:I*I*p.R};
+}
+function sceneB(){
+  const st=stateB(tm),perp=p.orient==='perp',Bmax=Math.max(.1,p.B1,p.B2);
+  let s='';const cx=300,cy=255,H=110;
+  if(perp){
+    const r=2+7*st.B/Bmax;
+    for(let x=60;x<=560;x+=50)for(let y=50;y<=460;y+=50){if(r>2.2)s+=p.dir==='out'?dotOut(x,y,r,C.B):cross(x,y,r,C.B)}
+    s+=`<rect x="${cx-H}" y="${cy-H}" width="${2*H}" height="${2*H}" fill="${C.wire}" fill-opacity=".08" stroke="${C.wire}" stroke-width="5" rx="3"/>`;
+    s+=`<rect x="${cx-140}" y="${cy+H+12}" width="280" height="26" rx="6" fill="${C.bg}" opacity=".9"/>`+label(cx,cy+H+30,'A = '+(p.A>=10000?fmt(p.A/10000)+' m²':fmt(p.A)+' cm²')+' · N = '+p.N+' · R = '+fmt(p.R)+' Ω',C.muted,14);
+  }else{
+    for(let y=60;y<=450;y+=50)s+=`<g opacity="${(.25+.75*st.B/Bmax).toFixed(2)}">`+arrow(60,y,560,y,C.B,1.8,9)+'</g>';
+    s+=line(cx-H,cy,cx+H,cy,C.wire,7)+label(cx,cy+34,'πλαίσιο (το βλέπουμε από το πλάι, παράλληλο στο B)',C.muted,13);
+  }
+  s+=`<rect x="50" y="12" width="250" height="26" rx="6" fill="${C.bg}"/>`+label(60,30,'t = '+fmt(tm<1?tm*1000:tm)+(tm<1?' ms':' s')+' · B = '+fmt(st.B)+' T',C.text,15,'start',700);
+  const on=Math.abs(st.dPhi)>1e-12;
+  if(!hide&&perp&&on){
+    // επαγωγικό πεδίο: αντίθετο στη μεταβολή
+    const Bsign=p.dir==='out'?1:-1,ind=-Math.sign(st.dPhi)*Bsign;      // +1: προς τον αναγνώστη
+    s+=`<rect x="${cx-62}" y="${cy-32}" width="124" height="92" rx="8" fill="${C.bg}" opacity=".9"/>`+(ind>0?dotOut(cx,cy,22,C.Bind):cross(cx,cy,22,C.Bind))+label(cx,cy+48,'B επαγωγικό',C.Bind,14,'middle',700);
+    // φορά ρεύματος: ⊙ ↔ αντίθετα των δεικτών, ⊗ ↔ με τους δείκτες
+    const cw=ind<0,L=34;
+    const mids=[[cx,cy-H,cw?1:-1,0],[cx+H,cy,0,cw?1:-1],[cx,cy+H,cw?-1:1,0],[cx-H,cy,0,cw?-1:1]];
+    for(const [x,y,dx,dy] of mids)s+=arrow(x-dx*L,y-dy*L,x+dx*L,y+dy*L,C.I,3.4,12);
+    s+=`<rect x="${cx-130}" y="${cy-H-38}" width="260" height="28" rx="6" fill="${C.bg}" opacity=".9"/>`+label(cx,cy-H-18,cw?'↻ με τους δείκτες του ρολογιού':'↺ αντίθετα των δεικτών',C.I,15,'middle',700);
+  }
+  if(!hide&&!on)s+=label(cx,488,perp?'Το B δεν μεταβάλλεται: E = 0':'Φ = 0 όποιο κι αν είναι το B: E = 0',C.muted,15);
+  // μικρή γραφική B(t) στη δεξιά πλευρά
+  const gx=600,gy=70,gw=140,gh=110,T=totalB();
+  s+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="${C.frame}"/>`;
+  const pts=[];for(let i=0;i<=60;i++){const t=T*i/60;pts.push([gx+gw*t/T,gy+gh-gh*Bat(t)/Bmax*.9])}
+  s+=poly(pts,C.gB,2)+`<circle cx="${(gx+gw*Math.min(tm,T)/T).toFixed(1)}" cy="${(gy+gh-gh*st.B/Bmax*.9).toFixed(1)}" r="4.5" fill="${C.I}"/>`+label(gx+gw/2,gy-8,'B(t)',C.gB,13,'middle',700);
+  return s;
+}
+function metricsB(){const st=stateB(tm);return [['Φ ανά σπείρα',si(st.Phi,'Wb')],['ΗΕΔ E',si(st.E,'V')],['Ρεύμα I',si(st.I,'A')],['Φορτίο q',si(st.q,'C')],['Ρυθμός θερμότητας P',si(st.P,'W')],['Θερμότητα Q',si(st.Q,'J')]]}
+
+/* ==========================================================================
+   Γραφικές παραστάσεις
+   ========================================================================== */
+const GOPTS={r:[['phi','Φ – θ']],m:[['phi','Φ – t'],['E','E – t'],['I','I – t']],f:[['v','Μέτρο ταχύτητας – χρόνος (ποιοτικά)']],b:[['B','B – t'],['phi','Φ – t'],['E','E – t'],['I','I – t']]};
+function plot(series,xr,xlab,ylab,marker,unitNote){
+  const L=56,Rr=465,T=18,Bt=232,xs=x=>L+(Rr-L)*(x-xr[0])/(xr[1]-xr[0]);
+  let lo=0,hi=0;for(const sr of series)for(const v of sr.pts){lo=Math.min(lo,v[1]);hi=Math.max(hi,v[1])}
+  if(hi-lo<1e-15){hi=1;lo=-1}const pad=(hi-lo)*.08;hi+=pad;if(lo<0)lo-=pad;
+  const ys=y=>Bt-(Bt-T)*(y-lo)/(hi-lo);let g='';
+  g+=line(L,T,L,Bt,C.muted,1.4)+line(L,ys(0),Rr,ys(0),C.muted,1.4);
+  g+=label(L-6,T+4,unitNote?ylab:ylab,C.muted,13,'end')+label(Rr,ys(0)+(lo<0?-8:18),xlab,C.muted,13,'end');
+  if(unitNote!==false){g+=label(L-6,ys(hi-pad)+4,unitNote(hi-pad),C.muted,11,'end');if(lo<0)g+=label(L-6,ys(lo+pad)+4,unitNote(lo+pad),C.muted,11,'end');
+    g+=label(L,Bt+18,fmt(xr[0]),C.muted,11)+label(Rr,Bt+18,fmtX(xr[1]),C.muted,11)}
+  for(const sr of series)g+=poly(sr.pts.map(([x,y])=>[xs(x),ys(y)]),sr.c,sr.w||2.4,sr.extra||'');
+  if(marker)g+=`<circle cx="${xs(marker[0]).toFixed(1)}" cy="${ys(marker[1]).toFixed(1)}" r="5" fill="${C.I}"/>`;
+  return g;
+}
+let fmtX=fmt;
+function graph(){
+  const k=$('gx').value;let g='';fmtX=fmt;
+  if(mode==='r'){const pts=[];for(let i=0;i<=180;i++){const t=360*i/180;pts.push([t,flux(p.B,p.A,t)])}
+    g=plot([{pts,c:C.gPhi}],[0,360],'θ (°)','Φ',[((thAbs%360)+360)%360,flux(p.B,p.A,thAbs)],v=>si(v,'Wb'));fmtX=fmt}
+  else if(mode==='m'){const T=stateM(0).T,pts=[];for(let i=0;i<=200;i++){const t=T*i/200,st=stateM(t);pts.push([t,k==='phi'?st.Phi:k==='E'?st.E:st.I])}
+    const cur=stateM(tm),u=k==='phi'?'Wb':k==='E'?'V':'A';g=plot([{pts,c:k==='phi'?C.gPhi:k==='E'?C.gE:C.gI}],[0,T],'t (s)',k==='phi'?'Φ':k,[tm,k==='phi'?cur.Phi:k==='E'?cur.E:cur.I],v=>si(v,u))}
+  else if(mode==='f'){const sim={t:0,mags:[{z:Z0,v:0,closed:true,Q:0},{z:Z0,v:0,closed:false,Q:0}]},keep=fall;fall=sim;const A=[],B=[];for(let i=0;i<=400&&(fall.mags[0].z>ZEND||fall.mags[1].z>ZEND);i++){A.push([fall.t,Math.abs(fall.mags[0].v)]);B.push([fall.t,Math.abs(fall.mags[1].v)]);fallStep(.0025)}fall=keep;
+    const T=Math.max(A.at(-1)[0],B.at(-1)[0]),ser=[];if(p.ring!=='closed')ser.push({pts:B,c:C.gRef,extra:'stroke-dasharray="6 5"'});if(p.ring!=='cut')ser.push({pts:A,c:C.gI});
+    g=plot(ser,[0,T],'t','|υ|',null,false)+label(300,262,(p.ring==='both'?'συνεχής: κλειστός · διακεκομμένη: κομμένος':'')+' — χωρίς κλίμακα',C.muted,12)}
+  else{const T=totalB(),pts=[];for(let i=0;i<=300;i++){const t=T*i/300,st=stateB(Math.min(t,T*.99999));pts.push([t,k==='B'?st.B:k==='phi'?st.Phi:k==='E'?st.E:st.I])}
+    const cur=stateB(tm),u={B:'T',phi:'Wb',E:'V',I:'A'}[k];fmtX=x=>x<1?fmt(x*1000)+' ms':fmt(x)+' s';
+    g=plot([{pts,c:{B:C.gB,phi:C.gPhi,E:C.gE,I:C.gI}[k]}],[0,T],'t',k==='phi'?'Φ':k,[Math.min(tm,T),k==='B'?cur.B:k==='phi'?cur.Phi:k==='E'?cur.E:cur.I],v=>si(v,u))}
+  $('graph').innerHTML=g;$('graph').style.visibility=hide?'hidden':'visible';
+}
+
+/* ==========================================================================
+   Χειριστήρια, ενημέρωση, κίνηση
+   ========================================================================== */
+const FORMULA={r:'Φ = BA συνθ · q = N|ΔΦ|/R',m:'E = −N ΔΦ/Δt · I = |E|/R · q = N|ΔΦ|/R',f:'Κανόνας Lenz: το επαγωγικό ρεύμα αντιτίθεται στη σχετική κίνηση',b:'|E| = NA ΔB/Δt · I = |E|/R · P = I²R'};
+function setMode(m,reset=true){
+  mode=m;if(reset){p={...initial[m]};thAbs=th0=p.th||0;tm=0;fallReset()}
+  playing=false;txt('play','Έναρξη');
+  document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  const opt=(OPTS[m]||[]).map(([k,t,list])=>`<div class="control opt"><label>${t}</label><div class="buttons optrow" data-k="${k}">${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+  const sl=keys().map(k=>{const d=defOf(k);return `<div class="control"><label>${d[0]}<output id="out${k}"></output></label><input type="range" id="in${k}" min="${d[1]}" max="${d[2]}" step="${d[3]}" value="${p[k]}"></div>`}).join('');
+  const extra=m==='r'?`<div class="control opt"><label>Στροφή γύρω από τον άξονα</label><div class="buttons optrow">${[60,90,180,270,360].map(a=>`<button type="button" data-rot="${a}">${a}°</button>`).join('')}</div><div class="buttons" style="margin-top:8px"><button type="button" id="setRef">Νέα αρχική θέση</button></div></div>`:'';
+  $('controls').innerHTML=opt+sl+extra;
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;let v=b.dataset.v;if(k==='back')v=+v;p[k]=v;stopAt0();update()});
+  $('controls').querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>rotate(+b.dataset.rot));
+  if($('setRef'))$('setRef').onclick=()=>{th0=thAbs;update()};
+  keys().forEach(k=>$('in'+k).oninput=()=>{const v=+$('in'+k).value;if(k==='th'){thAbs=v}p[k]=v;if(mode!=='r')stopAt0();update()});
+  $('gx').innerHTML=GOPTS[m].map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+  $('gx').value=m==='m'?'I':m==='b'?'E':GOPTS[m][0][0];
+  update();
+}
+function stopAt0(){playing=false;tm=0;fallReset();txt('play','Έναρξη')}
+function rotate(deg){rotFrom=thAbs;rotTo=thAbs+deg;rotT=0;playing=true;txt('play','Παύση')}
+function metrics(){return mode==='r'?metricsR():mode==='m'?metricsM():mode==='b'?metricsB():[]}
+function update(){
+  keys().forEach(k=>{const d=defOf(k);let v=k==='th'?((thAbs%360)+360)%360:p[k];txt('out'+k,fmt(v));$('in'+k).value=v});
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>{const k=b.parentNode.dataset.k;b.classList.toggle('active',String(p[k])===b.dataset.v)});
+  const ms=metrics();
+  $('metrics').innerHTML=ms.map(([k,v])=>`<div class="metric"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  $('metrics').classList.toggle('hidden',!ms.length);
+  txt('formula',FORMULA[mode]);
+  $('metrics').style.visibility=hide?'hidden':'visible';$('formula').style.visibility=hide?'hidden':'visible';
+  txt('status',status());
+  scene();graph();
+}
+function status(){
+  if(hide)return 'Αποτελέσματα κρυμμένα — κάνε πρώτα την πρόβλεψή σου';
+  if(mode==='r')return 'Φ = '+si(flux(p.B,p.A,thAbs),'Wb')+' · θ = '+fmt(((thAbs%360)+360)%360)+'°';
+  if(mode==='m'){const st=stateM(tm);if(Math.abs(st.dPhi)<1e-7)return 'Η ροή δεν μεταβάλλεται: E = 0';return (st.dPhi*(p.pole==='N'?1:-1)>0?'|Φ| αυξάνεται':'|Φ| μειώνεται')+' · '+(p.circ==='closed'?'επαγωγικό ρεύμα':'ΗΕΔ χωρίς ρεύμα')}
+  if(mode==='f')return p.ring==='cut'?'Κομμένος δακτύλιος: χωρίς ρεύμα, ελεύθερη πτώση':'Ποιοτική επίδειξη — χωρίς αριθμητικές τιμές';
+  const st=stateB(tm);return Math.abs(st.dPhi)>1e-12?'Σταθερός ρυθμός ΔB/Δt = '+fmt(dBat(tm))+' T/s σε αυτό το τμήμα':'E = 0';
+}
+function scene(){$('drawing').innerHTML=mode==='r'?sceneR():mode==='m'?sceneM():mode==='f'?sceneF():sceneB()}
+function duration(){return mode==='m'?stateM(0).T:mode==='b'?totalB():0}
+function anim(t){
+  const dt=Math.min(50,t-last)/1000;last=t;
+  if(playing){
+    if(mode==='r'){rotT=Math.min(1,rotT+dt/(Math.abs(rotTo-rotFrom)/120));thAbs=rotFrom+(rotTo-rotFrom)*rotT;if(rotT>=1){playing=false;txt('play','Έναρξη')}update()}
+    else if(mode==='f'){fallStep(dt*.18);if(fall.mags.every((m,i)=>!fallActive().includes(i)||m.z<=ZEND)){playing=false;txt('play','Επανάληψη')}update()}
+    else{const T=duration(),speed=T/3.5;tm=Math.min(T,tm+dt*speed);if(tm>=T){playing=false;txt('play','Επανάληψη')}update()}
+  }
+  requestAnimationFrame(anim);
+}
+requestAnimationFrame(t=>{last=t;anim(t)});
+function play(){
+  if(playing){playing=false;txt('play','Συνέχεια');return}
+  if(mode==='r'){rotate(180);return}
+  if(mode==='f'){if(fall.mags.every((m,i)=>!fallActive().includes(i)||m.z<=ZEND))fallReset()}
+  else if(tm>=duration())tm=0;
+  playing=true;txt('play','Παύση');
+}
+document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('play').onclick=play;
+$('hide').onclick=()=>{hide=!hide;txt('hide',hide?'Εμφάνιση αποτελεσμάτων':'Απόκρυψη αποτελεσμάτων');update()};
+$('reset').onclick=()=>setMode(mode);
+$('gx').onchange=graph;
+
+/* ---------- Δράσεις «Πρόβλεψε» ---------- */
+$('acts').innerHTML=activities.map((a,i)=>`<option value="${i}">${i+1}. ${a[0]}</option>`).join('');
+function activity(){const i=+$('acts').value,a=activities[i];txt('task',a[0]);txt('explain',a[4]);$('answer').open=false;$('prev').disabled=i===0;$('nextAct').disabled=i===activities.length-1}
+function apply(which){
+  const a=activities[+$('acts').value];
+  setMode(a[1]);
+  Object.assign(p,a[2]);if(a[2].th!==undefined){thAbs=th0=a[2].th}
+  if(which===3){const c=a[3];for(const k in c)if(k!=='play'&&k!=='rot')p[k]=c[k];if(c.th!==undefined)thAbs=c.th}
+  setMode(a[1],false);$('answer').open=false;
+  if(which===3){if(a[3].rot)rotate(a[3].rot);else if(a[3].play){tm=0;fallReset();playing=true;txt('play','Παύση')}}
+}
+$('acts').onchange=activity;$('setup').onclick=()=>apply(2);$('change').onclick=()=>apply(3);
+$('prev').onclick=()=>{$('acts').selectedIndex--;activity()};$('nextAct').onclick=()=>{$('acts').selectedIndex++;activity()};
+
+/* ---------- Flashcards και εξάσκηση ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],fi=0,flipped=false,missed=[],known=0;
+function flashStart(a=cards){deck=shuffle(a);fi=0;missed=[];known=0;flipped=false;flashShow()}
+function flashShow(){txt('fp',`${Math.min(fi+1,deck.length)}/${deck.length} · Γνωρίζω ${known} · Επανάληψη ${missed.length}`);txt('ft',fi>=deck.length?'Ολοκλήρωσες τις κάρτες!':deck[fi][flipped?1:0]);$('known').disabled=$('miss').disabled=!flipped||fi>=deck.length;$('retry').disabled=!missed.length}
+$('face').onclick=()=>{if(fi<deck.length){flipped=!flipped;flashShow()}};
+function rate(ok){if(!flipped||fi>=deck.length)return;if(ok)known++;else missed.push(deck[fi]);fi++;flipped=false;flashShow()}
+$('known').onclick=()=>rate(true);$('miss').onclick=()=>rate(false);$('all').onclick=()=>flashStart();$('retry').onclick=()=>flashStart(missed);
+let quiz=[],qi=0,score=0,answered=false;
+function quizStart(){quiz=shuffle(questions);qi=0;score=0;quizShow()}
+function quizShow(){answered=false;$('nextQ').disabled=true;txt('qp',`${Math.min(qi+1,quiz.length)}/${quiz.length} · Σκορ ${score}`);$('options').innerHTML='';txt('feedback','');if(qi===quiz.length){txt('question',`Τελική βαθμολογία: ${score}/${quiz.length}`);return}const q=quiz[qi];txt('question',q[0]);
+  shuffle(q.slice(1)).forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.onclick=()=>{if(answered)return;answered=true;if(a===q[1])score++;Array.from($('options').children).forEach(c=>{c.disabled=true;if(c.dataset.a===q[1])c.classList.add('correct')});if(a!==q[1])b.classList.add('wrong');const f=(a===q[1]?'Σωστά! ':'Σωστή απάντηση: ')+q[1];$('feedback').dataset.raw=f;txt('feedback',f);$('nextQ').disabled=false};$('options').append(b)})}
+$('nextQ').onclick=()=>{qi++;quizShow()};$('restart').onclick=quizStart;
+function tab(id){['experiment','flash','quiz'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('toquiz').onclick=()=>tab('quiz');
+setMode('r');activity();flashStart();quizStart();
+
+</script></body></html>
