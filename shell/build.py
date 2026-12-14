@@ -10,6 +10,7 @@
   python3 shell/build.py interference                  # → preview/interference.html
   python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html
   python3 shell/build.py lorentz                       # → preview/lorentz.html
+  python3 shell/build.py laplace                       # → preview/laplace.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -169,6 +170,29 @@ LABS = {
             ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },
+    'laplace': {
+        'src': 'shell/src/laplace.html',
+        'out': 'preview/laplace.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        'css': ['ext-laplace.css'],
+        'js': ['meta-laplace.js', 'ext-laplace.js'],
+        # Δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (§3.1, 14/12/2026): window.SL_ACTIONS,
+        # τα εφαρμόζει το ext-laplace.js (ο πίνακας data του εργαστηρίου δεν είναι JSON).
+        'actions': 'actions-laplace.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα = η εγκεκριμένη παλέτα του Teacher Mode του ίδιου του εργαστηρίου.
+        'palette': {
+            '#0a1323': '#ffffff',
+            '#f3f7ff': '#18263a', '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ff9cae': '#b42348',
+            '#91a4bd': '#53647b', '#d9e4f5': '#68788d', '#a8bad1': '#334155', '#879bb7': '#7a8ba0',
+        },
+        # (1) το αρχείο δεν έχει ρητά <head>/<body>· (2) κουμπί γραφίδας (§15.0).
+        'patches': [
+            ('</style><main>', '</style></head><body><main>'),
+            ('</script></html>', '</script></body></html>'),
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
 }
 
 
@@ -217,13 +241,15 @@ def main():
 
     if lab.get('actions_format') == 'activities':
         html = rewrite_activities(html, json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), lab.get('drop_action_modes', []))
-    elif lab.get('actions'):
+    elif lab.get('actions') and lab.get('actions_format') != 'global':
         html = rewrite_actions(html, json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), lab.get('action_settings', {}), lab.get('drop_action_modes', []))
 
     css = '\n'.join((SHELL / f).read_text(encoding='utf-8') for f in ['shell.css', *lab['css']])
     logo = 'data:image/png;base64,' + base64.b64encode((SHELL / 'assets/logo-neo-epikentro.png').read_bytes()).decode()
     config = {'logo': logo, 'home': home, 'subject': lab['subject'], 'theme': 'light', 'palette': lab['palette']}
     scripts = ['window.SL_CONFIG=' + json.dumps(config, ensure_ascii=False) + ';']
+    if lab.get('actions_format') == 'global':
+        scripts.append('window.SL_ACTIONS=' + json.dumps(json.loads((SHELL / lab['actions']).read_text(encoding='utf-8')), ensure_ascii=False) + ';')
     scripts += [(SHELL / f).read_text(encoding='utf-8') for f in lab['js']]
     scripts.append((SHELL / 'shell.js').read_text(encoding='utf-8'))
     for s in scripts:
