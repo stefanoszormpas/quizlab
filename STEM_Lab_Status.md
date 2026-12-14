@@ -78,3 +78,6 @@ WaveLab 01 v5: εγκεκριμένο από τον διδάσκοντα 01/12/2
 
 ## 13/12/2026 — LorentzLab στο νέο κέλυφος: δημοσίευση
 Ο διδάσκων ενέκρινε την προεπισκόπηση. Η επίσημη έκδοση παράγεται με `python3 shell/build.py lorentz --out physics/grade-c/electromagnetism/lorentz.html --home ../../../index.html`. Περιεχόμενο: 17 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, 36 flashcards, 42 ερωτήσεις σε 5 ενότητες. Ο επιλογέας ταχυτήτων και ο φασματογράφος βρίσκονται στο MassSpecLab. Ο κατάλογος ενημερώθηκε. Επόμενο: MassSpecLab στη ροή shell/.
+
+## 14/12/2026 — LaplaceLab στο νέο κέλυφος: δημοσίευση
+Ο διδάσκων ενέκρινε την προεπισκόπηση. Επίσημη έκδοση με `python3 shell/build.py laplace --out physics/grade-c/electromagnetism/laplace.html --home ../../../index.html`. Περιεχόμενο: 29 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, 31 flashcards, 31 ερωτήσεις σε 6 ενότητες (το σωληνοειδές ως ξεχωριστή ενότητα). Επόμενο: MassSpecLab στη ροή shell/.
