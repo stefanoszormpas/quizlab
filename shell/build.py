@@ -191,6 +191,9 @@ LABS = {
             ('</style><main>', '</style></head><body><main>'),
             ('</script></html>', '</script></body></html>'),
             ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+            # (3) ετικέτες ρεύματος (I, I1, I2, I3): το βέλος μένει σκούρο πάνω στο ανοιχτό σύρμα,
+            #     η ετικέτα όμως παίρνει το χρώμα του ρεύματος, για να διαβάζεται και στο σκούρο φόντο.
+            ("if(t)txt([b[0]+7,b[1]-7],t,c)}", "if(t)txt([b[0]+7,b[1]-7],t,c===C.Idark?C.I:c)}"),
         ],
     },
 }

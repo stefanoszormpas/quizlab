@@ -15,3 +15,5 @@
 html.sl-light #lab .stage{background:#fff}
 .sl-teacher #teacherFormula{margin:6px 0 0;font-size:15px}
 .sl-playbar button{white-space:nowrap;font-size:15px;padding:6px 4px}
+/* Teacher: η οδηγία πάνω αριστερά, ώστε να μην πέφτει πάνω στη λωρίδα των μεγεθών (κάτω μέρος της σκηνής) */
+.sl-teacher #teacherHint{top:calc(var(--sl-tools-h,92px) + 8px);bottom:auto}
