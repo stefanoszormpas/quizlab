@@ -11,6 +11,7 @@
   python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html
   python3 shell/build.py lorentz                       # → preview/lorentz.html
   python3 shell/build.py laplace                       # → preview/laplace.html
+  python3 shell/build.py massspec                      # → preview/mass-spectrometer.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -194,6 +195,23 @@ LABS = {
             # (3) ετικέτες ρεύματος (I, I1, I2, I3): το βέλος μένει σκούρο πάνω στο ανοιχτό σύρμα,
             #     η ετικέτα όμως παίρνει το χρώμα του ρεύματος, για να διαβάζεται και στο σκούρο φόντο.
             ("if(t)txt([b[0]+7,b[1]-7],t,c)}", "if(t)txt([b[0]+7,b[1]-7],t,c===C.Idark?C.I:c)}"),
+        ],
+    },
+    'massspec': {
+        'src': 'shell/src/mass-spectrometer.html',
+        'out': 'preview/mass-spectrometer.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        'css': ['ext-massspec.css'],
+        'js': ['meta-massspec.js', 'ext-massspec.js'],
+        # Δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (§3.1, 14/12/2026): window.SL_ACTIONS (τα εφαρμόζει το ext).
+        'actions': 'actions-massspec.json',
+        'actions_format': 'global',
+        'palette': {
+            '#a8bad1': '#334155', '#243853': '#e6ecf4', '#54758f': '#7a8ba0',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ff9cae': '#b42348', '#78aaff': '#1d5fd1',
+        },
+        'patches': [
+            ('</style><body>', '</style></head><body>'),
         ],
     },
 }

@@ -15,9 +15,10 @@ python3 shell/build.py interference                       # → preview/interfer
 python3 shell/build.py interference --out physics/grade-c/waves/interference.html --home ../../../index.html   # επίσημη έκδοση
 python3 shell/build.py lorentz                            # → preview/lorentz.html (μετά την έγκριση: --out physics/grade-c/electromagnetism/lorentz.html)
 python3 shell/build.py laplace                            # → preview/laplace.html (μετά την έγκριση: --out physics/grade-c/electromagnetism/laplace.html)
+python3 shell/build.py massspec                           # → preview/mass-spectrometer.html (μετά την έγκριση: --out physics/grade-c/electromagnetism/mass-spectrometer.html)
 ```
 
 | `src/<lab>.html` | Το εγκεκριμένο αρχικό HTML του εργαστηρίου — πηγή για κάθε νέα παραγωγή |
 | `actions-<lab>.json` | Κείμενα δράσεων «Πρόβλεψε» σε αυτοτελή μορφή (§3.1): τίτλος, σκηνικό + ερώτηση, ερμηνεία |
 
-Εργαστήρια στη ροή: **WaveLab 02 Συμβολή** (δημοσιευμένο), **LorentzLab** (δημοσιευμένο), **LaplaceLab** (προεπισκόπηση, 14/12/2026), αρχικά **LorentzLab** (13/12/2026 — μεταφορά του πιλοτικού: Κατευθύνσεις Oxyz, Ελικοειδής κίνηση με σταθερούς άξονες, κάρτα παραμέτρων στο Teacher, εύρος ύλης χωρίς επιλογέα/φασματογράφο).
+Εργαστήρια στη ροή: **WaveLab 02 Συμβολή** (δημοσιευμένο), **LorentzLab** (δημοσιευμένο), **LaplaceLab** (δημοσιευμένο), **MassSpecLab** (προεπισκόπηση, 14/12/2026), αρχικά **LorentzLab** (13/12/2026 — μεταφορά του πιλοτικού: Κατευθύνσεις Oxyz, Ελικοειδής κίνηση με σταθερούς άξονες, κάρτα παραμέτρων στο Teacher, εύρος ύλης χωρίς επιλογέα/φασματογράφο).
