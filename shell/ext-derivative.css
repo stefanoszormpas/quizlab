@@ -1,0 +1,38 @@
+/* ---------- ΠαράγωγοςLab — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+#teacher,#theme{display:none!important}                 /* Teacher Mode και θέμα: στη μπάρα */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+/* Δράσεις «Πρόβλεψε» (§3.1) */
+#task{white-space:pre-line;font-size:17px;line-height:1.6}
+#task .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650;white-space:normal}
+#explain{font-size:16px;line-height:1.6}
+.sl-playbar button{white-space:nowrap;font-size:15px;padding:6px 4px}
+.sl-teach-btn.active{background:var(--sl-orange,#ff7a00);border-color:var(--sl-orange,#ff7a00)}
+html.sl-light .stage{background:#fff}
+@media (max-width:760px){
+  .modebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .modebar button{white-space:nowrap}
+  .control input[type=range]{height:28px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tools{flex-wrap:wrap}
+}
+.sl-topts strong{display:block;margin-top:8px}
+.sl-topts .buttons{gap:4px}
+html.sl-light .optrow button.active{color:#fff}
+@media (max-width:760px){.optrow button{font-size:13px;padding:6px 6px}}
+/* Τύποι MathJax (§11): ίδιο μέγεθος με το κείμενο γύρω τους */
+.sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap}
+.sl-math svg{display:inline-block;max-width:100%;height:auto;overflow:visible}
+#explain{white-space:pre-line}
+/* Σχήματα ερωτήσεων εξάσκησης */
+.dq-fig{max-width:340px;margin:12px 0 2px;font-size:14px;font-weight:400}
+.dq-fig svg{display:block;width:100%;height:auto}
+.dq-fig text{fill:currentColor;font-size:14px;font-family:system-ui,Arial,sans-serif}
+.dq-fig .ax{stroke:currentColor;stroke-width:1.4;opacity:.8}.dq-fig .axh{fill:currentColor;opacity:.8}
+.dq-fig polyline,.dq-fig line.cv,.dq-fig line.tg{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.dq-fig .cv{stroke:#8fb8ff}.dq-fig .cv2{stroke:#6ee7b7}.dq-fig .tg{stroke:#ff6b6b;stroke-width:2.2}
+.dq-fig .dash{stroke:currentColor;stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+.dq-fig .arc{fill:none;stroke:#e9b65d;stroke-width:2}
+.dq-fig .pt{fill:currentColor}.dq-fig .op{fill:var(--panel,#142238);stroke:currentColor;stroke-width:2}
+html.sl-light .dq-fig .cv{stroke:#1d4ed8}html.sl-light .dq-fig .cv2{stroke:#047857}html.sl-light .dq-fig .tg{stroke:#d32f2f}html.sl-light .dq-fig .arc{stroke:#b45309}
+.sl-rv-q .dq-fig{max-width:260px}

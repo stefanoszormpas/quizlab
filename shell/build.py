@@ -13,6 +13,7 @@
   python3 shell/build.py laplace                       # → preview/laplace.html
   python3 shell/build.py massspec                      # → preview/mass-spectrometer.html
   python3 shell/build.py faraday                       # → preview/faraday.html
+  python3 shell/build.py derivative                    # → preview/derivative.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -233,6 +234,25 @@ LABS = {
             '#b8a6ff': '#7e22ce', '#ff8fd8': '#c2185b', '#ffd477': '#111827', '#5fe3d2': '#d32f2f',
             '#e9b65d': '#b45309', '#ff6b6b': '#e53935', '#6fa8ff': '#1e6fd9', '#ff9cae': '#b42348',
             '#8fb8ff': '#2454a0', '#ffc46b': '#c2410c', '#6ee7b7': '#047857', '#c4b5fd': '#7e22ce', '#7a8ba6': '#64748b',
+            '#a8bad1': '#334155', '#142238': '#ffffff', '#0b1628': '#ffffff',
+        },
+        'patches': [],
+    },
+    'derivative': {
+        'src': 'shell/src/derivative.html',
+        'out': 'preview/derivative.html',
+        'subject': 'Μαθηματικά Γ΄ Λυκείου',
+        # Νέο εργαστήριο (15/12/2026), γραμμένο απευθείας για το κοινό κέλυφος, στο πρότυπο του FaradayLab:
+        # κοινός πίνακας Teacher Mode (teacher-board), δράσεις «Πρόβλεψε» από το actions-derivative.json.
+        'css': ['teacher-board.css', 'ext-derivative.css'],
+        'js': ['meta-derivative.js', 'ext-derivative.js', 'teacher-board.js', 'math-derivative.js', 'math-render.js'],
+        'actions': 'actions-derivative.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος (§15.5): Cf μπλε, Cg πράσινη, τέμνουσα πορτοκαλί (αριστερή μωβ), εφαπτομένη κόκκινη,
+        # σημεία μαύρα, Cf′ και ίχνος πετρόλ, βοηθητική ευθεία γκρι, γωνία ω καφέ.
+        'palette': {
+            '#8fb8ff': '#1d4ed8', '#6ee7b7': '#047857', '#ffc46b': '#e65100', '#c4b5fd': '#7e22ce',
+            '#ff6b6b': '#d32f2f', '#ffd477': '#111827', '#5fe3d2': '#0f766e', '#7a8ba6': '#64748b', '#e9b65d': '#b45309',
             '#a8bad1': '#334155', '#142238': '#ffffff', '#0b1628': '#ffffff',
         },
         'patches': [],
