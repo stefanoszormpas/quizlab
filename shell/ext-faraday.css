@@ -22,4 +22,6 @@ html.sl-light .optrow button.active{color:#fff}
 @media (max-width:760px){.optrow button{font-size:13px;padding:6px 6px}}
 /* Τύποι MathJax (§11): ίδιο μέγεθος με το κείμενο γύρω τους */
 .sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap}
-.sl-math svg{display:inline-block;max-width:100%;height:auto;overflow:visible}
+/* width/height:auto: το SVG κρατά το δικό του μέγεθος· αλλιώς ο γενικός κανόνας svg{width:100%} το τεντώνει όταν ακολουθεί στίξη (15/12/2026) */
+.sl-math{max-width:100%}
+.sl-math svg{display:inline-block;width:auto;height:auto;max-width:100%;overflow:visible}
