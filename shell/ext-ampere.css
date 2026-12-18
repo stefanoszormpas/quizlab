@@ -1,0 +1,30 @@
+/* ---------- AmpereLab — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+#teacher,#theme{display:none!important}                 /* Teacher Mode και θέμα: στη μπάρα */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+/* Δράσεις «Πρόβλεψε» (§3.1) */
+#task{white-space:pre-line;font-size:17px;line-height:1.6}
+#task .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650;white-space:normal}
+#explain{font-size:16px;line-height:1.6}
+.sl-playbar button{white-space:nowrap;font-size:15px;padding:6px 4px}
+.sl-teach-btn.active{background:var(--sl-orange,#ff7a00);border-color:var(--sl-orange,#ff7a00)}
+html.sl-light .stage{background:#fff}
+@media (max-width:760px){
+  .modebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .modebar button{white-space:nowrap}
+  .control input[type=range]{height:28px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tools{flex-wrap:wrap}
+}
+.sl-topts strong{display:block;margin-top:8px}
+.sl-topts .buttons{gap:4px}
+html.sl-light .optrow button.active{color:#fff}
+@media (max-width:760px){.optrow button{font-size:13px;padding:6px 6px}}
+/* Τύποι MathJax (§11): ίδιο μέγεθος με το κείμενο γύρω τους */
+.sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap}
+/* width/height:auto: το SVG κρατά το δικό του μέγεθος· αλλιώς ο γενικός κανόνας svg{width:100%} το τεντώνει όταν ακολουθεί στίξη (15/12/2026) */
+.sl-math{max-width:100%}
+.sl-math svg{display:inline-block;width:auto;height:auto;max-width:100%;overflow:visible}
+
+/* AmpereLab: κουμπιά αλλαγής πηνίου σε δύο στήλες στο κινητό */
+@media (max-width:760px){[data-op]{flex:1 1 45%}}

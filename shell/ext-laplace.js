@@ -11,6 +11,12 @@ if(typeof render!=='function'||typeof choose!=='function'||typeof quizRender!=='
 /* ---------- Δράσεις «Πρόβλεψε» (§3.1) ----------
    Τα κείμενα (window.SL_ACTIONS, από actions-laplace.json) αντικαθιστούν τίτλο, ερώτηση και ερμηνεία.
    Οι ρυθμίσεις των κουμπιών «1. Αρχικές ρυθμίσεις» / «2. Δοκίμασε τη μεταβολή» μένουν ίδιες. */
+/* Το σωληνοειδές μεταφέρθηκε στο AmpereLab (18/12/2026): οι δράσεις και οι ερωτήσεις του έχουν βγει από τα data/studyData
+   (διόρθωση στο build.py)· εδώ βγαίνουν και από τα κείμενα δράσεων και από τον χαρακτηρισμό της εξάσκησης. */
+const DROP=window.SL_DROPPED;
+if(DROP){const M=window.SL_QUIZ_META;
+  if(Array.isArray(window.SL_ACTIONS)&&window.SL_ACTIONS.length===data.length+DROP.acts.length)window.SL_ACTIONS=window.SL_ACTIONS.filter((t,i)=>!DROP.acts.includes(i));
+  if(M&&Array.isArray(M.tags)){M.tags=M.tags.filter((t,i)=>!DROP.qs.includes(i));if(M.why)M.why=M.why.filter((t,i)=>!DROP.qs.includes(i));M.cats=M.cats.filter(c=>M.tags.some(t=>t[0]===c.id))}}
 function styleActions(){
   const T=window.SL_ACTIONS;
   if(Array.isArray(T)&&T.length===data.length){

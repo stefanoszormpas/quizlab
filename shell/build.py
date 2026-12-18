@@ -14,6 +14,7 @@
   python3 shell/build.py massspec                      # → preview/mass-spectrometer.html
   python3 shell/build.py faraday                       # → preview/faraday.html
   python3 shell/build.py derivative                    # → preview/derivative.html
+  python3 shell/build.py ampere                        # → preview/ampere.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -197,6 +198,15 @@ LABS = {
             # (3) ετικέτες ρεύματος (I, I1, I2, I3): το βέλος μένει σκούρο πάνω στο ανοιχτό σύρμα,
             #     η ετικέτα όμως παίρνει το χρώμα του ρεύματος, για να διαβάζεται και στο σκούρο φόντο.
             ("if(t)txt([b[0]+7,b[1]-7],t,c)}", "if(t)txt([b[0]+7,b[1]-7],t,c===C.Idark?C.I:c)}"),
+            # (4) Το σωληνοειδές μεταφέρθηκε στο AmpereLab (απόφαση διδάσκοντα 18/12/2026): φεύγουν η διάταξη,
+            #     οι 2 δράσεις, οι 3 ερωτήσεις/κάρτες της (δύο με διάταξη 'solenoid' και μία χωρίς διάταξη, για σωληνοειδή). Οι θέσεις τους (window.SL_DROPPED) αφαιρούνται από τα
+            #     κείμενα δράσεων και το SL_QUIZ_META στο ext-laplace.js. Αναστρέψιμο: αρκεί να σβηστούν αυτές οι δύο διορθώσεις.
+            ('<option value="solenoid">Σωληνοειδές</option>', ''),
+            ('"2", ["1", "1/2", "4"]]]);\nlet act=0;',
+             '"2", ["1", "1/2", "4"]]]);\n'
+             "window.SL_DROPPED={acts:data.map((a,i)=>a[1]==='solenoid'?i:-1).filter(i=>i>=0),qs:studyData.map((a,i)=>a[1]==='solenoid'||/σωληνοειδ/i.test(a[6]||'')?i:-1).filter(i=>i>=0)};"
+             "for(let i=studyData.length-1;i>=0;i--)if(SL_DROPPED.qs.includes(i))studyData.splice(i,1);"
+             "for(let i=data.length-1;i>=0;i--)if(data[i][1]==='solenoid')data.splice(i,1);\nlet act=0;"),
         ],
     },
     'massspec': {
@@ -254,6 +264,25 @@ LABS = {
             '#8fb8ff': '#1d4ed8', '#6ee7b7': '#047857', '#ffc46b': '#e65100', '#c4b5fd': '#7e22ce',
             '#ff6b6b': '#d32f2f', '#ffd477': '#111827', '#5fe3d2': '#0f766e', '#7a8ba6': '#64748b', '#e9b65d': '#b45309',
             '#a8bad1': '#334155', '#142238': '#ffffff', '#0b1628': '#ffffff',
+        },
+        'patches': [],
+    },
+    'ampere': {
+        'src': 'shell/src/ampere.html',
+        'out': 'preview/ampere.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (18/12/2026), στο πρότυπο του FaradayLab. Το σωληνοειδές μεταφέρθηκε από το LaplaceLab
+        # (ίδια έλικα, ίδια χάλκινα χρώματα)· στο LaplaceLab αφαιρείται με τις διορθώσεις της καταχώρισης 'laplace'.
+        'css': ['teacher-board.css', 'ext-ampere.css'],
+        'js': ['meta-ampere.js', 'ext-ampere.js', 'teacher-board.js', 'math-ampere.js', 'math-render.js'],
+        'actions': 'actions-ampere.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος (§15.5): πεδίο B πετρόλ (όπως στο LaplaceLab), ρεύμα σκούρο βέλος πάνω στον χαλκό,
+        # ετικέτες ρεύματος και ⊙/⊗ ώχρα, αμπεριανή διαδρομή πορτοκαλί, πόλοι N κόκκινος / S μπλε.
+        'palette': {
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ffc46b': '#c2410c', '#ff6b6b': '#e53935', '#6fa8ff': '#1e6fd9',
+            '#e9b65d': '#b45309', '#7a8ba6': '#64748b', '#a8bad1': '#334155', '#f3f7ff': '#18263a',
+            '#0b1628': '#ffffff', '#142238': '#ffffff',
         },
         'patches': [],
     },

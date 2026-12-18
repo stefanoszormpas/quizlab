@@ -1,0 +1,460 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AmpereLab</title><style>
+:root{color-scheme:dark;--bg:#0c1424;--panel:#142238;--line:#2b405b;--muted:#a8bad1;--cyan:#62e4d3;--gold:#ffd477;--white:#f3f7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.brand{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.brandmark img{display:block;width:min(180px,30vw);height:auto;opacity:.96}h1{font-size:clamp(24px,4vw,37px);line-height:1.16;margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0;color:var(--muted)}.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:var(--white);background:#243853;border:1px solid #45607e;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{background:#345274}button.active,button.primary{background:var(--cyan);color:#092620;border-color:var(--cyan);font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stage{background:#0a1323;border:1px solid var(--line);border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,Arial,sans-serif}.status{font-weight:750;color:var(--cyan);margin-top:12px}.control{padding:10px 0;border-bottom:1px solid var(--line)}.control label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.angle-fine{display:flex;gap:8px;justify-content:space-between;margin:8px 0 2px}.angle-fine button{min-height:44px;min-width:76px;font-weight:650;touch-action:manipulation}.angle-fine button:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px;cursor:pointer}.small{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(18px,2.5vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums}.bars{margin:10px 0}.bar{display:flex;height:25px;border-radius:5px;overflow:hidden;background:#283950}.bar div{transition:width .15s}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.formula{font-size:20px;color:var(--white);margin:9px 0}.graphhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.quiz{max-width:780px;margin:auto}.answers{display:grid;gap:10px;margin:18px 0}.answers button{text-align:left;padding:14px}.answers .correct{background:#16483e;border-color:var(--cyan)}.answers .wrong{background:#592d3d;border-color:#ff9cae}.feedback{padding:12px;background:#0c1729;border-radius:9px;min-height:55px}.hidden{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}.hideData .reveal{visibility:hidden}.hideData .graphdata{visibility:hidden}@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:13px}button{padding:8px 10px}.control label{font-size:15px}.header-right{width:100%;justify-content:space-between}.brandmark img{width:min(150px,46vw)}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+select{width:100%;margin-top:10px;padding:9px;background:#0c1729;color:var(--white);border:1px solid #45607e;border-radius:8px;font:inherit}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted)}input[type=checkbox]{accent-color:var(--cyan)}.metric:last-child{border-color:#62e4d3}.activity{border-top:1px solid var(--line);padding-top:16px}.act-meta{font-size:12px;color:var(--cyan);margin-top:12px;font-weight:650}.act-task{margin-top:8px;white-space:pre-line;line-height:1.55}.activity details{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0c1729}.activity summary{cursor:pointer;color:var(--gold);font-weight:650}.activity button:disabled{opacity:.45;cursor:default}.flashface{width:100%;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:#0c1729;border:1px solid #45607e;border-radius:15px;padding:28px;margin:16px 0}.flashface.flipped{background:#123b37;border-color:var(--cyan)}.flashface strong{font-size:clamp(20px,3vw,30px);line-height:1.4}.flashhint{font-size:13px;color:var(--muted)}.flashstats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.flashbar{height:8px;background:#243853;border-radius:8px;overflow:hidden;margin-top:12px}.flashbar div{height:100%;background:var(--cyan);transition:width .2s}.flashactions button{flex:1}.flashactions button:disabled{opacity:.4;cursor:default}.appbrand{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.schoolmark{display:inline-flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid var(--line);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0}.schoolmark img{width:29px;height:29px;object-fit:contain;border-radius:5px;display:block}.metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modebar{margin-bottom:12px}.stage svg{min-height:220px}.act-task{color:var(--white)}.symbols{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#scene.orbitable{touch-action:none;cursor:grab}#scene.orbitable.dragging{cursor:grabbing}.viewtools{margin:10px 0 3px;gap:6px}.viewtools button{font-size:13px;padding:6px 9px}.viewtools label{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted)}.viewtools input{accent-color:var(--cyan)}.flashface strong{overflow-wrap:anywhere;max-width:100%}.math-inline{display:inline-block;vertical-align:middle;max-width:100%}.math-inline svg{max-width:100%;height:auto;overflow:visible}.math-inline mjx-container{display:inline-block;margin:0!important}.flashface strong mjx-container svg{max-width:100%}#question,#feedback,.answers button{overflow-wrap:anywhere}
+.large-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}.large-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.large-stage{flex:1 1 200px;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.large-stage svg{width:100%;height:100%;max-height:58vh;touch-action:none}.large-controls{flex:none}.large-angle label{display:flex;justify-content:space-between;font-weight:700}.large-angle output{color:var(--gold)}.large-range{display:flex;align-items:center;gap:8px}.large-range input{flex:1;min-width:0;margin:8px 0}.large-range button,.large-head button,.large-controls button{min-height:44px;touch-action:manipulation}.large-range button:disabled{opacity:.42}.large-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.large-metrics div{background:var(--panel);padding:5px 8px;border-radius:6px;font-size:13px}.large-metrics strong{color:var(--cyan);display:block;font-size:16px}.large-controls label{align-self:center}.large-open{overflow:hidden}@media(orientation:landscape) and (max-height:520px){.large-overlay{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.large-head{grid-column:1/-1}.large-stage{min-height:0}.large-stage svg{max-height:100%}.large-controls{overflow:auto;min-height:0}.large-controls button{min-height:36px}}.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}.teacher-panel header{margin:0;flex:none;gap:8px}.teacher-panel header strong{color:var(--cyan)}.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}.teacher-tools{flex:none}.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}.teacher-tools select{width:auto}.teacher-tools input[type=color]{height:44px;width:48px}.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}.teacher-side{background:var(--panel);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}.teacher-side>label:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:750}.teacher-side output{font-size:clamp(26px,3vw,48px);color:var(--gold)}.teacher-pair{display:flex;gap:6px}.teacher-pair button{flex:1}.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-metrics div{background:#0b1628;padding:8px;border-radius:8px;font-size:.8em}.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}.teacher-side input[type=range]{margin:8px 0}.teacher-panel p{font-size:.75em;margin:0}.teacher-open{overflow:hidden}@media(max-width:850px){.teacher-main{grid-template-columns:1fr;min-height:auto}.teacher-stage{height:50vh;flex:auto}.teacher-side{overflow:visible}}.teacher-tools{gap:5px}.teacher-tools button{min-height:36px;padding:5px 9px;font-size:clamp(12px,1vw,17px)}.teacher-tools input[type=color]{height:36px}.teacher-colors{display:flex;gap:3px;align-items:center}.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}.teacher-side{gap:5px;padding:10px}.teacher-side button{min-height:34px;padding:4px 8px;font-size:clamp(13px,1vw,19px)}.teacher-side output{font-size:clamp(25px,2.5vw,42px)}.teacher-metrics div{padding:5px 8px}.teacher-side input[type=range]{margin:4px 0}.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}.teacher-light button:not(.active):not(.primary){background:#e8edf4;color:#182332;border-color:#a1b0c1}.teacher-light select{background:#fff;color:#182332}.teacher-light .teacher-colors button{background:#64748b;border-color:#64748b}.export-option{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.teacher-side details{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.8em}.teacher-side summary{cursor:pointer;font-weight:650}#teacherParams label{display:flex;justify-content:space-between;gap:4px;margin-top:6px}#teacherParams output{font-size:1em}#teacherParams input{margin:2px 0}.teacher-side{gap:4px}.teacher-side button{min-height:32px}.teacher-side>label select{font-size:.85em;padding:3px}.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}.vector-directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:4px 0 8px}.vector-directions button{padding:4px 2px;min-width:0}#vectorControls{font-size:.85em}#vectorControls label{display:block;margin:4px 0}#vectorResult{color:var(--cyan);font-weight:700;padding:5px 0}#teacherAngleControls>label{display:flex;justify-content:space-between;align-items:center;font-weight:750}#teacherAngleControls .teacher-pair{margin:4px 0}
+#scene{touch-action:none}.teacher .layout{grid-template-columns:7fr 3fr}.teacher #lower,.teacher #tabs{display:none}.teacher main{max-width:none}.teacher #scene{max-height:70vh}.teacher #tools{display:flex!important}.light .stage{background:white}.light #scene text{fill:#243853}.light #scene .field{stroke:#8090a0} @media(max-width:800px){.teacher .layout{grid-template-columns:1fr}} 
+.optrow button{flex:1 1 auto;padding:7px 10px;font-size:14px}.opt label{margin-bottom:6px}
+#task{white-space:pre-line}.status{min-height:1.5em}
+.optrow button:disabled{opacity:.45}
+</style></head><body><main><header><div><div class="brand appbrand">STEM LAB / AMPERELAB 01 <span class="schoolmark"><img src="data:image/png;base64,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" alt=""/><span>νεο επικεντρο</span></span></div><h1>Ο νόμος του Ampère</h1><p>Φυσική Γ΄ Λυκείου · Ηλεκτρομαγνητισμός · Σωληνοειδές, αμπεριανός βρόχος, ευθύγραμμος αγωγός</p></div><div class="tabs" id="tabs"><button data-tab="experiment" class="active">Πείραμα</button><button data-tab="flash">Flashcards</button><button data-tab="quiz">Εξάσκηση</button></div><button id="teacher">Λειτουργία διδασκαλίας</button></header>
+<section id="experiment"><div class="buttons modebar"><button data-mode="s">Σωληνοειδές</button><button data-mode="k">Σωληνοειδές σε κύκλωμα</button><button data-mode="a">Αμπεριανός βρόχος</button><button data-mode="w">Ευθύγραμμος – κυλινδρικός – ομοαξονικό</button></div>
+<div class="layout"><article class="card"><div class="stage"><svg id="scene" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg"><g id="drawing"/></svg></div><p id="status" class="status"></p><div class="buttons"><button id="hide">Απόκρυψη αποτελεσμάτων</button><button id="reset">Επαναφορά πειράματος</button></div><p class="small">Ιδεατές διατάξεις: μακρύ σωληνοειδές, αγωγοί μεγάλου μήκους. Το πλήθος των σχεδιασμένων σπειρών και τα μήκη των βελών είναι σχηματικά.</p></article>
+<article class="card"><h2>Ρύθμισε το πείραμα</h2><div id="controls"></div><div id="metrics" class="metrics reveal"></div></article></div>
+<div id="lower" class="layout" style="margin-top:16px"><article class="card"><h2>Γραφική παράσταση</h2><select id="gx"></select><div class="stage"><svg id="graph" viewBox="0 0 480 270"></svg></div><p id="formula" class="formula reveal"></p></article>
+<article class="card"><h2>Πρόβλεψε πριν δοκιμάσεις</h2><select id="acts"></select><p id="task"></p><div class="buttons"><button id="setup">1. Αρχικές ρυθμίσεις</button><button id="change">2. Δοκίμασε τη μεταβολή</button></div><details id="answer"><summary>3. Έλεγχος πρόβλεψης</summary><p id="explain"></p></details><div class="buttons"><button id="prev">Προηγούμενη</button><button id="nextAct">Επόμενη</button></div></article></div></section>
+<section id="flash" class="hidden"><article class="card quiz"><p id="fp"></p><button id="face" class="flashface"><strong id="ft"></strong><span>Πάτησε για αναστροφή</span></button><div class="buttons"><button id="known">Το γνωρίζω</button><button id="miss">Θέλει επανάληψη</button><button id="all">Όλες οι κάρτες</button><button id="retry">Επανάληψη δύσκολων</button><button id="toquiz">Στην εξάσκηση</button></div></article></section>
+<section id="quiz" class="hidden"><article class="card quiz"><p id="qp"></p><h2 id="question"></h2><div id="options" class="answers"></div><p id="feedback"></p><div class="buttons"><button id="nextQ">Επόμενη</button><button id="restart">Νέα προσπάθεια</button></div></article></section></main><script>
+/* AmpereLab — Ο νόμος του Ampère (Φυσική Γ΄ Λυκείου, Τεύχος Β, κεφ. 4) · πηγή εργαστηρίου για το κοινό κέλυφος */
+/* Δράσεις: [τίτλος, διάταξη, αρχικές ρυθμίσεις, μεταβολή, ερμηνεία]. Τα κείμενα έρχονται από το actions-ampere.json. */
+const activities=[
+ ["Σωληνοειδές: διπλάσιο ρεύμα", "s", {"I": 2, "N": 10, "L": 1}, {"I": 4}, ""],
+ ["Σωληνοειδές: διπλάσιες σπείρες ανά μέτρο", "s", {"I": 2, "N": 10, "L": 1}, {"N": 20}, ""],
+ ["Ίδιες σπείρες σε διπλάσιο μήκος", "s", {"I": 2, "N": 100, "L": 0.5}, {"L": 1}, ""],
+ ["Διπλάσιες σπείρες σε μισό μήκος", "s", {"I": 2, "N": 100, "L": 0.5}, {"N": 200, "L": 0.25}, ""],
+ ["Το πεδίο στο άκρο", "s", {"I": 2, "N": 100, "L": 0.5, "ends": 0}, {"ends": 1}, ""],
+ ["Πόλοι και αντιστροφή ρεύματος", "s", {"I": 2, "N": 100, "L": 0.5, "dir": 1}, {"dir": -1}, ""],
+ ["Σωληνοειδές με πηγή", "k", {"sup": "E", "E": 20, "r": 1, "R": 9, "N": 100, "L": 0.4}, {"L": 0.2}, ""],
+ ["Κόψιμο στη μέση, ίδιο ρεύμα", "k", {"sup": "I", "I": 2, "R": 10, "N": 100, "L": 0.4}, {"op": "cut"}, ""],
+ ["Κόψιμο στη μέση, ίδια τάση", "k", {"sup": "E", "E": 20, "r": 0, "R": 10, "N": 100, "L": 0.4}, {"op": "cut"}, ""],
+ ["Τέντωμα σε διπλάσιο μήκος, ίδια τάση", "k", {"sup": "E", "E": 20, "r": 0, "R": 10, "N": 100, "L": 0.4}, {"op": "stretch"}, ""],
+ ["Ένωση με όμοιο, ίδιο ρεύμα", "k", {"sup": "I", "I": 2, "R": 10, "N": 100, "L": 0.4}, {"op": "join"}, ""],
+ ["Ένωση με όμοιο, ίδια τάση", "k", {"sup": "E", "E": 20, "r": 0, "R": 10, "N": 100, "L": 0.4}, {"op": "join"}, ""],
+ ["Δύο μισά παράλληλα στην ίδια τάση", "k", {"sup": "E", "E": 20, "r": 0, "R": 10, "N": 100, "L": 0.4}, {"op": "par"}, ""],
+ ["Δύο ίσα αντίρροπα ρεύματα μέσα στον βρόχο", "a", {"I1": 3, "I2": -3, "I3": 0, "I4": 0, "I5": 0, "ins": "11000", "dir": 1, "showB": 0}, {"showB": 1}, ""],
+ ["Ρεύμα έξω από τον βρόχο", "a", {"I1": 4, "I2": 0, "I3": 0, "I4": 0, "I5": 0, "ins": "10000", "dir": 1, "showB": 1}, {"I2": 6}, ""],
+ ["Φορά διαγραφής και πρόσημα", "a", {"I1": 4, "I2": 0, "I3": 0, "I4": 0, "I5": 0, "ins": "10000", "dir": 1, "showB": 1}, {"dir": -1}, ""],
+ ["Ευθύγραμμος αγωγός: διπλάσια απόσταση", "w", {"type": "thin", "Iw": 10, "rr": 2}, {"rr": 4}, ""],
+ ["Μέσα σε κυλινδρικό αγωγό", "w", {"type": "cyl", "Iw": 10, "Rc": 4, "rr": 2}, {"rr": 4}, ""],
+ ["Έξω από ομοαξονικό με ίσα αντίρροπα ρεύματα", "w", {"type": "coax", "J1": 10, "J2": 10, "rr": 2}, {"rr": 5}, ""]
+];
+/* Flashcards: [μπροστά, πίσω] — οι τύποι σε LaTeX ανάμεσα σε $…$ (αποδίδονται με MathJax στο build) */
+const cards=[
+ ["Πώς διατυπώνεται ο νόμος του Ampère;", "Κατά μήκος κλειστής διαδρομής $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta = \\mu_0 I_{\\text{εγκ}}$, όπου $I_{\\text{εγκ}}$ το αλγεβρικό άθροισμα των ρευμάτων που διαπερνούν την επιφάνεια της διαδρομής."],
+ ["Για ποια ρεύματα και πεδία ισχύει ο νόμος του Ampère, όπως τον διατυπώνουμε;", "Μόνο για σταθερά ρεύματα και χρονικά σταθερά μαγνητικά πεδία."],
+ ["Πώς ορίζεται η θετική φορά ρεύματος στον νόμο του Ampère;", "Με τον κανόνα του δεξιού χεριού: τα δάκτυλα δείχνουν τη φορά διαγραφής της διαδρομής και ο αντίχειρας τη θετική φορά ρεύματος."],
+ ["Σε ποια ρεύματα οφείλεται το B που μπαίνει στον νόμο του Ampère;", "Σε όλα τα ρεύματα, μέσα και έξω από τη διαδρομή. Στο άθροισμα όμως η συνεισφορά των εξωτερικών μηδενίζεται."],
+ ["Σε τι σχήμα κλειστής διαδρομής εφαρμόζεται ο νόμος του Ampère;", "Σε οποιοδήποτε. Για να υπολογίσουμε το B διαλέγουμε διαδρομή που ταιριάζει στη συμμετρία του προβλήματος."],
+ ["Πόσο είναι το $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta$ όταν η διαδρομή περικλείει δύο ίσα αντίρροπα ρεύματα;", "Μηδέν, γιατί $I_{\\text{εγκ}} = 0$. Το B πάνω στη διαδρομή όμως δεν είναι κατ’ ανάγκη μηδέν."],
+ ["Τι αλλάζει αν διαγράψουμε την ίδια διαδρομή με αντίθετη φορά;", "Τα ρεύματα αλλάζουν πρόσημο, άρα το $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta$ έχει ίδιο μέτρο και αντίθετο πρόσημο."],
+ ["Ποια κλειστή διαδρομή ταιριάζει για ευθύγραμμο αγωγό μεγάλου μήκους;", "Κύκλος κάθετος στον αγωγό με κέντρο πάνω του. Εκεί το B έχει σταθερό μέτρο και είναι εφαπτόμενο: $B\\cdot2\\pi r = \\mu_0 I$."],
+ ["Πόση είναι η ένταση του πεδίου σε απόσταση r από ευθύγραμμο αγωγό μεγάλου μήκους;", "$B = \\dfrac{\\mu_0 I}{2\\pi r}$: αντιστρόφως ανάλογη της απόστασης."],
+ ["Είναι ομογενές το μαγνητικό πεδίο ευθύγραμμου αγωγού;", "Όχι. Οι δυναμικές γραμμές είναι ομόκεντροι κύκλοι και το μέτρο μειώνεται με την απόσταση."],
+ ["Πόση είναι η ένταση μέσα σε κυλινδρικό αγωγό ακτίνας R με ομοιόμορφο ρεύμα I, σε απόσταση r < R από τον άξονα;", "$B = \\dfrac{\\mu_0 I r}{2\\pi R^2}$: ανάλογη του r, γιατί περικλείεται ρεύμα $I\\dfrac{r^2}{R^2}$."],
+ ["Πού είναι μέγιστη η ένταση του πεδίου κυλινδρικού αγωγού;", "Στην επιφάνειά του: μέσα $B \\propto r$, έξω $B \\propto \\dfrac{1}{r}$."],
+ ["Πόση είναι η ένταση ανάμεσα στους αγωγούς ομοαξονικού καλωδίου (ρεύμα $I_1$ μέσα);", "$B = \\dfrac{\\mu_0 I_1}{2\\pi r}$: περικλείεται μόνο το ρεύμα του εσωτερικού σύρματος."],
+ ["Πόση είναι η ένταση έξω από ομοαξονικό καλώδιο με αντίρροπα ρεύματα $I_1$, $I_2$;", "$B = \\dfrac{\\mu_0 \\lvert I_1 - I_2\\rvert}{2\\pi r}$· μηδέν αν τα ρεύματα είναι ίσα."],
+ ["Πόση είναι η ένταση στο εσωτερικό σωληνοειδούς N σπειρών, μήκους ℓ, με ρεύμα I;", "$B = \\mu_0\\dfrac{N}{\\ell}I = \\mu_0 nI$, όπου $n = \\dfrac{N}{\\ell}$ οι σπείρες ανά μονάδα μήκους."],
+ ["Ποια κλειστή διαδρομή ταιριάζει για σωληνοειδές;", "Ορθογώνια διαδρομή παράλληλη στον άξονα, με μία πλευρά μέσα στο πηνίο."],
+ ["Πώς είναι το πεδίο στο εσωτερικό σωληνοειδούς;", "Ισχυρό και ομογενές, με παράλληλες δυναμικές γραμμές σταθερής πυκνότητας."],
+ ["Σε ποιο άκρο σωληνοειδούς εμφανίζεται ο βόρειος πόλος;", "Στο άκρο από το οποίο βγαίνουν οι δυναμικές γραμμές· η φορά τους βρίσκεται με τον κανόνα του δεξιού χεριού."],
+ ["Με τι μοιάζει το μαγνητικό πεδίο σωληνοειδούς;", "Με το πεδίο ραβδόμορφου μαγνήτη: είναι μαγνητικό δίπολο. Έξω οι γραμμές πάνε από N προς S."],
+ ["Πόση είναι περίπου η ένταση στα άκρα μακρού σωληνοειδούς;", "Περίπου η μισή από την ένταση στο κέντρο: $B_{\\text{άκρο}} \\approx \\dfrac{B}{2}$."],
+ ["Εξαρτάται το B του σωληνοειδούς από την ακτίνα ή το εμβαδόν των σπειρών;", "Όχι: $B = \\mu_0 nI$ εξαρτάται μόνο από την πυκνότητα σπειρών και το ρεύμα."],
+ ["Τι γίνεται το B αν αραιώσουμε τις ίδιες σπείρες σε διπλάσιο μήκος, με το ίδιο ρεύμα;", "Υποδιπλασιάζεται, γιατί το n υποδιπλασιάζεται."],
+ ["Τι γίνεται το B αν διπλασιάσουμε τις σπείρες και υποδιπλασιάσουμε το μήκος, με το ίδιο ρεύμα;", "Τετραπλασιάζεται, γιατί το n τετραπλασιάζεται."],
+ ["Τι γίνεται το B αν αντιστρέψουμε τη φορά του ρεύματος στο σωληνοειδές;", "Ίδιο μέτρο, αντίθετη φορά· οι πόλοι αλλάζουν άκρα."],
+ ["Κόβουμε σωληνοειδές στη μέση και τροφοδοτούμε το ένα κομμάτι με το ίδιο ρεύμα. Τι γίνεται το B;", "Μένει ίδιο, γιατί το n δεν αλλάζει."],
+ ["Κόβουμε σωληνοειδές στη μέση και το ένα κομμάτι το συνδέουμε στην ίδια τάση. Τι γίνεται το B;", "Διπλασιάζεται: η αντίσταση υποδιπλασιάζεται, το ρεύμα διπλασιάζεται και το n μένει ίδιο."],
+ ["Τεντώνουμε σωληνοειδές σε διπλάσιο μήκος, με τις ίδιες σπείρες, στην ίδια τάση. Τι γίνεται το B;", "Υποδιπλασιάζεται: το σύρμα, η αντίσταση και το ρεύμα μένουν ίδια, ενώ το n υποδιπλασιάζεται."],
+ ["Ενώνουμε σωληνοειδές με ένα όμοιό του και τα συνδέουμε στην ίδια τάση. Τι γίνεται το B;", "Υποδιπλασιάζεται: το n μένει ίδιο, αλλά η αντίσταση διπλασιάζεται και το ρεύμα υποδιπλασιάζεται."],
+ ["Κόβουμε σωληνοειδές στη μέση και συνδέουμε τα δύο κομμάτια παράλληλα στην ίδια τάση. Τι γίνεται το B σε κάθε κομμάτι;", "Διπλασιάζεται: κάθε κομμάτι έχει μισή αντίσταση και την ίδια τάση, άρα διπλάσιο ρεύμα, με ίδιο n."],
+ ["Από τι εξαρτάται η ωμική αντίσταση ενός πηνίου;", "Από το μήκος του σύρματος, που είναι ανάλογο της ακτίνας της σπείρας επί τον αριθμό των σπειρών: $R = \\rho\\dfrac{L}{A}$."],
+ ["Πώς βρίσκουμε το ρεύμα σωληνοειδούς που συνδέεται με πηγή E, r;", "Με τον νόμο του Ohm για όλο το κύκλωμα: $I = \\dfrac{E}{R_{\\text{ολ}} + r}$· μετά $B = \\mu_0 nI$."]
+];
+/* Ερωτήσεις: [εκφώνηση, σωστή, λάθος…] */
+const questions=[
+ ["Ποια σχέση εκφράζει τον νόμο του Ampère για μια κλειστή διαδρομή;", "$\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta = \\mu_0 I_{\\text{εγκ}}$", "$\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta = \\dfrac{I_{\\text{εγκ}}}{\\mu_0}$", "$\\Sigma B\\,\\Delta\\ell\\,\\text{ημ}\\,\\theta = \\mu_0 I_{\\text{εγκ}}$", "$B\\,\\ell = \\mu_0 I$ για κάθε αγωγό"],
+ ["Ο νόμος του Ampère, όπως τον διατυπώνουμε, ισχύει:", "για σταθερά ρεύματα και χρονικά σταθερά μαγνητικά πεδία", "για οποιαδήποτε ρεύματα, και μεταβαλλόμενα", "μόνο για ευθύγραμμους ρευματοφόρους αγωγούς", "μόνο σε κενό χώρο χωρίς άλλους αγωγούς"],
+ ["Κατά μήκος ποιας κλειστής διαδρομής μπορεί να εφαρμοστεί ο νόμος του Ampère;", "οποιουδήποτε σχήματος", "μόνο κυκλικής", "μόνο κατά μήκος μιας δυναμικής γραμμής", "μόνο τετράγωνης"],
+ ["Όταν εφαρμόζουμε τον νόμο του Ampère κατά μήκος ενός βρόχου, το B οφείλεται:", "σε όλα τα ρεύματα, μέσα και έξω από τον βρόχο", "μόνο στα ρεύματα που περικλείει ο βρόχος", "μόνο στα ρεύματα έξω από τον βρόχο", "μόνο στα ρεύματα με θετική φορά"],
+ ["Στον νόμο του Ampère, ποια φορά ρεύματος θεωρείται θετική;", "αυτή που δείχνει ο αντίχειρας του δεξιού χεριού όταν τα δάκτυλα δείχνουν τη φορά διαγραφής της διαδρομής", "πάντα η φορά προς τον αναγνώστη", "πάντα η φορά των δεικτών του ρολογιού", "η φορά του μεγαλύτερου ρεύματος"],
+ ["Για τον υπολογισμό της έντασης του μαγνητικού πεδίου ο νόμος του Ampère είναι χρήσιμος:", "σε διατάξεις αγωγών με υψηλό βαθμό συμμετρίας", "μόνο σε κυκλικούς αγωγούς", "σε οποιαδήποτε διάταξη, χωρίς επιλογή διαδρομής", "μόνο όταν τα ρεύματα μεταβάλλονται"],
+ ["Δύο παράλληλοι αγωγοί διαρρέονται από αντίρροπα ρεύματα ίδιας έντασης I. Πόσο είναι το $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta$ κατά μήκος κλειστής διαδρομής που περιβάλλει και τους δύο;", "$0$", "$\\mu_0 I$", "$2\\mu_0 I$", "$4\\mu_0 I$"],
+ ["Κατά μήκος μιας δυναμικής γραμμής ακτίνας r του πεδίου ευθύγραμμου αγωγού η ένταση έχει μέτρο B. Πόσο είναι το $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta$;", "$B\\cdot2\\pi r$", "$B\\cdot\\pi r^2$", "$Br$", "$0$"],
+ ["Μια κλειστή διαδρομή περικλείει τρεις αγωγούς κάθετους στη σελίδα, με ρεύματα 3I προς τον αναγνώστη, 2I προς τη σελίδα και I προς τον αναγνώστη. Θετική είναι η φορά προς τον αναγνώστη. Πόσο είναι το $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta$;", "$2\\mu_0 I$", "$6\\mu_0 I$", "$0$", "$4\\mu_0 I$"],
+ ["Μια κλειστή διαδρομή περικλείει πέντε αγωγούς κάθετους στη σελίδα. Τέσσερα ρεύματα είναι 3I και 2I προς τον αναγνώστη, I και 2I προς τη σελίδα. Θετική είναι η φορά προς τον αναγνώστη. Πόσο πρέπει να είναι το πέμπτο ρεύμα ώστε $\\Sigma B\\,\\Delta\\ell\\,\\text{συν}\\,\\theta = 0$;", "$-2I$ (δηλαδή 2I προς τη σελίδα)", "$2I$ προς τον αναγνώστη", "$8I$ προς τη σελίδα", "$0$"],
+ ["Ποια κλειστή διαδρομή είναι κατάλληλη για την εφαρμογή του νόμου του Ampère σε ευθύγραμμο αγωγό μεγάλου μήκους;", "κυκλική διαδρομή κάθετη στον αγωγό, με κέντρο πάνω στον αγωγό", "κυκλική διαδρομή παράλληλη στον αγωγό", "ορθογώνια διαδρομή παράλληλη στον αγωγό", "τετράγωνη διαδρομή κάθετη στον αγωγό, με τον αγωγό σε μια κορυφή"],
+ ["Πόση είναι η ένταση του μαγνητικού πεδίου σε απόσταση r από ευθύγραμμο αγωγό μεγάλου μήκους με ρεύμα I;", "$\\dfrac{\\mu_0 I}{2\\pi r}$", "$\\dfrac{\\mu_0 I}{2r}$", "$\\mu_0\\dfrac{I}{r^2}$", "$\\dfrac{\\mu_0 I r}{2\\pi}$"],
+ ["Σημείο απέχει r από ευθύγραμμο αγωγό μεγάλου μήκους. Αν η απόσταση γίνει 2r, η ένταση του πεδίου:", "υποδιπλασιάζεται", "διπλασιάζεται", "υποτετραπλασιάζεται", "μένει ίδια"],
+ ["Το μαγνητικό πεδίο ευθύγραμμου ρευματοφόρου αγωγού:", "δεν είναι ομογενές· οι δυναμικές γραμμές είναι ομόκεντροι κύκλοι", "είναι ομογενές, με παράλληλες δυναμικές γραμμές", "είναι μαγνητικό δίπολο, όπως ο ραβδόμορφος μαγνήτης", "είναι μηδέν αν ο αγωγός είναι κατακόρυφος"],
+ ["Κυλινδρικός αγωγός μεγάλου μήκους, ακτίνας R, διαρρέεται από ρεύμα I ομοιόμορφα κατανεμημένο. Πόση είναι η ένταση μέσα του, σε απόσταση r από τον άξονα;", "$\\dfrac{\\mu_0 I r}{2\\pi R^2}$", "$\\dfrac{\\mu_0 I r}{\\pi R^2}$", "$\\dfrac{\\mu_0 I}{2\\pi r}$", "$\\dfrac{\\mu_0 I r}{4\\pi R^2}$"],
+ ["Σε ποια απόσταση από τον άξονα κυλινδρικού αγωγού με ομοιόμορφο ρεύμα η ένταση του πεδίου είναι μέγιστη;", "στην επιφάνεια του αγωγού", "πάνω στον άξονα", "πολύ μακριά από τον αγωγό", "είναι ίδια σε κάθε απόσταση"],
+ ["Ομοαξονικό καλώδιο: σύρμα με ρεύμα $I_1$ και κέλυφος με αντίρροπο ρεύμα $I_2$. Πόση είναι η ένταση σε σημείο ανάμεσα στο σύρμα και το κέλυφος, σε απόσταση r από τον άξονα;", "$\\dfrac{\\mu_0 I_1}{2\\pi r}$", "$\\dfrac{\\mu_0 |I_1 - I_2|}{2\\pi r}$", "$\\dfrac{\\mu_0 (I_1 + I_2)}{2\\pi r}$", "$0$"],
+ ["Ομοαξονικό καλώδιο: σύρμα με ρεύμα $I_1$ και κέλυφος με αντίρροπο ρεύμα $I_2$. Πόση είναι η ένταση σε σημείο έξω από το καλώδιο, σε απόσταση r από τον άξονα;", "$\\dfrac{\\mu_0 |I_1 - I_2|}{2\\pi r}$", "$\\dfrac{\\mu_0 I_1}{2\\pi r}$", "$\\dfrac{\\mu_0 (I_1 + I_2)}{2\\pi r}$", "$\\dfrac{\\mu_0 I_2}{2\\pi r}$"],
+ ["Κυλινδρικός αγωγός μεγάλου μήκους έχει ακτίνα R = 4 cm και ρεύμα I = 10 A, ομοιόμορφα κατανεμημένο. Πόση είναι η ένταση σε απόσταση r = 2 cm από τον άξονα;", "$2{,}5\\cdot10^{-5}\\ \\text{T}$", "$5\\cdot10^{-5}\\ \\text{T}$", "$10^{-4}\\ \\text{T}$", "$1{,}25\\cdot10^{-5}\\ \\text{T}$"],
+ ["Κυλινδρικός αγωγός μεγάλου μήκους έχει ακτίνα R = 4 cm και ρεύμα I = 10 A, ομοιόμορφα κατανεμημένο. Πόση είναι η ένταση σε απόσταση r = 10 cm από τον άξονα;", "$2\\cdot10^{-5}\\ \\text{T}$", "$5\\cdot10^{-5}\\ \\text{T}$", "$1{,}25\\cdot10^{-4}\\ \\text{T}$", "$0$"],
+ ["Σωληνοειδές N σπειρών και μήκους ℓ διαρρέεται από ρεύμα I. Πόση είναι η ένταση στο εσωτερικό του;", "$\\mu_0\\dfrac{N}{\\ell}I$", "$2\\mu_0\\dfrac{N}{\\ell}I$", "$\\mu_0\\dfrac{\\ell}{N}I$", "$\\dfrac{\\mu_0 NI}{2\\pi\\ell}$"],
+ ["Ποια κλειστή διαδρομή είναι κατάλληλη για την εφαρμογή του νόμου του Ampère σε σωληνοειδές;", "ορθογώνια διαδρομή παράλληλη στον άξονα", "κυκλική διαδρομή κάθετη στον άξονα", "κυκλική διαδρομή παράλληλη στον άξονα", "ορθογώνια διαδρομή κάθετη στον άξονα"],
+ ["Στο εσωτερικό σωληνοειδούς που διαρρέεται από συνεχές ρεύμα το μαγνητικό πεδίο είναι:", "ισχυρό και ομογενές, με παράλληλες δυναμικές γραμμές", "ασθενές και ανομοιογενές", "μηδέν", "ομογενές με κυκλικές δυναμικές γραμμές"],
+ ["Σε ποιο άκρο σωληνοειδούς εμφανίζεται ο βόρειος πόλος;", "στο άκρο από το οποίο εξέρχονται οι δυναμικές γραμμές", "στο άκρο από το οποίο μπαίνει το ρεύμα", "στο άκρο από το οποίο εισέρχονται οι δυναμικές γραμμές", "πάντα στο δεξί άκρο"],
+ ["Ποιο από τα παρακάτω μαγνητικά πεδία δεν αποτελεί μαγνητικό δίπολο;", "του ευθύγραμμου αγωγού", "του κυκλικού αγωγού", "του σωληνοειδούς", "του ραβδόμορφου μαγνήτη"],
+ ["Στο κέντρο μακρού σωληνοειδούς η ένταση έχει μέτρο B. Πόση είναι περίπου στα άκρα του;", "$\\dfrac{B}{2}$", "$B$", "$2B$", "$0$"],
+ ["Το μέτρο της έντασης στο κέντρο σωληνοειδούς με συνεχές ρεύμα είναι:", "αντιστρόφως ανάλογο του μήκους και ανάλογο του αριθμού των σπειρών", "ανάλογο του εμβαδού διατομής του πηνίου", "ανάλογο τόσο του μήκους όσο και του αριθμού των σπειρών", "αντιστρόφως ανάλογο της ακτίνας των σπειρών"],
+ ["Ιδανικό σωληνοειδές με σταθερό n: αν το ρεύμα διπλασιαστεί, η ένταση στο εσωτερικό:", "διπλασιάζεται", "μένει ίδια", "τετραπλασιάζεται", "υποδιπλασιάζεται"],
+ ["Διπλασιάζουμε τον αριθμό των σπειρών και υποδιπλασιάζουμε το μήκος σωληνοειδούς, με το ίδιο ρεύμα. Η ένταση στο κέντρο:", "τετραπλασιάζεται", "διπλασιάζεται", "μένει ίδια", "υποδιπλασιάζεται"],
+ ["Αραιώνουμε τις ίδιες N σπείρες σωληνοειδούς σε διπλάσιο μήκος, με το ίδιο ρεύμα. Η ένταση στο εσωτερικό:", "υποδιπλασιάζεται", "διπλασιάζεται", "μένει σταθερή", "τετραπλασιάζεται"],
+ ["Αντιστρέφουμε τη φορά του ρεύματος σε σωληνοειδές. Η ένταση στο εσωτερικό:", "έχει ίδιο μέτρο και αντίθετη φορά", "μηδενίζεται", "διπλασιάζεται", "έχει ίδιο μέτρο και ίδια φορά"],
+ ["Σωληνοειδές με N = 100 σπείρες, μήκος 40 cm και αντίσταση $R_\\pi = 9\\ \\Omega$ συνδέεται με πηγή E = 20 V, r = 1 Ω. Πόση είναι η ένταση στο εσωτερικό του;", "$2\\pi\\cdot10^{-4}\\ \\text{T}$", "$\\pi\\cdot10^{-4}\\ \\text{T}$", "$4\\pi\\cdot10^{-4}\\ \\text{T}$", "$2\\pi\\cdot10^{-6}\\ \\text{T}$"],
+ ["Πηνίο με N = 100 σπείρες και μήκος $8\\cdot10^{-2}$ m διαρρέεται από ρεύμα I = 2 A. Πόση είναι η ένταση στο εσωτερικό του;", "$\\pi\\cdot10^{-3}\\ \\text{T}$", "$2\\pi\\cdot10^{-3}\\ \\text{T}$", "$0{,}5\\pi\\cdot10^{-3}\\ \\text{T}$", "$\\pi\\cdot10^{-5}\\ \\text{T}$"],
+ ["Πηνίο με σταθερό αριθμό σπειρών ανά μονάδα μήκους έχει στο εσωτερικό του πεδίο B. Το κόβουμε στη μέση και τροφοδοτούμε το ένα κομμάτι με το ίδιο ρεύμα. Η ένταση γίνεται:", "$B$", "$\\dfrac{B}{2}$", "$2B$", "$\\dfrac{B}{4}$"],
+ ["Σωληνοειδές συνδεδεμένο με τάση V έχει πεδίο B. Το κόβουμε στη μέση και συνδέουμε το ένα κομμάτι στην ίδια τάση V. Η ένταση γίνεται:", "$2B$", "$B$", "$4B$", "$\\dfrac{B}{2}$"],
+ ["Σωληνοειδές συνδεδεμένο με τάση V έχει πεδίο B. Το τεντώνουμε σε διπλάσιο μήκος, χωρίς να αλλάξουν οι σπείρες, και το συνδέουμε στην ίδια τάση. Η ένταση γίνεται:", "$\\dfrac{B}{2}$", "$B$", "$2B$", "$\\dfrac{B}{4}$"],
+ ["Σωληνοειδές με ρεύμα I έχει στο κέντρο του B = 1 mT. Συνδέουμε στη συνέχειά του ένα όμοιο, ώστε να γίνει διπλάσιου μήκους, με το ίδιο ρεύμα. Η ένταση στο κέντρο γίνεται:", "$1\\ \\text{mT}$", "$2\\ \\text{mT}$", "$0{,}5\\ \\text{mT}$", "$4\\ \\text{mT}$"],
+ ["Σωληνοειδές συνδεδεμένο με ιδανική πηγή σταθερής τάσης έχει πεδίο B. Το ενώνουμε με ένα όμοιο σε σωληνοειδές διπλάσιου μήκους και το συνδέουμε στην ίδια πηγή. Η ένταση γίνεται:", "$\\dfrac{B}{2}$", "$B$", "$2B$", "$\\dfrac{B}{4}$"],
+ ["Σωληνοειδές συνδεδεμένο με ιδανική πηγή σταθερής τάσης έχει πεδίο B. Το κόβουμε στη μέση, συνδέουμε τα δύο κομμάτια παράλληλα και τη διάταξη στην ίδια πηγή. Η ένταση στο εσωτερικό κάθε κομματιού είναι:", "$2B$", "$B$", "$\\dfrac{B}{2}$", "$4B$"],
+ ["Τυλίγουμε δύο σύρματα ίδιου μήκους σε δύο κυλίνδρους διαφορετικής διατομής και φτιάχνουμε δύο σωληνοειδή ίδιου μήκους με πυκνές σπείρες, με το ίδιο ρεύμα. Το πεδίο στο εσωτερικό είναι:", "μεγαλύτερο στο πηνίο με τη μικρότερη διατομή", "ίδιο και στα δύο πηνία", "μεγαλύτερο στο πηνίο με τη μεγαλύτερη διατομή", "μηδέν και στα δύο"],
+ ["Σωληνοειδές διαρρέεται από σταθερό ρεύμα. Σε ποια περίπτωση αυξάνεται η ένταση στο εσωτερικό του, αν το ρεύμα μείνει ίδιο;", "αν διπλασιάσουμε τον αριθμό των σπειρών με το ίδιο μήκος", "αν κόψουμε ένα μικρό τμήμα από το ένα άκρο", "αν υποδιπλασιάσουμε ταυτόχρονα μήκος και αριθμό σπειρών", "αν διπλασιάσουμε το μήκος με τον ίδιο αριθμό σπειρών"],
+ ["Η ωμική αντίσταση ενός πηνίου από ορισμένο σύρμα είναι ανάλογη:", "του μήκους του σύρματος, δηλαδή της ακτίνας της σπείρας επί τον αριθμό των σπειρών", "του μήκους του πηνίου, ανεξάρτητα από τις σπείρες", "του εμβαδού διατομής του πηνίου μόνο", "της έντασης του ρεύματος που το διαρρέει"],
+ ["Σωληνοειδές έχει n = 1000 σπείρες/m και στο εσωτερικό του $B = 4\\pi\\cdot10^{-5}\\ \\text{T}$. Πόση είναι η ένταση του ρεύματος;", "$0{,}1\\ \\text{A}$", "$1\\ \\text{A}$", "$0{,}01\\ \\text{A}$", "$10\\ \\text{A}$"],
+ ["Σωληνοειδές με n = 5000 σπείρες/m και αντίσταση 4 Ω είναι σε σειρά με αντιστάτη R = 4 Ω και πηγή E = 20 V, r = 2 Ω. Το κόβουμε στη μέση και βάζουμε το ένα κομμάτι στη θέση του, χωρίς να το τεντώσουμε. Πόση είναι η ένταση στο εσωτερικό του;", "$5\\pi\\cdot10^{-3}\\ \\text{T}$", "$4\\pi\\cdot10^{-3}\\ \\text{T}$", "$2{,}5\\pi\\cdot10^{-3}\\ \\text{T}$", "$10\\pi\\cdot10^{-3}\\ \\text{T}$"]
+];
+/* ---------- Βοηθητικά ---------- */
+const $=x=>document.getElementById(x), txt=(id,x)=>{const e=$(id);if(e)e.textContent=x};
+const fmt=(x,d=1)=>Number.isFinite(x)?(Math.abs(x)<.5*10**-d?0:x).toLocaleString('el-GR',{maximumFractionDigits:d}).replace('-','−'):'—';
+const MU=4*Math.PI*1e-7;
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const pow10=m=>'10'+String(m).split('').map(c=>SUP[c]).join('');
+/* Δεκαδική μορφή με ένα δεκαδικό: 2,5·10⁻⁵ T */
+function sci(v,u='T'){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e-15)return '0 '+u;let m=Math.floor(Math.log10(Math.abs(v))),c=v/10**m;if(Math.abs(+c.toFixed(1))>=10){c/=10;m++}
+  const cs=fmt(c);return (cs==='1'?'':cs==='−1'?'−':cs+'·')+pow10(m)+' '+u}
+/* Μορφή με π, όπως στο βιβλίο: 1,6π·10⁻⁴ T (εκθέτης −4 όταν ταιριάζει, αλλιώς ο φυσικός) */
+function piStr(v,u='T',fix){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e-15)return '0 '+u;const q=v/Math.PI;let m=fix!==undefined?fix:(Math.abs(q)>=3e-5&&Math.abs(q)<1e-2?-4:Math.floor(Math.log10(Math.abs(q))));
+  let c=q/10**m;if(fmt(c,2)==='0')return '0 '+u;const cs=fmt(c,c>=10||c<=-10?1:2).replace(/(,\d)0$/,'$1');return (cs==='1'?'':cs==='−1'?'−':cs)+'π·'+pow10(m)+' '+u}
+const C={bg:'#0b1628',muted:'#a8bad1',grid:'#233c55',frame:'#45607e',text:'#f3f7ff',
+  B:'#62e4d3',I:'#ffd477',Idark:'#111111',path:'#ffc46b',N:'#ff6b6b',S:'#6fa8ff',cu:'#e9b65d',gRef:'#7a8ba6',gB:'#62e4d3',gOld:'#7a8ba6'};
+const line=(x,y,X,Y,c=C.muted,w=2,extra='')=>`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const label=(x,y,t,c=C.muted,size=15,anchor='middle',weight=400)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${t}</text>`;
+/* ετικέτα με φόντο, για να διαβάζεται πάνω σε γραμμές */
+const tag=(x,y,t,c,size=15,anchor='middle',weight=700)=>{const w=t.length*size*.56+10,x0=anchor==='start'?x-5:anchor==='end'?x-w+5:x-w/2;return `<rect x="${x0.toFixed(1)}" y="${(y-size*.95).toFixed(1)}" width="${w.toFixed(1)}" height="${(size*1.35).toFixed(1)}" rx="5" fill="${C.bg}" fill-opacity=".85"/>`+label(x,y,t,c,size,anchor,weight)};
+const arrow=(x,y,X,Y,c,w=2.5,h=10)=>{const a=Math.atan2(Y-y,X-x),L=Math.hypot(X-x,Y-y);if(L<1)return '';const hh=Math.min(h,L*.6);return line(x,y,X-Math.cos(a)*hh*.6,Y-Math.sin(a)*hh*.6,c,w)+`<path d="M${X.toFixed(1)} ${Y.toFixed(1)} L${(X-hh*Math.cos(a-.42)).toFixed(1)} ${(Y-hh*Math.sin(a-.42)).toFixed(1)} L${(X-hh*Math.cos(a+.42)).toFixed(1)} ${(Y-hh*Math.sin(a+.42)).toFixed(1)}Z" fill="${c}"/>`};
+const poly=(pts,c,w=2.5,extra='')=>`<polyline points="${pts.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+const dotOut=(x,y,r,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${C.bg}" stroke="${c}" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(1.6,r*.26)}" fill="${c}"/>`;
+const cross=(x,y,r,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${C.bg}" stroke="${c}" stroke-width="2"/>`+line(x-r*.6,y-r*.6,x+r*.6,y+r*.6,c,2)+line(x-r*.6,y+r*.6,x+r*.6,y-r*.6,c,2);
+
+/* ---------- Παράμετροι ---------- */
+const defs={
+  I:['Ρεύμα I (A)',0,10,.1], N:['Σπείρες N',10,800,10], L:['Μήκος ℓ (m)',.1,1,.05], L2:['Μήκος ℓ (m)',.1,1.6,.05],
+  E:['ΗΕΔ πηγής E (V)',0,40,1], r:['Εσωτερική αντίσταση r (Ω)',0,5,.5], R:['Αντίσταση πηνίου Rπ (Ω)',1,40,.5],
+  I1:['Ρεύμα I₁ (A)',-10,10,1], I2:['Ρεύμα I₂ (A)',-10,10,1], I3:['Ρεύμα I₃ (A)',-10,10,1], I4:['Ρεύμα I₄ (A)',-10,10,1], I5:['Ρεύμα I₅ (A)',-10,10,1],
+  rr:['Απόσταση r από τον άξονα (cm)',.2,8,.1], Iw:['Ρεύμα I (A)',0,20,1], Rc:['Ακτίνα αγωγού R (cm)',1,6,.5],
+  J1:['Ρεύμα σύρματος I₁ (A)',0,20,1], J2:['Ρεύμα κελύφους I₂ (A)',0,20,1]
+};
+const initial={
+  s:{I:2,N:100,L:.5,dir:1,ends:0,lines:0},
+  k:{sup:'E',E:20,r:1,R:9,I:2,N:100,L:.4,par:0,dir:1},
+  a:{I1:3,I2:-2,I3:1,I4:0,I5:0,ins:'11100',dir:1,showB:1},
+  w:{type:'thin',Iw:10,rr:2,Rc:4,J1:10,J2:10}
+};
+let mode='s',p={},hide=false,thAbs=0,
+  view={q:10,Bref:0},     // κλίμακα σχήματος: 1 σχεδιασμένη σπείρα = q σπείρες, Bref = B με μήκος βέλους 120 px
+  orig=null;              // διάταξη κυκλώματος: το πηνίο πριν από τις αλλαγές
+function KEYS(){
+  if(mode==='s')return [['I','I'],['N','N'],['L','L']];
+  if(mode==='k')return (p.sup==='E'?[['E','E'],['r','r']]:[['I','I']]).concat([['N','N'],['L','L2'],['R','R']]);
+  if(mode==='a')return [['I1','I1'],['I2','I2'],['I3','I3'],['I4','I4'],['I5','I5']];
+  return p.type==='coax'?[['J1','J1'],['J2','J2'],['rr','rr']]:p.type==='cyl'?[['Iw','Iw'],['Rc','Rc'],['rr','rr']]:[['Iw','Iw'],['rr','rr']];
+}
+const keys=()=>KEYS().map(k=>k[0]);
+const defOf=k=>defs[(KEYS().find(x=>x[0]===k)||[k,k])[1]];
+const NUM=['dir','ends','lines','showB','par'];
+/* επιλογές με κουμπιά */
+const OPTS={
+  s:[['dir','Φορά ρεύματος',[[1,'Αρχική'],[-1,'Αντίστροφη']]],
+     ['ends','Πεδίο στα άκρα',[[1,'Εμφάνιση'],[0,'Απόκρυψη']]],
+     ['lines','Δυναμικές γραμμές έξω',[[1,'Εμφάνιση'],[0,'Απόκρυψη']]]],
+  k:[['sup','Τροφοδοσία',[['I','Σταθερό ρεύμα'],['E','Πηγή E, r']]]],
+  a:[['ins','Μέσα στη διαδρομή',[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']]],
+     ['dir','Φορά διαγραφής',[[1,'Αντίθετα από τους δείκτες'],[-1,'Με τους δείκτες']]],
+     ['showB','Πεδίο B πάνω στη διαδρομή',[[1,'Εμφάνιση'],[0,'Απόκρυψη']]]],
+  w:[['type','Αγωγός',[['thin','Λεπτός ευθύγραμμος'],['cyl','Κυλινδρικός'],['coax','Ομοαξονικό καλώδιο']]]]
+};
+const OPS=[['cut','Κόψιμο στη μέση'],['join','Ένωση με όμοιο'],['stretch','Τέντωμα ×2'],['squeeze','Συμπίεση ×½'],['par','Δύο μισά παράλληλα'],['back','Αρχικό πηνίο']];
+
+/* ==========================================================================
+   Σωληνοειδές — η έλικα του LaplaceLab (ίδια γεωμετρία, ίδια χάλκινα χρώματα, ίδια βέλη).
+   Αλλάζουν μόνο: η θέση/το μήκος (ανάλογο του ℓ) και το πλήθος των σχεδιασμένων σπειρών (ανάλογο του N).
+   ========================================================================== */
+function helix(cx,cy,span,turns,dir,s,opt){
+  const parts=[];let x1=cx-span/2,y=cy,rx=24*s,ry=75*s,tilt=50*s*span/416;
+  let point=t=>{let u=(t-Math.PI/2)/(turns*2*Math.PI);return [x1+span*u+rx*Math.cos(t),y+tilt/2-tilt*u+ry*Math.sin(t)]};
+  let start=Math.PI/2,end=start+turns*2*Math.PI;
+  function coilPath(a,b){let pts=Array.from({length:41},(_,i)=>point(a+(b-a)*i/40));return 'M'+pts.map(p=>p.map(x=>x.toFixed(2)).join(' ')).join(' L')}
+  function copper(d,front){for(let [color,w] of (front?[['#71391f',13],['#bc7040',10],['#eaa36b',6],['#ffd0a0',2]]:[['#542c1c',13],['#99502c',9],['#c07949',4]]))parts.push(`<path d="${d}" stroke="${color}" stroke-width="${(w*Math.min(1,.55+.45*s)).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}
+  let rear=[],front=[];for(let i=0;i<turns*2;i++){let a=start+i*Math.PI,b=a+Math.PI;(Math.cos((a+b)/2)>0?front:rear).push([a,b])}
+  let p0=point(start),p1=point(end),lead=opt.lead||42,l0=[p0[0],p0[1]+lead],l1=[p1[0],p1[1]+lead];copper(`M${l0.join(' ')} L${p0.join(' ')}`,true);copper(`M${p1.join(' ')} L${l1.join(' ')}`,true);rear.forEach(([a,b])=>copper(coilPath(a,b),false));
+  if(opt.inside)parts.push(opt.inside(cx,cy,tilt,span));
+  front.forEach(([a,b])=>copper(coilPath(a,b),true));
+  if(opt.I>0){for(let i of [Math.floor(turns*.22),Math.floor(turns*.52),Math.floor(turns*.82)]){let t=2*Math.PI*(i+1),aa=point(t-dir*.19),bb=point(t+dir*.19);parts.push(arrow(aa[0],aa[1],bb[0],bb[1],C.Idark,3,11))}
+    let aa=dir>0?l0:p0,bb=dir>0?p0:l0;parts.push(arrow(aa[0],aa[1]+(bb[1]-aa[1])*.15,aa[0],aa[1]+(bb[1]-aa[1])*.85,C.Idark,3,11))}
+  return {svg:parts.join(''),p0,p1,l0,l1,x1,x2:x1+span,tilt};
+}
+const nOf=()=>p.N/p.L;
+const Bsol=(n,I)=>MU*n*I;
+/* πλήθος σχεδιασμένων σπειρών: ανάλογο του N, με όριο ώστε να μη γίνουν συμπαγής μάζα */
+function drawnTurns(span){let t=Math.round(p.N/view.q);const cap=Math.max(2,Math.floor(span/6));while(t>cap&&view.q<1000){view.q*=2;t=Math.round(p.N/view.q)}return Math.max(1,t)}
+const arrowLen=(B,span)=>{if(!view.Bref){view.Bref=B||1;view.base=Math.min(120,.8*span)}return view.base*B/view.Bref};
+/* κλίμακα σχήματος από την τρέχουσα διάταξη: πόσες σπείρες ανά σχεδιασμένη, και το B που αντιστοιχεί στο βασικό μήκος βέλους */
+function rescale(){view.q=[1,2,5,10,20,50,100].find(q=>p.N/q<=12)||200;view.Bref=0;
+  if(mode==='s'){view.Bref=Bsol(nOf(),p.I);view.base=Math.min(120,.8*480*p.L)}
+  else if(mode==='k'){view.Bref=circ(p).B;view.base=Math.min(120,.8*360*p.L*(p.par?1:1))}
+  else if(mode==='w'){view.Bref=Math.abs(wB(p.rr))}}
+function bArrows(cx,cy,tilt,span,B,dir,maxLen,ks=1){
+  let s='';if(hide||B<=0)return s;let L=arrowLen(B,span),over=L>maxLen;L=Math.min(L,maxLen);const k=tilt/span;
+  for(let dy of [-34,0,34]){let ax=cx-dir*L/2,ay=cy+dy*ks+dir*L*k/2,bx=cx+dir*L/2,by=ay-dir*L*k;s+=arrow(ax,ay,bx,by,C.B,3,12)}
+  if(over)s+=tag(cx,cy-12,'εκτός κλίμακας',C.B,12);
+  return s;
+}
+function sceneS(){
+  const span=480*p.L,turns=drawnTurns(span),n=nOf(),B=Bsol(n,p.I),cx=320,cy=205,dir=p.dir;
+  let s='';
+  const x1=cx-span/2,x2=cx+span/2,tilt=50*span/416,yl=cy+tilt/2,yr=cy-tilt/2;
+  // δυναμικές γραμμές έξω: από τον βόρειο προς τον νότιο πόλο, όπως στον ραβδόμορφο μαγνήτη
+  if(p.lines&&p.I>0&&!hide){const xN=dir>0?x2:x1,xS=dir>0?x1:x2,yN=dir>0?yr:yl,yS=dir>0?yl:yr;
+    for(const [h,o] of [[105,.9],[150,.6],[190,.4]])for(const sg of [-1,1]){const d=`M${xN} ${yN+sg*10} C ${xN+dir*(70+h*.4)} ${yN+sg*h}, ${xS-dir*(70+h*.4)} ${yS+sg*h}, ${xS} ${yS+sg*10}`;
+      s+=`<path d="${d}" fill="none" stroke="${C.B}" stroke-width="1.6" stroke-dasharray="5 5" opacity="${o}"/>`;
+      const mx=(xN+xS)/2,my=(yN+yS)/2+sg*h*.75;s+=`<g opacity="${o}">`+arrow(mx+dir*8,my,mx-dir*8,my,C.B,1.6,9)+'</g>'}}
+  const h=helix(cx,cy,span,turns,dir,1,{I:p.I,inside:(X,Y,t,sp)=>bArrows(X,Y,t,sp,B,dir,460)});
+  s+=h.svg;
+  if(p.I>0)s+=label(h.p0[0]-34,h.p0[1]+26,'I',C.I,20,'middle',700);
+  // πόλοι: ο βόρειος εκεί από όπου βγαίνουν οι δυναμικές γραμμές
+  if(p.I>0){const right=dir>0;s+=tag(x2+44,yr+8,right?'N':'S',right?C.N:C.S,24)+tag(x1-44,yl+8,right?'S':'N',right?C.S:C.N,24)}
+  // πεδίο στα άκρα ≈ B/2 (ένδειξη, όχι υπολογισμός)
+  if(p.ends&&p.I>0&&!hide){const L=Math.min(arrowLen(B,span)/2,120);for(const [x,y] of [[x1,yl],[x2,yr]]){s+=arrow(x-dir*L/2,y+dir*L*tilt/span/2,x+dir*L/2,y-dir*L*tilt/span/2,C.B,2.4,10)}
+    s+=tag(x2,yr-92,'≈ B/2',C.B,14)+tag(x1,yl-92,'≈ B/2',C.B,14)}
+  s+=label(24,32,'Σωληνοειδές',C.text,20,'start',700);
+  s+=label(24,58,'N = '+fmt(p.N,0)+' · ℓ = '+fmt(p.L,2)+' m · n = '+fmt(n,1)+' m⁻¹ · I = '+fmt(p.I)+' A',C.I,15,'start');
+  if(!hide)s+=label(24,88,p.I>0?'B '+(dir>0?'→':'←')+' · '+piStr(B)+' ≈ '+sci(B):'B = 0 T',C.B,18,'start',700);
+  s+=label(24,404,'Σχηματικά: 1 σπείρα του σχήματος = '+fmt(view.q,0)+(view.q===1?' σπείρα':' σπείρες'),C.muted,12,'start');
+  return s;
+}
+function metricsS(){const n=nOf(),B=Bsol(n,p.I);return [['Σπείρες ανά μονάδα μήκους n',fmt(n,1)+' m⁻¹'],['B στο εσωτερικό',piStr(B)],['B (δεκαδικά)',sci(B)],['B στα άκρα ≈ B/2',piStr(B/2)]]}
+
+/* ==========================================================================
+   Σωληνοειδές σε κύκλωμα
+   ========================================================================== */
+function circ(q){ // q: {sup,E,r,I,N,L,R,par}
+  const each=q.par?2:1;let Itot,I;
+  if(q.sup==='E'){const Req=q.R/each;Itot=q.E/(Req+q.r);I=Itot/each}else{Itot=q.I;I=q.I/each}
+  const n=q.N/q.L;return {I,Itot,n,B:Bsol(n,I),R:q.R};
+}
+function snap(){orig={sup:p.sup,E:p.E,r:p.r,I:p.I,N:p.N,L:p.L,R:p.R,par:0}}
+function op(k){
+  if(k==='back'){Object.assign(p,{N:orig.N,L:orig.L,R:orig.R,par:0});return}
+  if(p.par)return;
+  if(k==='cut'){p.N/=2;p.L/=2;p.R/=2}
+  else if(k==='join'){if(p.L*2>1.6+1e-9)return;p.N*=2;p.L*=2;p.R*=2}
+  else if(k==='stretch'){if(p.L*2>1.6+1e-9)return;p.L*=2}
+  else if(k==='squeeze'){if(p.L/2<.1-1e-9)return;p.L/=2}
+  else if(k==='par'){p.N/=2;p.L/=2;p.R/=2;p.par=1}
+  p.N=Math.round(p.N);p.L=+p.L.toFixed(4);p.R=+p.R.toFixed(4);
+}
+function sceneK(){
+  const st=circ(p),dir=p.dir,PX=360;let s='';
+  const span=PX*p.L,turns=drawnTurns(span),busL=34,busR=606,yb=376,sx=320;
+  const coils=p.par?[[320,122,.62],[320,252,.62]]:[[320,140,1]];
+  let wires='',top=1e9;const hs=[];
+  for(const [cx,cy,k] of coils){
+    const h=helix(cx,cy,span,turns,dir,k,{I:st.I,lead:k<1?24:36,inside:(X,Y,t,sp)=>bArrows(X,Y,t,sp,st.B,dir,k<1?260:420,k)});hs.push([h,cx,cy,k]);
+    // κάθε άκρο του πηνίου: κάτω ως το τέλος του ακροδέκτη, μετά οριζόντια ως τον κατακόρυφο αγωγό του κυκλώματος
+    wires+=line(h.l0[0],h.l0[1],busL,h.l0[1],C.cu,3)+line(h.l1[0],h.l1[1],busR,h.l1[1],C.cu,3);top=Math.min(top,h.l0[1],h.l1[1]);
+  }
+  wires+=line(busL,top,busL,yb,C.cu,3)+line(busR,top,busR,yb,C.cu,3)+line(busL,yb,sx-60,yb,C.cu,3)+line(sx+60,yb,busR,yb,C.cu,3);
+  s+=wires;
+  for(const [h,cx,cy,k] of hs){s+=h.svg;if(!hide&&st.I>0)s+=k<1?tag(468,cy+5,'B = '+piStr(st.B),C.B,14,'start'):tag(cx,cy-100,'B = '+piStr(st.B),C.B,14)}
+  // πηγή στο κάτω μέρος
+  const y=yb;
+  if(p.sup==='E'){s+=line(sx-60,y,sx-8,y,C.cu,3)+line(sx+8,y,sx+60,y,C.cu,3)+line(sx-8,y-22,sx-8,y+22,C.text,3)+line(sx+8,y-12,sx+8,y+12,C.text,5);
+    s+=label(sx-20,y-14,'+',C.text,16)+label(sx+150,y-10,'E = '+fmt(p.E,0)+' V · r = '+fmt(p.r)+' Ω'+(p.r===0?' (ιδανική)':''),C.text,14)}
+  else{s+=line(sx-60,y,sx-22,y,C.cu,3)+line(sx+22,y,sx+60,y,C.cu,3)+`<circle cx="${sx}" cy="${y}" r="20" fill="${C.bg}" stroke="${C.text}" stroke-width="2.5"/>`+arrow(sx-11,y,sx+11,y,C.text,2.4,9);
+    s+=label(sx+150,y-10,'σταθερό ρεύμα I = '+fmt(p.I)+' A',C.text,14)}
+  s+=label(24,32,p.par?'Δύο μισά παράλληλα':'Σωληνοειδές σε κύκλωμα',C.text,20,'start',700);
+  s+=label(616,32,(p.par?'κάθε κομμάτι: ':'')+'N = '+fmt(p.N,0)+' · ℓ = '+fmt(p.L,2)+' m · Rπ = '+fmt(p.R)+' Ω',C.I,15,'end');
+  if(!hide)s+=label(616,54,'I = '+fmt(st.I,2)+' A'+(p.par?' σε κάθε κομμάτι':' στο πηνίο'),C.I,15,'end');
+  s+=label(24,54,'1 σπείρα του σχήματος = '+fmt(view.q,0)+(view.q===1?' σπείρα':' σπείρες'),C.muted,12,'start');
+  return s;
+}
+const arrowTo=(a,b,u)=>a===b||!Number.isFinite(a)?fmt(b,2)+' '+u:fmt(a,2)+' → '+fmt(b,2)+' '+u;
+function ratio(r){if(!Number.isFinite(r))return '—';if(Math.abs(r-1)<1e-9)return 'ίδιο';if(r>1)return '×'+fmt(r,2);return '×1/'+fmt(1/r,2)}
+function metricsK(){const a=circ(orig),b=circ(p);
+  return [['Αντίσταση πηνίου'+(p.par?' (κάθε κομμάτι)':''),arrowTo(a.R,b.R,'Ω')],['Ρεύμα στο πηνίο',arrowTo(a.I,b.I,'A')],['n',arrowTo(a.n,b.n,'m⁻¹')],['B στο εσωτερικό',a.B===b.B?piStr(b.B):piStr(a.B)+' → '+piStr(b.B)],['B τώρα / B αρχικά',ratio(b.B/a.B)]]}
+
+/* ==========================================================================
+   Αμπεριανός βρόχος — κάτοψη, αγωγοί κάθετοι στη σελίδα
+   ========================================================================== */
+const ACX=320,ACY=205,PXM=1e-3;     // 1 px του σχήματος = 1 mm
+const SLOT_IN=[[-75,-30],[60,-42],[-12,48],[92,38],[-122,26]], SLOT_OUT=[[-262,-150],[262,-150],[-262,150],[262,150],[-270,0]];
+const wires=()=>[1,2,3,4,5].map(i=>{const inside=p.ins[i-1]==='1',xy=(inside?SLOT_IN:SLOT_OUT)[i-1];return {i,I:p['I'+i],inside,x:ACX+xy[0],y:ACY+xy[1]}});
+function pathPts(n=480){const pts=[];for(let j=0;j<=n;j++){const t=2*Math.PI*j/n,th=-t;   // θ που μειώνεται = αντίθετα από τους δείκτες στην οθόνη
+  const R=1+.11*Math.cos(2*th)+.07*Math.sin(3*th);pts.push([ACX+175*R*Math.cos(th),ACY+122*R*Math.sin(th)])}return p.dir>0?pts:pts.reverse()}
+function Bat(x,y){let bx=0,by=0;for(const w of wires()){if(!w.I)continue;const dx=(x-w.x)*PXM,dy=-(y-w.y)*PXM,d2=dx*dx+dy*dy,k=MU*w.I/(2*Math.PI*d2);bx+=-dy*k;by+=dx*k}return [bx,-by]}   // σε συντεταγμένες οθόνης
+function circulation(){const pts=pathPts(2000);let s=0;for(let j=0;j<pts.length-1;j++){const [x,y]=pts[j],[X,Y]=pts[j+1],B=Bat((x+X)/2,(y+Y)/2);s+=(B[0]*(X-x)+B[1]*(Y-y))*PXM}return s}
+const Ienc=()=>wires().reduce((s,w)=>s+(w.inside?w.I:0),0)*p.dir;
+const PSIG=()=>pathPts(480)[p.dir>0?0:480];   // σημείο Σ: δεξιά άκρη της διαδρομής
+function sceneA(){
+  let s='';const pts=pathPts(480);
+  s+=`<path d="M${pts.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join(' L')}Z" fill="${C.path}" fill-opacity=".06" stroke="${C.path}" stroke-width="2.6" stroke-dasharray="9 6"/>`;
+  for(const f of [.12,.37,.62,.87]){const j=Math.round(f*480),a=pts[j],b=pts[j+6];s+=arrow(a[0],a[1],b[0],b[1],C.path,2.6,13)}
+  s+=tag(ACX+175*1.04,ACY-118,p.dir>0?'↺ διαγραφή':'↻ διαγραφή',C.path,14);
+  if(p.showB&&!hide){for(let j=0;j<480;j+=20){const [x,y]=pts[j],B=Bat(x,y),m=Math.hypot(B[0],B[1]);if(m<1e-12)continue;const L=Math.min(48,4.5e6*m);s+=arrow(x,y,x+B[0]/m*L,y+B[1]/m*L,C.B,2.2,9)}}
+  for(const w of wires()){if(!w.I){s+=`<circle cx="${w.x}" cy="${w.y}" r="13" fill="none" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/>`+label(w.x,w.y+5,String(w.i),C.muted,12);continue}
+    s+=(w.I>0?dotOut(w.x,w.y,14,C.I):cross(w.x,w.y,14,C.I))+tag(w.x,w.y+34,'I'+'₁₂₃₄₅'[w.i-1]+' = '+fmt(Math.abs(w.I),0)+' A',C.I,13)}
+  const P=PSIG();s+=`<circle cx="${P[0]}" cy="${P[1]}" r="5.5" fill="${C.text}"/>`+label(P[0]+12,P[1]-10,'Σ',C.text,16,'start',700);
+  s+=label(24,32,'Αμπεριανός βρόχος',C.text,20,'start',700)+label(24,54,'⊙ θετικό: προς τον αναγνώστη · ⊗ προς τη σελίδα',C.muted,13,'start');
+  if(!hide)s+=label(24,404,'Iεγκ = '+(Ienc()>0?'+':'')+fmt(Ienc(),0)+' A · Σ BΔℓ συνθ = μ₀Iεγκ = '+piStr(MU*Ienc(),'T·m',-7),C.text,16,'start',700);
+  return s;
+}
+function metricsA(){const P=PSIG(),B=Bat(P[0],P[1]);return [['Iεγκ (με πρόσημα)',(Ienc()>0?'+':'')+fmt(Ienc(),0)+' A'],['μ₀ Iεγκ',piStr(MU*Ienc(),'T·m',-7)],['Σ BΔℓ συνθ (αριθμητικά)',piStr(circulation(),'T·m',-7)],['B στο σημείο Σ',sci(Math.hypot(B[0],B[1]))]]}
+
+/* ==========================================================================
+   Ευθύγραμμος – κυλινδρικός αγωγός – ομοαξονικό καλώδιο (εγκάρσια τομή)
+   ========================================================================== */
+const WCX=320,WCY=210,PXC=22, CO_A=1, CO_B=3;   // px ανά cm, ακτίνες ομοαξονικού (cm)
+function wEnc(r){if(p.type==='thin')return p.Iw;if(p.type==='cyl')return r<p.Rc?p.Iw*r*r/(p.Rc*p.Rc):p.Iw;
+  const i1=r<CO_A?p.J1*r*r/(CO_A*CO_A):p.J1;return r<CO_B?i1:p.J1-p.J2}
+const wB=r=>MU*wEnc(r)/(2*Math.PI*r/100);
+function region(r){if(p.type==='thin')return 'έξω από τον αγωγό';if(p.type==='cyl')return r<p.Rc?'μέσα στον αγωγό':r===p.Rc?'στην επιφάνεια':'έξω από τον αγωγό';return r<CO_A?'μέσα στο σύρμα':r<CO_B?'ανάμεσα σε σύρμα και κέλυφος':'έξω από το καλώδιο'}
+function sceneW(){
+  let s='';const r=p.rr,cx=WCX,cy=WCY;
+  if(p.type==='thin'){s+=dotOut(cx,cy,9,C.I)}
+  else if(p.type==='cyl'){const R=p.Rc*PXC;s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.cu}" fill-opacity=".22" stroke="${C.cu}" stroke-width="2.5"/>`;
+    for(const [a,q] of [[0,0],[0,.5],[Math.PI*2/3,.5],[Math.PI*4/3,.5],[Math.PI/3,.82],[Math.PI,.82],[Math.PI*5/3,.82]])s+=dotOut(cx+q*R*Math.cos(a),cy+q*R*Math.sin(a),6,C.I)}
+  else{const a=CO_A*PXC,b=CO_B*PXC;s+=`<circle cx="${cx}" cy="${cy}" r="${b}" fill="none" stroke="${C.cu}" stroke-width="6"/>`+`<circle cx="${cx}" cy="${cy}" r="${a}" fill="${C.cu}" fill-opacity=".25" stroke="${C.cu}" stroke-width="2.5"/>`;
+    if(p.J1)s+=dotOut(cx,cy,8,C.I);if(p.J2)for(let k=0;k<8;k++){const t=k*Math.PI/4+Math.PI/8;s+=cross(cx+b*Math.cos(t),cy+b*Math.sin(t),7,C.I)}}
+  // αμπεριανός κύκλος ακτίνας r
+  const rp=r*PXC;s+=`<circle cx="${cx}" cy="${cy}" r="${rp}" fill="none" stroke="${C.path}" stroke-width="2.4" stroke-dasharray="8 6"/>`;
+  s+=line(cx,cy,cx+rp,cy,C.text,1.4,'stroke-dasharray="4 4"')+tag(cx+rp/2,cy-8,'r',C.text,14);
+  const B=wB(r),Ie=wEnc(r);
+  if(!hide&&Math.abs(B)>1e-12){const L=Math.min(110,Math.max(10,60*Math.abs(B)/(view.Bref||(view.Bref=Math.abs(B))))),sg=Ie>0?1:-1;
+    for(let k=0;k<8;k++){const t=k*Math.PI/4,x=cx+rp*Math.cos(t),y=cy+rp*Math.sin(t),ux=Math.sin(t)*sg,uy=-Math.cos(t)*sg;s+=arrow(x,y,x+ux*L,y+uy*L,C.B,2.6,11)}}
+  s+=`<circle cx="${cx+rp}" cy="${cy}" r="5.5" fill="${C.text}"/>`+tag(cx+rp+14,cy+22,'Σ',C.text,16,'start');
+  const title={thin:'Ευθύγραμμος αγωγός μεγάλου μήκους',cyl:'Κυλινδρικός αγωγός (ομοιόμορφο ρεύμα)',coax:'Ομοαξονικό καλώδιο'}[p.type];
+  s+=label(24,32,title,C.text,20,'start',700);
+  s+=label(24,56,p.type==='coax'?'σύρμα 1 cm: I₁ = '+fmt(p.J1,0)+' A ⊙ · κέλυφος 3 cm: I₂ = '+fmt(p.J2,0)+' A ⊗':p.type==='cyl'?'R = '+fmt(p.Rc)+' cm · I = '+fmt(p.Iw,0)+' A ⊙':'I = '+fmt(p.Iw,0)+' A ⊙ (προς τον αναγνώστη)',C.I,15,'start');
+  s+=label(24,80,'r = '+fmt(r)+' cm · '+region(r),C.path,15,'start');
+  if(!hide)s+=label(24,404,'B = μ₀Iεγκ/(2πr) = '+sci(B)+(p.type!=='thin'?' · Iεγκ = '+fmt(Ie,2)+' A':''),C.B,16,'start',700);
+  return s;
+}
+function metricsW(){const r=p.rr;return [['Iεγκ',fmt(wEnc(r),2)+' A'],['B στο Σ',sci(wB(r))],['r',fmt(r)+' cm'],['Περιοχή',region(r)]]}
+
+/* ==========================================================================
+   Γραφικές παραστάσεις
+   ========================================================================== */
+const GOPTS={s:[['L','B – ℓ (ίδια N και I)'],['N','B – N (ίδια ℓ και I)'],['I','B – I']],k:[['bar','Πριν και τώρα: R, I, B']],a:[['bt','B συνθ κατά μήκος της διαδρομής']],w:[['r','B – r']]};
+function plot(series,xr,xlab,ylab,marker,unitNote,vlines=[]){
+  const L=64,Rr=465,T=18,Bt=232,xs=x=>L+(Rr-L)*(x-xr[0])/(xr[1]-xr[0]);
+  let lo=0,hi=0;for(const sr of series)for(const v of sr.pts){lo=Math.min(lo,v[1]);hi=Math.max(hi,v[1])}
+  if(hi-lo<1e-18){hi=1;lo=-1}const pad=(hi-lo)*.08;hi+=pad;if(lo<0)lo-=pad;
+  const ys=y=>Bt-(Bt-T)*(y-lo)/(hi-lo);let g='';
+  for(const v of vlines)g+=line(xs(v),T,xs(v),Bt,C.gRef,1.2,'stroke-dasharray="4 4"');
+  g+=line(L,T,L,Bt,C.muted,1.4)+line(L,ys(0),Rr,ys(0),C.muted,1.4);
+  g+=label(L-6,T+4,ylab,C.muted,13,'end')+label(Rr,ys(0)+(lo<0?-8:18),xlab,C.muted,13,'end');
+  if(unitNote){g+=label(L-6,ys(hi-pad)+4,unitNote(hi-pad),C.muted,11,'end');if(lo<0)g+=label(L-6,ys(lo+pad)+4,unitNote(lo+pad),C.muted,11,'end');
+    g+=label(L,Bt+18,fmt(xr[0],2),C.muted,11)+label(Rr,Bt+18,fmt(xr[1],2),C.muted,11)}
+  for(const sr of series)g+=poly(sr.pts.map(([x,y])=>[xs(x),ys(y)]),sr.c,sr.w||2.4,sr.extra||'');
+  if(marker)g+=`<circle cx="${xs(marker[0]).toFixed(1)}" cy="${ys(marker[1]).toFixed(1)}" r="5" fill="${C.I}"/>`;
+  return g;
+}
+const sciShort=v=>sci(v,'T');
+function graph(){
+  const k=$('gx').value;let g='';
+  if(mode==='s'){const lim={L:[.1,1],N:[10,800],I:[0,10]}[k],pts=[];for(let i=0;i<=160;i++){const x=lim[0]+(lim[1]-lim[0])*i/160,q={...p,[k]:x};pts.push([x,Bsol(q.N/q.L,q.I)])}
+    g=plot([{pts,c:C.gB}],lim,{L:'ℓ (m)',N:'N',I:'I (A)'}[k],'B',[p[k],Bsol(nOf(),p.I)],sciShort)}
+  else if(mode==='k'){const a=circ(orig),b=circ(p),rows=[['Rπ',a.R,b.R,'Ω'],['I',a.I,b.I,'A'],['B',a.B,b.B,'']];
+    rows.forEach(([nm,u,v,un],i)=>{const y=40+i*72,m=Math.max(u,v)||1,W=300;g+=label(52,y+22,nm,C.text,16,'end',700);
+      g+=`<rect x="64" y="${y}" width="${(W*u/m).toFixed(1)}" height="22" rx="4" fill="${C.gOld}"/>`+`<rect x="64" y="${y+26}" width="${(W*v/m).toFixed(1)}" height="22" rx="4" fill="${C.gB}"/>`;
+      g+=label(72+W*u/m,y+16,un?fmt(u,2)+' '+un:piStr(u),C.muted,12,'start')+label(72+W*v/m,y+42,un?fmt(v,2)+' '+un:piStr(v),C.muted,12,'start')});
+    g+=label(64,262,'γκρι: αρχικό πηνίο · πράσινο: τώρα',C.muted,12,'start')}
+  else if(mode==='a'){const pts=pathPts(400),ser=[];for(let j=0;j<400;j++){const [x,y]=pts[j],[X,Y]=pts[j+1],B=Bat(x,y),d=Math.hypot(X-x,Y-y);ser.push([j/400,(B[0]*(X-x)+B[1]*(Y-y))/d])}
+    g=plot([{pts:ser,c:C.gB}],[0,1],'θέση στη διαδρομή','B συνθ',[0,ser[0][1]],sciShort)}
+  else{const pts=[];for(let i=1;i<=240;i++){const r=8*i/240;pts.push([r,wB(r)])}
+    const vl=p.type==='cyl'?[p.Rc]:p.type==='coax'?[CO_A,CO_B]:[];g=plot([{pts,c:C.gB}],[0,8],'r (cm)','B',[p.rr,wB(p.rr)],sciShort,vl)}
+  $('graph').innerHTML=g;$('graph').style.visibility=hide?'hidden':'visible';
+}
+
+/* ==========================================================================
+   Χειριστήρια, ενημέρωση
+   ========================================================================== */
+const FORMULA={s:'B = μ₀ n I · n = N/ℓ',k:'I = E/(Rπ + r) · B = μ₀ (N/ℓ) I',a:'Σ B Δℓ συνθ = μ₀ Iεγκ',w:'B · 2πr = μ₀ Iεγκ'};
+function setMode(m,reset=true){
+  mode=m;if(reset){p={...initial[m]};rescale();if(m==='k')snap()}
+  document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  const opt=(OPTS[m]||[]).map(([k,t,list])=>`<div class="control opt"><label>${t}</label><div class="buttons optrow" data-k="${k}">${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+  const ops=m==='k'?`<div class="control opt"><label>Αλλαγή του πηνίου</label><div class="buttons optrow">${OPS.map(([v,l])=>`<button type="button" data-op="${v}">${l}</button>`).join('')}</div></div>`:'';
+  const sl=keys().map(k=>{const d=defOf(k);return `<div class="control"><label>${d[0]}<output id="out${k}"></output></label><input type="range" id="in${k}" min="${d[1]}" max="${d[2]}" step="${d[3]}" value="${p[k]}"></div>`}).join('');
+  const sc=(m==='s'||m==='k'||m==='w')?`<div class="buttons" style="margin-top:8px"><button type="button" id="rescale">Νέα κλίμακα σχήματος</button></div>`:'';
+  $('controls').innerHTML=opt+ops+sl+sc;
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;let v=b.dataset.v;
+    if(k==='ins'){const i=+v-1;p.ins=p.ins.slice(0,i)+(p.ins[i]==='1'?'0':'1')+p.ins.slice(i+1);update();return}
+    if(NUM.includes(k))v=+v;p[k]=v;if(k==='sup'){snap();setMode(mode,false);return}if(k==='type'){view.Bref=0;setMode(mode,false);return}update()});
+  $('controls').querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{op(b.dataset.op);update()});
+  if($('rescale'))$('rescale').onclick=()=>{rescale();update()};
+  keys().forEach(k=>$('in'+k).oninput=()=>{p[k]=+$('in'+k).value;if(mode==='k'&&['E','r','I','N','L','R'].includes(k)&&!p.par)snap();update()});
+  $('gx').innerHTML=GOPTS[m].map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+  $('gx').value=GOPTS[m][0][0];
+  update();
+}
+function metrics(){return mode==='s'?metricsS():mode==='k'?metricsK():mode==='a'?metricsA():metricsW()}
+function update(){
+  keys().forEach(k=>{const d=defOf(k),v=p[k];txt('out'+k,fmt(v,d[3]<.1?2:1));$('in'+k).value=v});
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>{const k=b.parentNode.dataset.k;b.classList.toggle('active',k==='ins'?p.ins[+b.dataset.v-1]==='1':String(p[k])===b.dataset.v)});
+  $('controls').querySelectorAll('[data-op]').forEach(b=>{const o=b.dataset.op;b.disabled=o==='back'?(p.N===orig.N&&p.L===orig.L&&p.R===orig.R&&!p.par):!!p.par||((o==='join'||o==='stretch')&&p.L*2>1.6+1e-9)||(o==='squeeze'&&p.L/2<.1-1e-9)});
+  const ms=metrics();
+  $('metrics').innerHTML=ms.map(([k,v])=>`<div class="metric"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  txt('formula',mode==='w'?(p.type==='cyl'?'r < R: B = μ₀Ir/(2πR²) · r ≥ R: B = μ₀I/(2πr)':p.type==='coax'?'B = μ₀Iεγκ/(2πr) · Iεγκ = I₁ ανάμεσα, I₁ − I₂ έξω':'B = μ₀I/(2πr)'):FORMULA[mode]);
+  $('metrics').style.visibility=hide?'hidden':'visible';$('formula').style.visibility=hide?'hidden':'visible';
+  txt('status',status());
+  scene();graph();
+}
+function status(){
+  if(hide)return 'Αποτελέσματα κρυμμένα — κάνε πρώτα την πρόβλεψή σου';
+  if(mode==='s')return p.I>0?'Ιδανικό μακρύ σωληνοειδές· ο βόρειος πόλος είναι στο άκρο από το οποίο βγαίνουν οι δυναμικές γραμμές.':'Χωρίς ρεύμα δεν δημιουργείται μαγνητικό πεδίο.';
+  if(mode==='k')return p.par?'Τα δύο κομμάτια έχουν την ίδια τάση στα άκρα τους.':p.sup==='E'?'Το ρεύμα δίνεται από τον νόμο του Ohm για όλο το κύκλωμα.':'Η πηγή κρατά σταθερό το ρεύμα, όποια κι αν είναι η αντίσταση.';
+  if(mode==='a')return 'Το B πάνω στη διαδρομή οφείλεται σε όλα τα ρεύματα· το άθροισμα μόνο στα εσωτερικά.';
+  return 'Ο αμπεριανός κύκλος περνά από το Σ· πάνω του το B έχει σταθερό μέτρο και είναι εφαπτόμενο.';
+}
+function scene(){$('drawing').innerHTML=mode==='s'?sceneS():mode==='k'?sceneK():mode==='a'?sceneA():sceneW()}
+document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('hide').onclick=()=>{hide=!hide;txt('hide',hide?'Εμφάνιση αποτελεσμάτων':'Απόκρυψη αποτελεσμάτων');update()};
+$('reset').onclick=()=>setMode(mode);
+$('gx').onchange=graph;
+
+/* ---------- Δράσεις «Πρόβλεψε» ---------- */
+$('acts').innerHTML=activities.map((a,i)=>`<option value="${i}">${i+1}. ${a[0]}</option>`).join('');
+function activity(){const i=+$('acts').value,a=activities[i];txt('task',a[0]);txt('explain',a[4]);$('answer').open=false;$('prev').disabled=i===0;$('nextAct').disabled=i===activities.length-1}
+function apply(which){
+  const a=activities[+$('acts').value];
+  mode=a[1];p={...initial[a[1]],...a[2]};rescale();if(mode==='k')snap();
+  if(which===3){const c=a[3];for(const k in c)if(k!=='op')p[k]=c[k];if(c.op)op(c.op)}
+  setMode(a[1],false);$('answer').open=false;
+}
+$('acts').onchange=activity;$('setup').onclick=()=>apply(2);$('change').onclick=()=>apply(3);
+$('prev').onclick=()=>{$('acts').selectedIndex--;activity()};$('nextAct').onclick=()=>{$('acts').selectedIndex++;activity()};
+
+/* ---------- Flashcards και εξάσκηση ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],fi=0,flipped=false,missed=[],known=0;
+function flashStart(a=cards){deck=shuffle(a);fi=0;missed=[];known=0;flipped=false;flashShow()}
+function flashShow(){txt('fp',`${Math.min(fi+1,deck.length)}/${deck.length} · Γνωρίζω ${known} · Επανάληψη ${missed.length}`);txt('ft',fi>=deck.length?'Ολοκλήρωσες τις κάρτες!':deck[fi][flipped?1:0]);$('known').disabled=$('miss').disabled=!flipped||fi>=deck.length;$('retry').disabled=!missed.length}
+$('face').onclick=()=>{if(fi<deck.length){flipped=!flipped;flashShow()}};
+function rate(ok){if(!flipped||fi>=deck.length)return;if(ok)known++;else missed.push(deck[fi]);fi++;flipped=false;flashShow()}
+$('known').onclick=()=>rate(true);$('miss').onclick=()=>rate(false);$('all').onclick=()=>flashStart();$('retry').onclick=()=>flashStart(missed);
+let quiz=[],qi=0,score=0,answered=false;
+function quizStart(){quiz=shuffle(questions);qi=0;score=0;quizShow()}
+function quizShow(){answered=false;$('nextQ').disabled=true;txt('qp',`${Math.min(qi+1,quiz.length)}/${quiz.length} · Σκορ ${score}`);$('options').innerHTML='';txt('feedback','');if(qi===quiz.length){txt('question',`Τελική βαθμολογία: ${score}/${quiz.length}`);return}const q=quiz[qi];txt('question',q[0]);
+  shuffle(q.slice(1)).forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.onclick=()=>{if(answered)return;answered=true;if(a===q[1])score++;Array.from($('options').children).forEach(c=>{c.disabled=true;if(c.dataset.a===q[1])c.classList.add('correct')});if(a!==q[1])b.classList.add('wrong');const f=(a===q[1]?'Σωστά! ':'Σωστή απάντηση: ')+q[1];$('feedback').dataset.raw=f;txt('feedback',f);$('nextQ').disabled=false};$('options').append(b)})}
+$('nextQ').onclick=()=>{qi++;quizShow()};$('restart').onclick=quizStart;
+function tab(id){['experiment','flash','quiz'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('toquiz').onclick=()=>tab('quiz');
+setMode('s');activity();flashStart();quizStart();
+
+</script></body></html>
