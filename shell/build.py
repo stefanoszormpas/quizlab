@@ -15,6 +15,7 @@
   python3 shell/build.py faraday                       # → preview/faraday.html
   python3 shell/build.py derivative                    # → preview/derivative.html
   python3 shell/build.py ampere                        # → preview/ampere.html
+  python3 shell/build.py plane                         # → preview/plane-dynamics.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -283,6 +284,25 @@ LABS = {
             '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ffc46b': '#c2410c', '#ff6b6b': '#e53935', '#6fa8ff': '#1e6fd9',
             '#e9b65d': '#b45309', '#7a8ba6': '#64748b', '#a8bad1': '#334155', '#f3f7ff': '#18263a',
             '#0b1628': '#ffffff', '#142238': '#ffffff',
+        },
+        'patches': [],
+    },
+    'plane': {
+        'src': 'shell/src/plane.html',
+        'out': 'preview/plane-dynamics.html',
+        'subject': 'Φυσική Α΄ Λυκείου',
+        # Νέο εργαστήριο (19/12/2026), στο πρότυπο του AmpereLab: Δυναμική στο επίπεδο (κεφ. 4 του βιβλίου Α΄ Λυκείου).
+        'css': ['teacher-board.css', 'ext-plane.css'],
+        'js': ['meta-plane.js', 'ext-plane.js', 'teacher-board.js', 'math-plane.js', 'math-render.js'],
+        'actions': 'actions-plane.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος (§15.5): βάρος μωβ (συνιστώσες ανοιχτό μωβ), κάθετη αντίδραση μπλε, τριβή πορτοκαλί,
+        # δύναμη F κόκκινη, τάση νήματος πράσινη, συνισταμένη μαύρη, ταχύτητα πετρόλ, σώμα ανοιχτό γκρι.
+        'palette': {
+            '#c4b5fd': '#7e22ce', '#ddd6fe': '#a855f7', '#6fa8ff': '#1e6fd9', '#ffc46b': '#e65100', '#ff6b6b': '#d32f2f',
+            '#6ee7b7': '#047857', '#ffd477': '#111827', '#62e4d3': '#0f766e', '#2b405b': '#e8edf4', '#cbd5e1': '#334155',
+            '#7a8ba6': '#475569', '#40516a': '#cbd5e1', '#e2e8f0': '#475569', '#94a3b8': '#64748b', '#e9b65d': '#b45309',
+            '#a8bad1': '#334155', '#f3f7ff': '#18263a', '#0b1628': '#ffffff', '#142238': '#ffffff',
         },
         'patches': [],
     },
