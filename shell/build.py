@@ -306,6 +306,25 @@ LABS = {
         },
         'patches': [],
     },
+    'gravity': {
+        'src': 'shell/src/gravity.html',
+        'out': 'preview/gravitational-field.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # Νέο εργαστήριο (19/12/2026), στο πρότυπο του ΕπίπεδοLab: Βαρυτικό πεδίο (κεφ. 3α του βιβλίου Β΄ Λυκείου).
+        'css': ['teacher-board.css', 'ext-gravity.css'],
+        'js': ['meta-gravity.js', 'ext-gravity.js', 'teacher-board.js', 'math-gravity.js', 'math-render.js'],
+        'actions': 'actions-gravity.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: ένταση μωβ, δύναμη κόκκινη, ταχύτητα μπλε, τροχιά πετρόλ, K πράσινη, U πορτοκαλί,
+        # E ροζ, δυναμικό καφέ-χρυσό, πλανήτης ανοιχτό μπλε, σημείο μηδενισμού ροζ.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#1e3a5f': '#dbeafe', '#6fa8ff': '#1e6fd9', '#c4b5fd': '#7e22ce',
+            '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857', '#ffc46b': '#e65100',
+            '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
+            '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b',
+        },
+        'patches': [],
+    },
 }
 
 
