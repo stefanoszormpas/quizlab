@@ -134,3 +134,8 @@
 ## 23/12/2026 — ΒαρυτικόLab 01
 - Νέο εργαστήριο Φυσικής Β΄ Λυκείου «Βαρυτικό πεδίο» (κεφ. 3α, σελ. 125–192) στο κοινό κέλυφος: `shell/src/gravity.html`, `shell/ext-gravity.js/css`, `shell/meta-gravity.js`, `shell/actions-gravity.json`, `shell/math-gravity.js`, καταχώριση `gravity` στο `shell/build.py`.
 - 4 διατάξεις, 30 δράσεις, 40 flashcards, 69 ερωτήσεις (ενότητα K ξεχωριστή εξάσκηση). Προεπισκόπηση `preview/gravitational-field.html` (19/12)· εγκρίθηκε από τον διδάσκοντα 23/12/2026 και δημοσιεύτηκε στο `physics/grade-b/gravity/gravitational-field.html`· προστέθηκε στον κατάλογο. Προδιαγραφές: §15.15.
+
+## 23/12/2026 — WaveLab 01 στο κοινό κέλυφος
+- Μεταφορά του «Οδεύοντα αρμονικά κύματα» (WaveLab 01 v5) στη ροή shell/: `shell/src/traveling.html` (το εγκεκριμένο v5 με `<head>`/`<body>`), `shell/ext-traveling.js/css`, `shell/meta-traveling.js`, `shell/actions-traveling.json`, `shell/math-traveling.js`, καταχώριση `traveling` στο `shell/build.py`.
+- Ίδια φυσική, διατάξεις, κάρτες και ερωτήσεις. Νέα: λευκό/σκούρο θέμα, κινητό με σταθερή σκηνή, Teacher Mode με διάταξη/προβολή/χρόνο στην εργαλειοθήκη και κάρτα παραμέτρων, 18 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, εξάσκηση /20 με ανάλυση ανά ενότητα (Τεύχος Β, κεφ. 4).
+- Προεπισκόπηση `preview/traveling.html`· εγκρίθηκε από τον διδάσκοντα και δημοσιεύτηκε στο `physics/grade-c/waves/traveling.html`. Προδιαγραφές: §15.16.
