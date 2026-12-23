@@ -351,6 +351,48 @@ LABS = {
              "teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },
+    'photoelectric': {
+        'src': 'shell/src/photoelectric.html',
+        'out': 'preview/photoelectric.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Μεταφορά του QuantumLab 01 στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # νέο κέλυφος, Teacher Mode με τον κοινό πίνακα (το εργαστήριο δεν είχε), κάρτα παραμέτρων,
+        # 13 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, ανάλυση εξάσκησης ανά ενότητα.
+        'css': ['teacher-board.css', 'ext-photoelectric.css'],
+        'js': ['meta-photoelectric.js', 'ext-photoelectric.js', 'teacher-board.js', 'math-photoelectric.js', 'math-render.js'],
+        'actions': 'actions-photoelectric.json',
+        'actions_format': 'global',
+        'palette': {
+            '#0a1323': '#ffffff', '#142238': '#f3f6fa', '#7893ae': '#8796a9', '#344d6d': '#c9d6e6',
+            '#a8bad1': '#334155', '#d8e7f3': '#1e293b', '#b9cce0': '#334155', '#98b0c7': '#475569',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#b8a6ff': '#6d28d9', '#a98cff': '#6d28d9',
+            '#d9e6f5': '#334155', '#344a65': '#d0d8e2', '#b4c5d9': '#475569', '#f18d68': '#c2410c',
+            '#536075': '#94a3b8', '#0b2430': '#e6f4f1',
+        },
+        'patches': [],
+    },
+    'biot-savart': {
+        'src': 'shell/src/biot-savart.html',
+        'out': 'preview/biot-savart.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Μεταφορά του ElectroMagLab 01 στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # νέο κέλυφος, Teacher Mode με διατάξεις στην εργαλειοθήκη και κάρτα παραμέτρων,
+        # 14 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, ανάλυση εξάσκησης ανά ενότητα.
+        'css': ['ext-biot-savart.css'],
+        'js': ['meta-biot-savart.js', 'ext-biot-savart.js', 'math-biot-savart.js', 'math-render.js'],
+        'actions': 'actions-biot-savart.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: η δική του λευκή εκδοχή (Teacher/PNG) συν τα υπόλοιπα χρώματα της σκηνής.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#283950': '#dce4ec', '#344a65': '#91a0b2', '#667c96': '#64748b',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#a8bad1': '#334155', '#d9e6f5': '#334155',
+            '#b8a6ff': '#6747b7', '#e9b65d': '#b45309', '#ff9cae': '#b42348', '#233c55': '#e1e7ef',
+            '#a8b7c8': '#475569', '#54758f': '#7a8ba0', '#627b95': '#64748b', '#ffffff': '#111111',
+        },
+        'patches': [
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
     'dynamics': {
         'src': 'shell/src/dynamics.html',
         'out': 'preview/dynamics.html',
