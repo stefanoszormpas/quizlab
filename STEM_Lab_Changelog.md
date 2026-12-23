@@ -130,3 +130,7 @@
 
 ## 19/12/2026
 - ΕπίπεδοLab (Φυσική Α΄ Λυκείου, κεφ. 4 Δυναμική στο επίπεδο): νέο εργαστήριο στο κοινό κέλυφος, 4 διατάξεις, 29 δράσεις, 36 flashcards, 64 ερωτήσεις. Εγκρίθηκε από τον διδάσκοντα και δημοσιεύτηκε στο `physics/grade-a/mechanics/plane-dynamics.html`· προστέθηκε στον κατάλογο. Προδιαγραφές: §15.14.
+
+## 23/12/2026 — ΒαρυτικόLab 01
+- Νέο εργαστήριο Φυσικής Β΄ Λυκείου «Βαρυτικό πεδίο» (κεφ. 3α, σελ. 125–192) στο κοινό κέλυφος: `shell/src/gravity.html`, `shell/ext-gravity.js/css`, `shell/meta-gravity.js`, `shell/actions-gravity.json`, `shell/math-gravity.js`, καταχώριση `gravity` στο `shell/build.py`.
+- 4 διατάξεις, 30 δράσεις, 40 flashcards, 69 ερωτήσεις (ενότητα K ξεχωριστή εξάσκηση). Προεπισκόπηση `preview/gravitational-field.html` (19/12)· εγκρίθηκε από τον διδάσκοντα 23/12/2026 και δημοσιεύτηκε στο `physics/grade-b/gravity/gravitational-field.html`· προστέθηκε στον κατάλογο. Προδιαγραφές: §15.15.
