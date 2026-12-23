@@ -19,6 +19,7 @@
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
+  python3 shell/build.py momentum | collisions | explosions   # → preview/<lab>.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -376,6 +377,72 @@ LABS = {
         'patches': [
             ("teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||e.button>0)return;",
              "teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
+    'momentum': {
+        'src': 'shell/src/momentum.html',
+        'out': 'preview/momentum.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # MechanicsLab «Ορμή – Δύναμη και μεταβολή της ορμής» στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # κοινός προσαρμογέας ext-mechanics.js, δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (SL_ACTIONS).
+        # Πηγή: το εγκεκριμένο physics/grade-b/mechanics/momentum.html.
+        'css': ['ext-mechanics.css'],
+        'js': ['meta-momentum.js', 'ext-mechanics.js', 'math-momentum.js', 'math-render.js'],
+        'actions': 'actions-momentum.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: η ίδια με τη λευκή εκδοχή του εργαστηρίου (teacherThemePlot).
+        'palette': {
+            '#142238': '#ffffff', '#0a1323': '#ffffff', '#283950': '#dce4ec', '#344a65': '#91a0b2', '#667c96': '#64748b',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#a8bad1': '#334155', '#89b9ff': '#24599d', '#ff9cae': '#b42348',
+            '#45607e': '#64748b', '#2b405b': '#b4c1ce', '#21324a': '#e3e9f1', '#243853': '#d5dfeb', '#182332': '#e8edf4',
+        },
+        # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
+        'patches': [
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
+    'collisions': {
+        'src': 'shell/src/collisions.html',
+        'out': 'preview/collisions.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # MechanicsLab «ΑΔΟ και κρούσεις» στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # κοινός προσαρμογέας ext-mechanics.js, δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (SL_ACTIONS).
+        # Πηγή: το εγκεκριμένο physics/grade-b/mechanics/collisions.html.
+        'css': ['ext-mechanics.css'],
+        'js': ['meta-collisions.js', 'ext-mechanics.js', 'math-collisions.js', 'math-render.js'],
+        'actions': 'actions-collisions.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: η ίδια με τη λευκή εκδοχή του εργαστηρίου (teacherThemePlot).
+        'palette': {
+            '#142238': '#ffffff', '#0a1323': '#ffffff', '#283950': '#dce4ec', '#344a65': '#91a0b2', '#667c96': '#64748b',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#a8bad1': '#334155', '#89b9ff': '#24599d', '#ff9cae': '#b42348',
+            '#45607e': '#64748b', '#2b405b': '#b4c1ce', '#21324a': '#e3e9f1', '#243853': '#d5dfeb', '#182332': '#e8edf4',
+        },
+        # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
+        'patches': [
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
+    'explosions': {
+        'src': 'shell/src/explosions.html',
+        'out': 'preview/explosions.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # MechanicsLab «Εκρήξεις – Ανάκρουση – Εκτίναξη» στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # κοινός προσαρμογέας ext-mechanics.js, δράσεις «Πρόβλεψε» σε αυτοτελή μορφή (SL_ACTIONS).
+        # Πηγή: το εγκεκριμένο physics/grade-b/mechanics/explosions.html.
+        'css': ['ext-mechanics.css'],
+        'js': ['meta-explosions.js', 'ext-mechanics.js', 'math-explosions.js', 'math-render.js'],
+        'actions': 'actions-explosions.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: η ίδια με τη λευκή εκδοχή του εργαστηρίου (teacherThemePlot).
+        'palette': {
+            '#142238': '#ffffff', '#0a1323': '#ffffff', '#283950': '#dce4ec', '#344a65': '#91a0b2', '#667c96': '#64748b',
+            '#62e4d3': '#00796b', '#ffd477': '#a36100', '#a8bad1': '#334155', '#89b9ff': '#24599d', '#ff9cae': '#b42348',
+            '#45607e': '#64748b', '#2b405b': '#b4c1ce', '#21324a': '#e3e9f1', '#243853': '#d5dfeb', '#182332': '#e8edf4',
+        },
+        # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
+        'patches': [
+            ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },
 }

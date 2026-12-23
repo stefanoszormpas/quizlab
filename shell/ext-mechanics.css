@@ -1,0 +1,27 @@
+/* ---------- MechanicsLab (Ορμή, Κρούσεις, Εκρήξεις) — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+#teacherOpen{display:none!important}                    /* Teacher Mode: κουμπί στη μπάρα */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+@media (max-width:760px){
+  .modebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .modebar button{white-space:nowrap}
+  .control input[type=range]{height:28px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-right .tabs.sl-tabs button{border:0;background:transparent}
+  .header-right .tabs.sl-tabs button.active{background:var(--sl-navy);color:#fff}
+  html.sl-dark .header-right .tabs.sl-tabs button.active{background:#62e4d3;color:#092620}
+}
+/* Δράσεις «Πρόβλεψε» */
+#actTask{white-space:pre-line;font-size:17px;line-height:1.6}
+#actTask .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650;white-space:normal}
+#actAnswer{font-size:16px;line-height:1.6}
+.sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap;max-width:100%;vertical-align:middle}
+.sl-math svg{display:inline-block;width:auto;height:auto;max-width:100%;overflow:visible}
+/* Teacher */
+.sl-teacher .sl-modes button{white-space:nowrap;font-weight:650}
+.sl-teacher .sl-results .teacher-metrics,.sl-teacher .sl-results .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
+.sl-tctl-l{font-weight:700;font-size:14px}
+.sl-teacher #teacherHint{display:none}
+/* λευκό θέμα: πλαίσια διαγραμμάτων */
+html.sl-light .graphgrid>div{background:#fff;border-color:var(--sl-line,#d5dde8)}
+html.sl-light .graphgrid h3{color:#334155}
