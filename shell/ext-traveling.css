@@ -1,0 +1,32 @@
+/* ---------- WaveLab 01 — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+#teacher{display:none!important}                         /* Teacher Mode: κουμπί στη μπάρα */
+#hideResults{font-weight:650}
+
+/* Teacher: διάταξη και προβολή είναι κουμπιά στην εργαλειοθήκη */
+.sl-teacher #teacherMode,.sl-teacher .teacher-side>label:not(.export-option),.sl-teacher #teacherParams,.sl-teacher .teacher-side details:has(#teacherParams){display:none!important}
+.sl-teacher .sl-modes button,.sl-teacher .sl-views button{font-weight:650}
+.sl-teacher .sl-results .teacher-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sl-teacher .sl-results .teacher-metrics div{font-size:13px}
+.sl-teacher .sl-results #teacherFormula{margin:6px 0 0;font-size:15px}
+.sl-teacher #teacherHint{display:none}
+
+/* Δράσεις «Πρόβλεψε»: ευανάγνωστο σκηνικό και ερώτηση */
+#task{white-space:pre-line;font-size:17px;line-height:1.6}
+#task .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650;white-space:normal}
+#explain{font-size:16px;line-height:1.6}
+
+/* Χειριστήρια: −/+ κάτω από τα ρυθμιστικά */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+.sl-playbar button.primary{font-weight:750}
+
+@media (max-width:760px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .control input[type=range]{height:28px}
+  #special{display:flex;flex-wrap:wrap;gap:6px}
+}
+html.sl-light #graph{background:#fff}
+
+/* Τύποι MathJax (§11) στις δράσεις και στην ανασκόπηση: μέσα στη γραμμή κειμένου */
+.sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap;max-width:100%;vertical-align:middle}
+.sl-math svg{display:inline-block;width:auto;height:auto;max-width:100%;overflow:visible}

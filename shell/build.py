@@ -16,6 +16,8 @@
   python3 shell/build.py derivative                    # → preview/derivative.html
   python3 shell/build.py ampere                        # → preview/ampere.html
   python3 shell/build.py plane                         # → preview/plane-dynamics.html
+  python3 shell/build.py gravity                       # → preview/gravitational-field.html
+  python3 shell/build.py traveling                     # → preview/traveling.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -324,6 +326,28 @@ LABS = {
             '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b',
         },
         'patches': [],
+    },
+    'traveling': {
+        'src': 'shell/src/traveling.html',
+        'out': 'preview/traveling.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Μεταφορά του WaveLab 01 στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # νέο κέλυφος, Teacher Mode με κάρτα παραμέτρων, δράσεις «Πρόβλεψε» σε αυτοτελή μορφή.
+        # Η πηγή είναι το εγκεκριμένο WaveLab 01 v5 με </head><body> (το αρχικό αρχείο δεν τα είχε).
+        'css': ['ext-traveling.css'],
+        'js': ['meta-traveling.js', 'ext-traveling.js', 'math-traveling.js', 'math-render.js'],
+        'actions': 'actions-traveling.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: ίδια με τη δική του λευκή εκδοχή (Teacher/PNG) και με το WaveLab 02.
+        'palette': {
+            '#0a1323': '#ffffff', '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ff9cae': '#b42348',
+            '#a8bad1': '#334155', '#d9e4f5': '#68788d', '#91a4bd': '#53647b', '#283950': '#d0d8e2',
+        },
+        # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
+        'patches': [
+            ("teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||e.button>0)return;",
+             "teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
     },
 }
 
