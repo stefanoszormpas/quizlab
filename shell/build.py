@@ -18,6 +18,7 @@
   python3 shell/build.py plane                         # → preview/plane-dynamics.html
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
   python3 shell/build.py traveling                     # → preview/traveling.html
+  python3 shell/build.py dynamics                      # → preview/dynamics.html
 """
 import argparse, base64, json, pathlib, sys
 
@@ -342,6 +343,34 @@ LABS = {
         'palette': {
             '#0a1323': '#ffffff', '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ff9cae': '#b42348',
             '#a8bad1': '#334155', '#d9e4f5': '#68788d', '#91a4bd': '#53647b', '#283950': '#d0d8e2',
+        },
+        # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
+        'patches': [
+            ("teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||e.button>0)return;",
+             "teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
+        ],
+    },
+    'dynamics': {
+        'src': 'shell/src/dynamics.html',
+        'out': 'preview/dynamics.html',
+        'subject': 'Φυσική Α΄ Λυκείου',
+        # Μεταφορά του DynamicsLab v15 στο κοινό κέλυφος (23/12/2026): ίδιο περιεχόμενο και υπολογισμοί,
+        # νέο κέλυφος, Teacher Mode με πειράματα/ειδικά κουμπιά στην εργαλειοθήκη και κάρτα παραμέτρων,
+        # 73 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, ενιαία εξάσκηση 148 ερωτήσεων με ανάλυση ανά ενότητα.
+        # Πηγή: το εγκεκριμένο v15 με <head>/<body> (το αρχικό αρχείο δεν τα είχε).
+        'css': ['ext-dynamics.css'],
+        'js': ['meta-dynamics.js', 'ext-dynamics.js', 'math-dynamics.js', 'math-render.js'],
+        'actions': 'actions-dynamics.json',
+        'actions_format': 'global',
+        # Λευκή παλέτα: ίδια με τη δική του λευκή εκδοχή (Teacher/PNG) και με τα WaveLab.
+        'palette': {
+            '#0a1323': '#ffffff', '#62e4d3': '#00796b', '#ffd477': '#a36100', '#ff9cae': '#b42348',
+            '#a8bad1': '#334155', '#d9e4f5': '#68788d', '#91a4bd': '#53647b', '#283950': '#d0d8e2',
+            # σώματα, δυναμόμετρα, στηρίγματα: ανοιχτά, ώστε το σκούρο κείμενο να διαβάζεται
+            '#42617e': '#c9d6e6', '#253d56': '#9fb2c8', '#314c68': '#dbe4ef', '#203c55': '#e2e8f0', '#2b405b': '#cfd8e3',
+            '#71859d': '#64748b', '#263648': '#94a3b8', '#38516d': '#b8c6d8', '#243853': '#d5dfeb', '#182332': '#e8edf4',
+            '#0c1729': '#eef2f7', '#071420': '#cbd5e1',
+            '#20364c': '#e3eaf3', '#47617b': '#c3cfdc',             # θάλαμος ανελκυστήρα, ζυγαριά
         },
         # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
         'patches': [
