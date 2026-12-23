@@ -160,3 +160,7 @@
 - DynamicsLab, Τριβή: μολ/μστ σε σκηνή, ενδείξεις, τύπους (νέα SVG MathJax), κάρτες και ερωτήσεις· Tολ = μολN, Tστ ≤ Tστ,max = μστN, «Μέγιστη στατική τριβή». Ο υπολογισμός δεν άλλαξε.
 - Κρούσεις: το ρυθμιστικό «Ελαστικότητα» μένει.
 - Εγκρίθηκε η αντιστοίχιση ερωτήσεων σε ενότητες/επίπεδα των WaveLab 01, DynamicsLab, MechanicsLab, QuantumLab 01, ElectroMagLab 01.
+
+## 23/12/2026 — ΗλεκτρικόLab 01 (προεπισκόπηση)
+- Νέο εργαστήριο Φυσικής Β΄ Λυκείου «Ηλεκτρικό πεδίο» (κεφ. 3β, σελ. 193–248) στο κοινό κέλυφος: `shell/src/electric.html`, `shell/ext-electric.js/css`, `shell/meta-electric.js`, `shell/actions-electric.json`, `shell/math-electric.js`, καταχώριση `electric` στο `shell/build.py`.
+- 5 διατάξεις, 30 δράσεις, 45 flashcards, 79 ερωτήσεις (ενότητα K ξεχωριστή εξάσκηση). Προεπισκόπηση `preview/electric-field.html`· δεν έχει δημοσιευτεί στην επίσημη θέση ούτε στον κατάλογο.

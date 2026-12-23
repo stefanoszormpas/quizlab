@@ -17,6 +17,7 @@
   python3 shell/build.py ampere                        # → preview/ampere.html
   python3 shell/build.py plane                         # → preview/plane-dynamics.html
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
+  python3 shell/build.py electric                      # → preview/electric-field.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
   python3 shell/build.py momentum | collisions | explosions   # → preview/<lab>.html
@@ -326,6 +327,25 @@ LABS = {
             '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857', '#ffc46b': '#e65100',
             '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
             '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b',
+        },
+        'patches': [],
+    },
+    'electric': {
+        'src': 'shell/src/electric.html',
+        'out': 'preview/electric-field.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # Νέο εργαστήριο (23/12/2026), στο πρότυπο του ΒαρυτικόLab: Ηλεκτρικό πεδίο (κεφ. 3β του βιβλίου Β΄ Λυκείου).
+        'css': ['teacher-board.css', 'ext-electric.css'],
+        'js': ['meta-electric.js', 'ext-electric.js', 'teacher-board.js', 'math-electric.js', 'math-render.js'],
+        'actions': 'actions-electric.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: θετικό φορτίο κόκκινο, αρνητικό μπλε, ένταση μωβ, ηλεκτρική δύναμη πορτοκαλί, βάρος κόκκινο,
+        # ταχύτητα μπλε, τροχιά πετρόλ, K πράσινη, U ώχρα, E μηχανική ροζ, δυναμικό καφέ-χρυσό, σημείο μηδενισμού φούξια.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#5b1f2a': '#fde2e2', '#fca5a5': '#b91c1c', '#1e3a5f': '#dbeafe', '#6fa8ff': '#1e6fd9',
+            '#c4b5fd': '#7e22ce', '#ffa24d': '#e65100', '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857',
+            '#ffc46b': '#a16207', '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
+            '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b', '#5b7896': '#8fa3b8',
         },
         'patches': [],
     },
