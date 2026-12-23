@@ -139,3 +139,8 @@
 - Μεταφορά του «Οδεύοντα αρμονικά κύματα» (WaveLab 01 v5) στη ροή shell/: `shell/src/traveling.html` (το εγκεκριμένο v5 με `<head>`/`<body>`), `shell/ext-traveling.js/css`, `shell/meta-traveling.js`, `shell/actions-traveling.json`, `shell/math-traveling.js`, καταχώριση `traveling` στο `shell/build.py`.
 - Ίδια φυσική, διατάξεις, κάρτες και ερωτήσεις. Νέα: λευκό/σκούρο θέμα, κινητό με σταθερή σκηνή, Teacher Mode με διάταξη/προβολή/χρόνο στην εργαλειοθήκη και κάρτα παραμέτρων, 18 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, εξάσκηση /20 με ανάλυση ανά ενότητα (Τεύχος Β, κεφ. 4).
 - Προεπισκόπηση `preview/traveling.html`· εγκρίθηκε από τον διδάσκοντα και δημοσιεύτηκε στο `physics/grade-c/waves/traveling.html`. Προδιαγραφές: §15.16.
+
+## 23/12/2026 — DynamicsLab στο κοινό κέλυφος
+- Μεταφορά του «Δυναμική σε μία διάσταση» (DynamicsLab v15, Φυσική Α΄) στη ροή shell/: `shell/src/dynamics.html` (το v15 με `<head>`/`<body>`), `shell/ext-dynamics.js/css`, `shell/meta-dynamics.js`, `shell/actions-dynamics.json`, `shell/math-dynamics.js`, καταχώριση `dynamics` στο `shell/build.py`.
+- Ίδια φυσική, ενότητες, πειράματα, κάρτες και ερωτήσεις. Νέα: κέλυφος, Teacher Mode με πειράματα/ειδικά κουμπιά στην εργαλειοθήκη και κάρτα παραμέτρων, 73 δράσεις «Πρόβλεψε» σε αυτοτελή μορφή, ενιαία εξάσκηση 148 ερωτήσεων (προεπιλογή η τρέχουσα ενότητα) με ανάλυση σε 8 ενότητες του βιβλίου.
+- Εγκρίθηκε από τον διδάσκοντα και δημοσιεύτηκε στο `physics/grade-a/mechanics/dynamics.html`. Προδιαγραφές: §15.17.
