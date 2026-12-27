@@ -87,9 +87,16 @@ function fillModes(){
   for(const o of $id('mode').options){const name=o.textContent.replace(/^\d+\.\s*/,'');const b=SL.tbtn(name,'Πείραμα: '+name,()=>setLabMode(o.value));b.dataset.mode=o.value;modeG.append(b)}
   marks();
 }
+let playB=null;
+function playSync(){if(!playB)return;const t=newtonFrame?'❚❚ Παύση':'▶ Έναρξη';if(playB.textContent!==t)playB.textContent=t}
 function fillPlay(){
-  if(!playG)return;playG.replaceChildren();
-  for(const orig of $id('special').children){const b=SL.tbtn(orig.textContent,orig.textContent,()=>{orig.click();setTimeout(fillPlay,0)});playG.append(b)}
+  if(!playG)return;playG.replaceChildren();playB=null;
+  const all=[...$id('special').children],start=all.find(x=>/Έναρξη/.test(x.textContent)),pause=all.find(x=>/Παύση/.test(x.textContent));
+  for(const orig of all){
+    // Έναρξη και Παύση σε ένα κουμπί, όπως στα υπόλοιπα εργαστήρια
+    if(start&&pause&&orig===pause)continue;
+    if(start&&pause&&orig===start){playB=SL.tbtn('▶ Έναρξη','Έναρξη / παύση κίνησης',()=>{(newtonFrame?pause:start).click();playSync()});playG.append(playB);playSync();continue}
+    const b=SL.tbtn(orig.textContent,orig.textContent,()=>{orig.click();setTimeout(fillPlay,0)});playG.append(b)}
   playG.append(hideToggle(true));
 }
 function marks(){modeG?.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))}
@@ -130,8 +137,18 @@ function refresh(){
 function teacherBuilt(panel,res){
   for(const id of ['teacherMetrics','teacherFormula','teacherScaleWarning']){const el=$id(id);if(el)res.append(el)}
   const ob=teacherBuild;teacherBuild=function(){ob();fillModes();fillPlay();buildParams(panel.querySelector('.teacher-main'))};
-  const ot=teacherRender;teacherRender=function(){ot();refresh();marks()};
-  const op=teacherPNG;teacherPNG=function(){const d=$id('teacherDrawing');SL.unmap(d);try{return op()}finally{if(SL.isLight())SL.remap(d)}};
+  const os=stopNewton;stopNewton=function(){os();playSync()};
+  const ot=teacherRender;teacherRender=function(){
+    ot();refresh();marks();
+    // Στην κίνηση η σκηνή αντιγράφεται πριν προλάβει να περάσει στη λευκή παλέτα: τη χρωματίζουμε εδώ (27/12/2026).
+    if(teacherOpen&&SL.isLight())SL.remap($id('teacherDrawing'));
+    if(teacherOpen&&!graphView)placeLabels($id('teacherDrawing'));
+    // το newtonFrame ενημερώνεται αμέσως μετά το render
+    setTimeout(playSync,0);
+  };
+  // PNG: επαναφέρουμε μόνο τα χρώματα που μετατρέπει η ίδια η εξαγωγή· σώματα και όργανα μένουν στη λευκή παλέτα (27/12/2026).
+  const KNOWN=['#f3f7ff','#62e4d3','#ffd477','#ff9cae','#ffffff','#d9e4f5'];
+  const op=teacherPNG;teacherPNG=function(){const d=$id('teacherDrawing');SL.unmap(d,c=>KNOWN.includes(c));try{return op()}finally{if(SL.isLight())SL.remap(d)}};
 }
 
 /* ==========================================================================
@@ -177,6 +194,55 @@ function quiz(){
   const s=$id('slCat');if(s)s.dispatchEvent(new Event('change'));
 }
 
+/* ==========================================================================
+   Ετικέτες (27/12/2026): το όνομα/η μάζα ενός σώματος, αν το διασχίζει διάνυσμα, μπαίνει σε ελεύθερη γωνία του
+   σώματος ή δίπλα του· ένα όνομα διανύσματος μετακινείται μόνο αν ακουμπά άλλο βέλος ή κείμενο.
+   Αλλάζει μόνο η θέση του κειμένου, όχι τα σώματα και τα διανύσματα.
+   ========================================================================== */
+function placeLabels(svg){
+  if(!svg)return;
+  const N=(e,a)=>+e.getAttribute(a),W=640,H=410;
+  const fs=t=>N(t,'font-size')||17;
+  const width=t=>[...t.textContent.trim().normalize('NFD').replace(/[\u0300-\u036f\u20d0-\u20ff]/g,'')].length*fs(t)*.6;
+  const box=(t,x,y,an)=>{const w=width(t),f=fs(t),x0=an==='start'?x:an==='end'?x-w:x-w/2;return[x0-2,y-f*.85,x0+w+2,y+f*.25]};
+  const cur=t=>box(t,N(t,'x'),N(t,'y'),t.getAttribute('text-anchor')||'start');
+  const over=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+  const vecs=[...svg.querySelectorAll('g[data-vector]')].map(g=>{const l=g.querySelector('line,path');if(!l)return null;
+    const pts=[];try{const L=l.getTotalLength();for(let q=0;q<=L;q+=3){const p=l.getPointAtLength(q);pts.push([p.x,p.y])}}catch(_){}
+    return{t:g.querySelector('text'),pts,dx:N(g,'data-dx'),dy:N(g,'data-dy')}}).filter(v=>v&&v.pts.length);
+  if(!vecs.length)return;
+  const cross=b=>vecs.reduce((k,v)=>k+(v.pts.some(p=>p[0]>b[0]-4&&p[0]<b[2]+4&&p[1]>b[1]-3&&p[1]<b[3]+3)?1:0),0);
+  const own=new Set(vecs.map(v=>v.t));
+  const rects=[...svg.querySelectorAll('rect')].filter(r=>N(r,'width')<330&&N(r,'width')>30&&N(r,'height')>24).map(r=>[N(r,'x'),N(r,'y'),N(r,'x')+N(r,'width'),N(r,'y')+N(r,'height')]);
+  const plain=[...svg.querySelectorAll('text')].filter(t=>!own.has(t)&&t.textContent.trim());
+  const set=(t,x,y,an)=>{t.setAttribute('x',x.toFixed(1));t.setAttribute('y',y.toFixed(1));t.setAttribute('text-anchor',an)};
+  const pick=(c,cost)=>{let best=null;c.forEach((q,i)=>{const k=cost(q)+i*.05;if(!best||k<best.k)best={k,q}});return best};
+  const out=b=>b[0]<3||b[2]>W-3||b[1]<3||b[3]>H-3?50:0;
+  // 1. ονόματα σωμάτων
+  for(const t of plain){
+    const b=cur(t),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,r=rects.filter(q=>cx>q[0]&&cx<q[2]&&cy>q[1]&&cy<q[3]).sort((p,q)=>(p[2]-p[0])*(p[3]-p[1])-(q[2]-q[0])*(q[3]-q[1]))[0];
+    if(!r||!cross(b))continue;
+    const f=fs(t),m=(r[1]+r[3])/2+f*.33,top=r[1]+f*.95+3,bot=r[3]-f*.3-3,c=[];
+    for(const y of [top,bot,m])c.push([r[0]+7,y,'start'],[r[2]-7,y,'end']);
+    for(const g of [10,24,44])for(const y of [m,bot,top])c.push([r[0]-g,y,'end'],[r[2]+g,y,'start']);
+    const texts=plain.filter(u=>u!==t).map(cur),lab=vecs.filter(v=>v.t).map(v=>cur(v.t));
+    const s=pick(c,([x,y,an])=>{const q=box(t,x,y,an),inside=an==='start'&&x<r[2]&&x>r[0]||an==='end'&&x>r[0]&&x<r[2];
+      return out(q)+cross(q)*20+(inside&&(q[0]<r[0]+2||q[2]>r[2]-2)?25:0)+texts.filter(u=>over(u,q)).length*20+lab.filter(u=>over(u,q)).length*6+rects.filter(u=>u!==r&&!(r[0]>=u[0]&&r[2]<=u[2]&&r[1]>=u[1]&&r[3]<=u[3])&&over(u,q)).length*8});
+    set(t,...s.q);
+  }
+  // 2. ονόματα διανυσμάτων, μόνο όσα ακουμπούν κάτι
+  const fixed=plain.map(cur);
+  for(const v of vecs){
+    if(!v.t)continue;
+    const cost=q=>out(q)+cross(q)*20+fixed.filter(u=>over(u,q)).length*20+vecs.filter(u=>u!==v&&u.t&&over(cur(u.t),q)).length*20;
+    const now=cur(v.t);if(!cost(now))continue;
+    const a=v.pts[0],e=v.pts[v.pts.length-1],l=Math.hypot(e[0]-a[0],e[1]-a[1])||1,ux=(e[0]-a[0])/l,uy=(e[1]-a[1])/l,f=fs(v.t),w=width(v.t),c=[[N(v.t,'x'),N(v.t,'y'),v.t.getAttribute('text-anchor')||'start']];
+    for(const g of [9,20,34,50])for(const [k,dx,dy] of [[1,ux,uy],[1,-uy,ux],[1,uy,-ux],[.5,-uy,ux],[.5,uy,-ux],[.8,-uy,ux],[.8,uy,-ux]]){
+      const d=g+Math.abs(dx)*w/2+Math.abs(dy)*f*.55;c.push([a[0]+(e[0]-a[0])*k+dx*d,a[1]+(e[1]-a[1])*k+dy*d+f*.3,'middle'])}
+    set(v.t,...pick(c,([x,y,an])=>cost(box(v.t,x,y,an))).q);
+  }
+}
+
 window.SL_LAB={
   scenes:['scene','graph'],
   tabs:'main>header .tabs',
@@ -186,6 +252,7 @@ window.SL_LAB={
   teacherToolbar,teacherBuilt,
   init(){
     $id('modules')?.classList.add('sl-modebar');
+    const or=render;render=function(){or();if(!graphView)placeLabels($id('scene'))};
     addSteps();
     new MutationObserver(addSteps).observe($id('controls'),{childList:true});
     buildSticky();styleActions();quiz();

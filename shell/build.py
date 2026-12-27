@@ -50,7 +50,11 @@ LABS = {
         # Αλλαγές στον κώδικα του εργαστηρίου: (1) έλεγχος κουμπιού γραφίδας (§15.0)·
         # (2)–(3) «Χρονική εξέλιξη στο Σ»: η απομάκρυνση y του Σ σε όλο το διάστημα,
         # οι y₁, y₂ μόνο μέχρι τη 2η άφιξη (ζητήθηκε από τον διδάσκοντα 13/12/2026).
-        'patches': [(
+        'patches': [
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ("$('play').textContent=running?'Παύση':'Συνέχεια'", "$('play').textContent=running?'❚❚ Παύση':'▶ Έναρξη'"),
+            ('<button id="play" class="primary">Έναρξη</button>', '<button id="play" class="primary">▶ Έναρξη</button>'),
+            (
             "teacherSvg.addEventListener('pointerdown',e=>{if(teacherTool==='orbit'||teacherPointer!==null||e.button>0)return;",
             "teacherSvg.addEventListener('pointerdown',e=>{if(e.button>0&&!(window.slPenButton&&window.slPenButton(e)))return;if(teacherTool==='orbit'||teacherPointer!==null)return;",
         ), (
@@ -171,6 +175,12 @@ LABS = {
         # (1) δικά τους χρώματα για Fᴸ και Fᴱ, ώστε στο λευκό θέμα να γίνονται κόκκινο/πορτοκαλί
         #     χωρίς να αλλάζει η τροχιά (κυανό)· (2) υ∥ ξεχωριστό από το B· (3) κουμπί γραφίδας (§15.0).
         'patches': [
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ("'Έναρξη κίνησης'", "'▶ Έναρξη'", 5),
+            ('class="primary">Έναρξη κίνησης</button>', 'class="primary">▶ Έναρξη</button>', 3),
+            ("'Παύση κίνησης'", "'❚❚ Παύση'"),
+            ("'Συνέχεια κίνησης'", "'▶ Συνέχεια'", 3),
+            ("'Επανάληψη κίνησης'", "'↻ Επανάληψη'", 2),
             ("cyan='#62e4d3',gold='#ffd477',purple='#b8a6ff',muted='#a8bad1',eps=1e-9;",
              "cyan='#62e4d3',gold='#ffd477',purple='#b8a6ff',forceC='#5fe3d2',forceEC='#b5a3fc',muted='#a8bad1',eps=1e-9;"),
             ("cyan,'Fᴸ'", "forceC,'Fᴸ'", 6),
@@ -389,7 +399,12 @@ LABS = {
             '#d9e6f5': '#334155', '#344a65': '#d0d8e2', '#b4c5d9': '#475569', '#f18d68': '#c2410c',
             '#536075': '#94a3b8', '#0b2430': '#e6f4f1',
         },
-        'patches': [],
+        'patches': [
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ("'Έναρξη κίνησης'", "'▶ Έναρξη'", 2),
+            ("'Παύση κίνησης'", "'❚❚ Παύση'"),
+            ('>Παύση κίνησης</button>', '>❚❚ Παύση</button>'),
+        ],
     },
     'biot-savart': {
         'src': 'shell/src/biot-savart.html',
@@ -437,6 +452,13 @@ LABS = {
         },
         # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
         'patches': [
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ("btn('Έναρξη',()=>runNewton());btn('Παύση',", "btn('▶ Έναρξη',()=>runNewton());btn('❚❚ Παύση',"),
+            ("b('Παύση',", "b('❚❚ Παύση',", 4),
+            # newtonFrame = 0 όταν η κίνηση τελειώσει, ώστε το κουμπί του Teacher Mode να ξέρει αν τρέχει (27/12/2026).
+            ("if(v.t<limit)newtonFrame=requestAnimationFrame(frame)}", "newtonFrame=v.t<limit?requestAnimationFrame(frame):0}"),
+            ("if(v.t<T)newtonFrame=requestAnimationFrame(frame)}", "newtonFrame=v.t<T?requestAnimationFrame(frame):0}"),
+            ("if(v.t6<T)newtonFrame=requestAnimationFrame(frame)}", "newtonFrame=v.t6<T?requestAnimationFrame(frame):0}"),
             ("teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||e.button>0)return;",
              "teacherSvg.onpointerdown=e=>{if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
@@ -460,6 +482,12 @@ LABS = {
         },
         # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
         'patches': [
+            # Ετικέτες διανυσμάτων: το ext-mechanics.js τις βάζει σε ελεύθερη θέση δίπλα στο βέλος (27/12/2026).
+            ("$('scene').innerHTML=z;", "$('scene').innerHTML=z;if(window.SL_placeLabels)SL_placeLabels($('scene'));"),
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ('class="primary">▶ Εκτέλεση</button>', 'class="primary">▶ Έναρξη</button>'),
+            ("'⏸ Παύση'", "'❚❚ Παύση'"),
+            ("'▶ Εκτέλεση'", "phase>0?'▶ Συνέχεια':'▶ Έναρξη'"),
             ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },
@@ -482,6 +510,34 @@ LABS = {
         },
         # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
         'patches': [
+            # Συμβολισμός ορμών (27/12/2026, οδηγία διδάσκοντα): πριν χωρίς τόνο (p₁, p₂, P), μετά με τόνο (p₁′, p₂′, P′)·
+            # όσο διαρκεί η διάτρηση ή η εκτόνωση του ελατηρίου p₁(t), p₂(t).
+            ('function carts(p1,p2,x1,x2,joined=false){', "function carts(p1,p2,x1,x2,joined=false,tn=''){"),
+            ("arrow(x1,140,p1*sc,0,C,'p₁','reveal')+arrow(x2,105,p2*sc,0,G,'p₂','reveal')", "arrow(x1,140,p1*sc,0,C,'p₁'+tn,'reveal')+arrow(x2,105,p2*sc,0,G,'p₂'+tn,'reveal')"),
+            ('else img=carts(p1,p2,x1,x2);', 'else img=carts(p1,p2,x1,x2,false,tn);'),
+            ('let p1=a*(after?w:u),p2=b*(after?z:v);', "let p1=a*(after?w:u),p2=b*(after?z:v),tn=after?'′':'';"),
+            (" img+=label(300,265,'Ολική ορμή P = '+fmt(p1+p2)+' kg·m/s',B,17,'middle','reveal')+arrow(300,295,(p1+p2)*scaleP,0,B,'P','reveal');", " img+=label(300,265,'Ολική ορμή P'+tn+' = '+fmt(p1+p2)+' kg·m/s',B,17,'middle','reveal')+arrow(300,295,(p1+p2)*scaleP,0,B,'P'+tn,'reveal');", 2),
+            ("else{metric('Τρέχουσα p₁',p1,'kg·m/s');metric('Τρέχουσα p₂',p2,'kg·m/s');}metric('Τρέχουσα P',p1+p2,'kg·m/s');", "else{metric('Τρέχουσα p₁'+tn,p1,'kg·m/s');metric('Τρέχουσα p₂'+tn,p2,'kg·m/s');}metric('Τρέχουσα P'+tn,p1+p2,'kg·m/s');"),
+            ("metric('P μετά',", "metric('P′ μετά',", 2),
+            ('p1=a*(u+A1*h),p2=b*A2*h;', "p1=a*(u+A1*h),p2=b*A2*h,tn=before?'':after?'′':'(t)';"),
+            ("arrow(x1,120,p1*scaleP,0,C,'p₁','reveal')+arrow(x2,75,p2*scaleP,0,G,'p₂','reveal')", "arrow(x1,120,p1*scaleP,0,C,'p₁'+tn,'reveal')+arrow(x2,75,p2*scaleP,0,G,'p₂'+tn,'reveal')"),
+            ("metric('Τρέχουσα p₁',p1,'kg·m/s');metric('Τρέχουσα p₂',p2,'kg·m/s');metric('Τρέχουσα P',p1+p2,'kg·m/s');", "metric('Τρέχουσα p₁'+tn,p1,'kg·m/s');metric('Τρέχουσα p₂'+tn,p2,'kg·m/s');metric('Τρέχουσα P'+tn,p1+p2,'kg·m/s');"),
+            ("'m₁υ₁ = m₁υ₁′ + m₂V'", "'m₁υ₁ = m₁υ₁′ + m₂υ₂′'", 2),
+            ("'Απαιτείται υ₁′ > V και υ₁′ < υ₁'", "'Απαιτείται υ₁′ > υ₂′ και υ₁′ < υ₁'", 2),
+            ('const p1=-impulse,p2=impulse,', "const tn=before?'':free?'′':'(t)', p1=-impulse,p2=impulse,"),
+            ("arrow(x1,95,p1*scaleP,0,C,'p₁','reveal')+arrow(x2,95,p2*scaleP,0,G,'p₂','reveal')", "arrow(x1,95,p1*scaleP,0,C,'p₁'+tn,'reveal')+arrow(x2,95,p2*scaleP,0,G,'p₂'+tn,'reveal')"),
+            ("'Ολική ορμή P = 0 kg·m/s'", "'Ολική ορμή P'+tn+' = 0 kg·m/s'"),
+            ("metric('p₁',p1,'kg·m/s');metric('p₂',p2,'kg·m/s');metric('Pολ',0,'kg·m/s');metric('υ₁',p1/a,'m/s');metric('υ₂',p2/b,'m/s');", "metric('p₁'+tn,p1,'kg·m/s');metric('p₂'+tn,p2,'kg·m/s');metric('P'+tn,0,'kg·m/s');metric('υ₁'+tn,p1/a,'m/s');metric('υ₂'+tn,p2/b,'m/s');"),
+            ("formula='p₁ = −p₂';", "formula='p₁′ = −p₂′';"),
+            ("joined?'P':'p₂′'", "joined?'P′':'p₂′'"),
+            ("c:C,name:'p₁'}", "c:C,name:'p₁ → p₁′'}", 4),
+            ("c:G,name:'p₂'}", "c:G,name:'p₂ → p₂′'}", 4),
+            # Ετικέτες διανυσμάτων σε ελεύθερη θέση, όπως στην Ορμή (27/12/2026).
+            ("$('scene').innerHTML=img;", "$('scene').innerHTML=img;if(window.SL_placeLabels)SL_placeLabels($('scene'));"),
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ('class="primary">▶ Εκτέλεση</button>', 'class="primary">▶ Έναρξη</button>'),
+            ("'⏸ Παύση'", "'❚❚ Παύση'"),
+            ("'▶ Εκτέλεση'", "phase>0?'▶ Συνέχεια':'▶ Έναρξη'"),
             ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },
@@ -504,6 +560,16 @@ LABS = {
         },
         # Κουμπί γραφίδας (§15.0): το πλαϊνό κουμπί δίνει γόμα.
         'patches': [
+            # Ενιαία ονόματα κουμπιού κίνησης σε όλα τα εργαστήρια (27/12/2026): ▶ Έναρξη / ❚❚ Παύση / ▶ Συνέχεια / ↻ Επανάληψη.
+            ('class="primary">▶ Εκτέλεση</button>', 'class="primary">▶ Έναρξη</button>'),
+            ("'⏸ Παύση'", "'❚❚ Παύση'"),
+            ("'▶ Εκτέλεση'", "phase>0?'▶ Συνέχεια':'▶ Έναρξη'"),
+            ("'▶ Συνέχιση πτήσης'", "'▶ Συνέχεια πτήσης'"),
+            ("«Συνέχιση πτήσης»", "«Συνέχεια πτήσης»"),
+            ("'▶ Συνέχιση'", "'▶ Συνέχεια'"),
+            # Το «πριν» διαρκεί 0,5 s σε κάθε ταχύτητα προβολής (πριν: 2,4 s στο 0,25×), ώστε να φαίνεται ότι ξεκίνησε.
+            # Εξαιρείται η «Έκρηξη σε κίνηση», όπου το σώμα ήδη κινείται πριν από την έκρηξη.
+            ("phase+18*playbackRate*dt/.6", "phase+18*dt*(mode==='moving'?playbackRate/.6:2)"),
             ("if(teacherPointer!==null||e.button>0)return;", "if(teacherPointer!==null||!(e.button===0||(window.slPenButton&&window.slPenButton(e))))return;"),
         ],
     },

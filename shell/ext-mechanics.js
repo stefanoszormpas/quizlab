@@ -54,7 +54,9 @@ function hideBtn(){
   cb.addEventListener('change',sync);sync();return b;
 }
 const playBtns=[];
-function playSync(){playBtns.forEach(b=>{b.textContent=running?'❚❚ Παύση':'▶ Εκτέλεση';b.classList.toggle('primary',!running)})}
+/* Ίδιο κείμενο με το κουμπί του εργαστηρίου· κρυφό στις στατικές διατάξεις (όπου κρύβεται και στον μαθητή) */
+function playSync(){const src=$id('play'),off=src.classList.contains('hidden');playBtns.forEach(b=>{b.textContent=src.textContent.trim();b.classList.toggle('primary',!running);b.style.display=off?'none':''});if(rewindBtn)rewindBtn.style.display=off?'none':''}
+let rewindBtn=null;
 function playBtn(){const b=document.createElement('button');b.type='button';b.onclick=()=>{$id('play').click();playSync()};playBtns.push(b);playSync();return b}
 function buildSticky(){
   const stage=$id('scene')?.closest('.stage');if(!stage)return;
@@ -80,7 +82,8 @@ function fillModes(){
 function marks(){modeG?.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))}
 function teacherToolbar(std){
   modeG=SL.group('sl-modes');
-  const play=SL.group('sl-play',playBtn(),SL.tbtn('⟲ Αρχή','Αρχή κίνησης',()=>{const t=$id('time');if(t){t.value=0;t.dispatchEvent(new Event('input',{bubbles:true}))}}),hideBtn());
+  rewindBtn=SL.tbtn('⟲ Αρχή','Αρχή κίνησης',()=>{const t=$id('time');if(t){t.value=0;t.dispatchEvent(new Event('input',{bubbles:true}))}});
+  const play=SL.group('sl-play',playBtn(),rewindBtn,hideBtn());playSync();
   const dash=std.draw.querySelector('#teacherDash');if(dash){dash.textContent='- - -';dash.setAttribute('aria-label','Διακεκομμένη')}
   return [std.view,std.draw,std.colors,std.width,std.edit,modeG,play,std.zoom,std.out,std.spacer,std.right];
 }
@@ -141,6 +144,51 @@ function quiz(){
     goActivity:i=>{tab('lab');showAct(i);$id('initial').click();document.querySelector('.activity')?.scrollIntoView({behavior:'smooth',block:'start'})}
   });
 }
+
+/* ==========================================================================
+   Ετικέτες διανυσμάτων (27/12/2026): κάθε όνομα μπαίνει σε ελεύθερη θέση δίπλα στο δικό του βέλος, ώστε να
+   μην ακουμπά βέλη, σώματα ή άλλες ετικέτες. Αλλάζει μόνο η θέση του κειμένου, όχι τα διανύσματα.
+   Η προηγούμενη θέση προτιμάται όσο μένει ελεύθερη, για να μην πηδούν οι ετικέτες στην κίνηση.
+   ========================================================================== */
+const labelPos={};
+window.SL_placeLabels=function(svg){
+  const N=(e,a)=>+e.getAttribute(a),W=600,H=330;
+  const width=t=>[...t.textContent.normalize('NFD').replace(/[\u0300-\u036f\u20d0-\u20ff]/g,'')].length*(N(t,'font-size')||15)*.64;
+  const box=(t,x,y,an)=>{const w=width(t),f=N(t,'font-size')||15,x0=an==='start'?x:an==='end'?x-w:x-w/2;return[x0-2,y-f*1.05,x0+w+2,y+f*.32]};
+  const arrows=[],own=new Set();
+  svg.querySelectorAll('g').forEach(g=>{const l=g.querySelector(':scope>line'),p=g.querySelector(':scope>path'),t=g.querySelector(':scope>text');
+    if(l&&p&&t){arrows.push({t,x:N(l,'x1'),y:N(l,'y1'),ex:N(l,'x2'),ey:N(l,'y2')});own.add(t)}});
+  if(!arrows.length)return;
+  const boxes=[...svg.querySelectorAll('text')].filter(t=>!own.has(t)).map(t=>box(t,N(t,'x'),N(t,'y'),t.getAttribute('text-anchor')));
+  svg.querySelectorAll('circle').forEach(c=>{const r=N(c,'r');if(r>4&&c.getAttribute('fill')!=='none')boxes.push([N(c,'cx')-r,N(c,'cy')-r,N(c,'cx')+r,N(c,'cy')+r])});
+  svg.querySelectorAll('rect').forEach(c=>{if(N(c,'width')<200)boxes.push([N(c,'x'),N(c,'y'),N(c,'x')+N(c,'width'),N(c,'y')+N(c,'height')])});
+  // λεπτές γραμμές (άξονες, ακτίνα, τροχιά): αποφεύγονται όταν υπάρχει άλλη θέση
+  const thin=[];
+  svg.querySelectorAll('line,path').forEach(e=>{if(e.parentNode.querySelector(':scope>text')&&e.parentNode!==svg)return;
+    if(e.localName==='line'){const x=N(e,'x1'),y=N(e,'y1'),X=N(e,'x2'),Y=N(e,'y2'),n=Math.ceil(Math.hypot(X-x,Y-y)/4)||1;for(let i=0;i<=n;i++)thin.push([x+(X-x)*i/n,y+(Y-y)*i/n])}
+    else try{const L=e.getTotalLength();for(let q=0;q<=L;q+=5){const v=e.getPointAtLength(q);thin.push([v.x,v.y])}}catch(_){}});
+  const hit=(b,a)=>{const n=Math.max(2,Math.ceil(Math.hypot(a.ex-a.x,a.ey-a.y)/3));let k=0;
+    for(let i=0;i<=n;i++){const x=a.x+(a.ex-a.x)*i/n,y=a.y+(a.ey-a.y)*i/n,m=i===n||(n-i)*3<12?6:3;if(x>b[0]-m&&x<b[2]+m&&y>b[1]-m&&y<b[3]+m)k++}return k};
+  for(const a of arrows){
+    const l=Math.hypot(a.ex-a.x,a.ey-a.y)||1,ux=(a.ex-a.x)/l,uy=(a.ey-a.y)/l,f=N(a.t,'font-size')||15,w=width(a.t);
+    let nx=-uy,ny=ux;if(ny>.05||(Math.abs(ny)<=.05&&nx<0)){nx=-nx;ny=-ny}   // πρώτα πάνω· στα κατακόρυφα δεξιά
+    const cand=[];
+    for(const gap of [8,18,30,44])for(const [k,dx,dy] of [[1,nx,ny],[1,-nx,-ny],[1,ux,uy],[.5,nx,ny],[.5,-nx,-ny],[.75,nx,ny],[.75,-nx,-ny]]){
+      // κέντρο του κειμένου: το πλαίσιό του απέχει gap από το σημείο του βέλους
+      const d=gap+Math.abs(dx)*w/2+Math.abs(dy)*f*.68;
+      cand.push([a.x+(a.ex-a.x)*k+dx*d,a.y+(a.ey-a.y)*k+dy*d+f*.365])}
+    let best=null;const key=mode+a.t.textContent;
+    cand.forEach(([x,y],i)=>{const b=box(a.t,x,y,'middle');let c=i*.1;
+      if(i===labelPos[key])c-=1.2;
+      if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2)c+=60;
+      for(const o of boxes)if(b[0]<o[2]&&o[0]<b[2]&&b[1]<o[3]&&o[1]<b[3])c+=40;
+      if(thin.some(q=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3]))c+=2;
+      for(const o of arrows)c+=Math.min(30,hit(b,o)*8);
+      if(!best||c<best.c)best={c,x,y,b,i}});
+    labelPos[key]=best.i;boxes.push(best.b);
+    a.t.setAttribute('x',best.x.toFixed(1));a.t.setAttribute('y',best.y.toFixed(1));a.t.setAttribute('text-anchor','middle');
+  }
+};
 
 window.SL_LAB={
   scenes:['scene','graphs'],

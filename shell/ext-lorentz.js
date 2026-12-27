@@ -80,7 +80,7 @@ function readout(){
   document.querySelectorAll('.sl-vec-btns').forEach(g=>{const cur=g.dataset.k==='u'?vectorU:vectorB;g.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',+b.dataset.i===cur)})});
 }
 function apply(){
-  playing=false;phase=0;txt('play','Έναρξη κίνησης');
+  playing=false;phase=0;txt('play','▶ Έναρξη');
   syncAngle();try{if(typeof vectorUI==='function')vectorUI()}catch(e){}
   update();readout();
 }
@@ -106,7 +106,7 @@ function setOn(v){
   on=v;panel.hidden=!v;
   $id('slViewOrbit').classList.toggle('active',!v);$id('slViewVec').classList.toggle('active',v);
   document.body.classList.toggle('sl-vec-on',v);angleCtl(v);layout();
-  if(v){if(mode!=='u')$id('uniform').click();apply()}else{playing=false;phase=0;txt('play','Έναρξη κίνησης');update()}
+  if(v){if(mode!=='u')$id('uniform').click();apply()}else{playing=false;phase=0;txt('play','▶ Έναρξη');update()}
 }
 $id('slViewOrbit').onclick=()=>setOn(false);
 $id('slViewVec').onclick=()=>setOn(true);
@@ -251,7 +251,7 @@ function sync(){
   pane.querySelectorAll('[data-ax]').forEach(b=>b.classList.toggle('active',+b.dataset.ax===bAxis));
   document.querySelectorAll('.sl-thx [data-ax]').forEach(b=>b.classList.toggle('active',+b.dataset.ax===bAxis));
 }
-function setAxis(i){bAxis=i;playing=false;phase=0;txt('play','Έναρξη κίνησης');sync();update()}
+function setAxis(i){bAxis=i;playing=false;phase=0;txt('play','▶ Έναρξη');sync();update()}
 pane.addEventListener('click',e=>{const b=e.target.closest('[data-ax]');if(b)setAxis(+b.dataset.ax)});
 
 function setOn(v){
@@ -333,7 +333,7 @@ function buildSticky(){
   const mq=matchMedia('(max-width:760px)');
   const place=()=>{if(mq.matches){if(stage.parentNode!==sticky){sticky.prepend(stage);$id('lab').prepend(sticky)}}else if(stage.parentNode===sticky){home.after(stage);sticky.remove()}};
   mq.addEventListener('change',place);place();
-  const sync=()=>{bar.querySelectorAll('button').forEach(b=>{const src=$id(b.dataset.for);if(!src)return;let t=src.textContent.trim();if(b.dataset.for==='play')t=(/Παύση/.test(t)?'❚❚ ':'▶ ')+t.replace(/ κίνησης/,'');if(b.dataset.for==='rewind')t='⟲ Αρχή';if(b.dataset.for==='hide')t=/Εμφάνιση/.test(t)?'Εμφάνιση':'Απόκρυψη';b.textContent=t})};
+  const sync=()=>{bar.querySelectorAll('button').forEach(b=>{const src=$id(b.dataset.for);if(!src)return;let t=src.textContent.trim();if(b.dataset.for==='rewind')t='⟲ Αρχή';if(b.dataset.for==='hide')t=/Εμφάνιση/.test(t)?'Εμφάνιση':'Απόκρυψη';b.textContent=t})};
   for(const id of ['play','hide'])if($id(id))new MutationObserver(sync).observe($id(id),{childList:true,subtree:true,characterData:true});
   sync();
 }

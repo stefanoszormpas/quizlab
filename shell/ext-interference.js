@@ -146,7 +146,7 @@ function buildSticky(){
     const home=document.createComment('sl-stage-home');stage.before(home);
     const sticky=document.createElement('div');sticky.className='sl-sticky';
     const bar=document.createElement('div');bar.className='sl-playbar';
-    bar.append(...c.bar.map(([id,l])=>{const b=proxy(id,null);if(id==='play'||id==='sumPlay'){const s=$id(id);const sync=()=>{b.textContent=(/Παύση/.test(s.textContent)?'❚❚ ':'▶ ')+s.textContent.trim()};new MutationObserver(sync).observe(s,{childList:true,subtree:true,characterData:true});sync()}else b.textContent=l;return b}),hideToggle(c.hide));
+    bar.append(...c.bar.map(([id,l])=>{const b=proxy(id,null);if(id==='play'||id==='sumPlay'){const s=$id(id);const sync=()=>{b.textContent=(/^[▶❚]/.test(s.textContent.trim())?'':/Παύση/.test(s.textContent)?'❚❚ ':'▶ ')+s.textContent.trim()};new MutationObserver(sync).observe(s,{childList:true,subtree:true,characterData:true});sync()}else b.textContent=l;return b}),hideToggle(c.hide));
     sticky.append(bar);
     const place=()=>{
       if(typeof teacherOpen!=='undefined'&&teacherOpen)return;
