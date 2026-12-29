@@ -18,6 +18,7 @@
   python3 shell/build.py plane                         # → preview/plane-dynamics.html
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
   python3 shell/build.py electric                      # → preview/electric-field.html
+  python3 shell/build.py compton                       # → preview/compton.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
   python3 shell/build.py momentum | collisions | explosions   # → preview/<lab>.html
@@ -337,6 +338,24 @@ LABS = {
             '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857', '#ffc46b': '#e65100',
             '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
             '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b',
+        },
+        'patches': [],
+    },
+    'compton': {
+        'src': 'shell/src/compton.html',
+        'out': 'preview/compton.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (29/12/2026), στο πρότυπο του ΗλεκτρικόLab: QuantumLab 02, Φαινόμενο Compton (Τεύχος Β, Κβαντική ενότητα 3).
+        'css': ['teacher-board.css', 'ext-compton.css'],
+        'js': ['meta-compton.js', 'ext-compton.js', 'teacher-board.js', 'math-compton.js', 'math-render.js'],
+        'actions': 'actions-compton.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: προσπίπτον φωτόνιο μωβ, σκεδαζόμενο πορτοκαλί, ηλεκτρόνιο μπλε, κινητική ενέργεια πράσινη,
+        # ανιχνευτής σκούρο μπλε νεο επικεντρο, δεύτερη δέσμη πετρόλ, ορατό φως πράσινο, αδύνατη τιμή κόκκινη.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
+            '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#8fa3b8', '#f3f7ff': '#18263a',
         },
         'patches': [],
     },
