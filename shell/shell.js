@@ -71,8 +71,8 @@ function scenes(){return cfg.scenes||lab().scenes||[]}
 /* ---------- 3. Μπάρα κορυφής ---------- */
 function buildBar(){
   const h1=document.querySelector('main>header h1');
-  const bar=document.createElement('div');bar.className='sl-bar';
-  bar.innerHTML='<div class="sl-bar-in"><div class="sl-bar-title"><a href="'+(cfg.home||'../../../index.html')+'">← STEM LAB<span> · Όλα τα εργαστήρια</span></a><b></b></div>'+
+  const bar=document.createElement('div');bar.className='sl-bar';const cls=/[ΑΒΓ]΄ Λυκείου/.exec(cfg.subject||'');
+  bar.innerHTML='<div class="sl-bar-in"><div class="sl-bar-title"><a href="'+(cfg.home||'../../../index.html')+'">← STEM LAB<span> · '+(cls?'Εργαστήρια '+cls[0]:'Όλα τα εργαστήρια')+'</span></a><b></b></div>'+
     '<div class="sl-bar-right"><button type="button" id="slTeach" class="sl-teach-btn">Teacher Mode</button><button type="button" id="slTheme"></button>'+
     (cfg.logo?'<img class="sl-logo" alt="νεο επικεντρο φροντιστήριο" src="'+cfg.logo+'">':'')+'</div></div>';
   bar.querySelector('b').textContent=(cfg.subject?cfg.subject+' · ':'')+(h1?h1.textContent.trim():document.title);

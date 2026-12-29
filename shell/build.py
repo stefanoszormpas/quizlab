@@ -645,6 +645,10 @@ def main():
 
     css = '\n'.join((SHELL / f).read_text(encoding='utf-8') for f in ['shell.css', *lab['css']])
     logo = 'data:image/png;base64,' + base64.b64encode((SHELL / 'assets/logo-neo-epikentro.png').read_bytes()).decode()
+    # επιστροφή στο δωμάτιο της τάξης (§15.23): index.html#a, #b, #c
+    room = next((r for c, r in (('Α΄', 'a'), ('Β΄', 'b'), ('Γ΄', 'c')) if c + ' Λυκείου' in lab['subject']), '')
+    if room and '#' not in home:
+        home += '#' + room
     config = {'logo': logo, 'home': home, 'subject': lab['subject'], 'theme': 'light', 'palette': lab['palette']}
     scripts = ['window.SL_CONFIG=' + json.dumps(config, ensure_ascii=False) + ';']
     if lab.get('actions_format') == 'global':
