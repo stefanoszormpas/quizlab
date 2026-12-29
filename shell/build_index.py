@@ -35,6 +35,10 @@ ROOMS = [
     ]),
     dict(id='b', letter='Β', name='Β΄ Λυκείου', subjects=[
         ('Φυσική', [
+            ('Καμπυλόγραμμες κινήσεις', [
+                S('Οριζόντια βολή'),
+                S('Ομαλή κυκλική κίνηση'),
+            ]),
             ('Ορμή και κρούσεις', [
                 L('Ορμή – Δύναμη και μεταβολή της ορμής', 'MechanicsLab', 'Διανύσματα ορμής, δύναμη και γραφικές παραστάσεις.', (22, 35, 42), PB + 'mechanics/momentum.html', 'MechanicsLab-Ορμή'),
                 L('Αρχή διατήρησης της ορμής – Κρούσεις', 'MechanicsLab', 'Μονωμένα συστήματα, κρούσεις και κίνηση μετά την κρούση.', (14, 34, 36), PB + 'mechanics/collisions.html', 'MechanicsLab-ΑΔΟ και κρούσεις'),
@@ -163,7 +167,7 @@ def main():
     doors, rooms = '', ''
     for r in ROOMS:
         n = sum(1 for _, ch in r['subjects'] for _, ls in ch for x in ls if not x.get('soon'))
-        subs = ''.join(f'<p><b>{s}:</b> {", ".join(c for c, _ in ch)}</p>' for s, ch in r['subjects'])
+        subs = ''.join(f'<p><b>{s}:</b> {", ".join(c for c, ls in ch if any(not x.get("soon") for x in ls))}</p>' for s, ch in r['subjects'])
         doors += (f'<a class="door" href="#{r["id"]}"><span class="plate"><b>{r["letter"]}΄</b><span>Λυκείου</span></span>'
                   f'<span class="in">{subs}<p class="n">{n} εργαστήρια</p><span class="go">Μπες στην τάξη →</span></span></a>').replace('<p', '<span style="display:block"').replace('</p>', '</span>')
         nav = ''.join(f'<a href="#{q["id"]}"{" aria-current=page" if q is r else ""}>{q["name"]}</a>' for q in ROOMS)
