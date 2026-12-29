@@ -341,6 +341,24 @@ LABS = {
         },
         'patches': [],
     },
+    'circular': {
+        'src': 'shell/src/circular.html',
+        'out': 'preview/circular-motion.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # Νέο εργαστήριο (29/12/2026), στο πρότυπο του ΒολήLab: Ομαλή κυκλική κίνηση (κεφ. 1 §2).
+        'css': ['teacher-board.css', 'ext-circular.css'],
+        'js': ['meta-circular.js', 'ext-circular.js', 'teacher-board.js', 'math-circular.js', 'math-render.js'],
+        'actions': 'actions-circular.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: ταχύτητα μωβ, κεντρομόλος επιτάχυνση κόκκινο, ω πορτοκαλί, τόξο Δs πράσινο, γωνία Δθ μπλε,
+        # κινητό (Α, 1) σκούρο μπλε, κινητό Β ή 2 πετρόλ, προηγούμενη ρύθμιση αχνό γκρι.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
+            '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#8fa3b8', '#f3f7ff': '#18263a',
+        },
+        'patches': [],
+    },
     'throw': {
         'src': 'shell/src/throw.html',
         'out': 'preview/horizontal-throw.html',
