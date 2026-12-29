@@ -2,6 +2,7 @@
 
 | Εργαστήριο | Κατάσταση |
 |---|---|
+| ΒολήLab 01 | Εγκρίθηκε 29/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 24 δράσεις, 34 κάρτες, 64 ερωτήσεις. [Οριζόντια βολή](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/horizontal-throw.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | Αρχική σελίδα | Εγκρίθηκε 29/12/2026, δημοσιευμένη στο main. Δωμάτια ανά τάξη: [Α΄](https://stefanoszormpas.github.io/quizlab/#a), [Β΄](https://stefanoszormpas.github.io/quizlab/#b), [Γ΄](https://stefanoszormpas.github.io/quizlab/#c). Παράγεται από το `shell/build_index.py` (§15.23). |
 | ΒαρυτικόLab 01 | Εγκρίθηκε 23/12/2026, δημοσιευμένο στο main, νέο κέλυφος (ροή shell/). 4 διατάξεις, 30 δράσεις, 40 κάρτες, 72 ερωτήσεις (Β3.15, Δ3.18 προστέθηκαν). [Βαρυτικό πεδίο](https://stefanoszormpas.github.io/quizlab/physics/grade-b/gravity/gravitational-field.html). Επιβεβαίωση Pages εκκρεμεί. |
 | ΗλεκτρικόLab 01 | Εγκρίθηκε 23/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 30 δράσεις, 45 κάρτες, 79 ερωτήσεις. [Ηλεκτρικό πεδίο](https://stefanoszormpas.github.io/quizlab/physics/grade-b/electricity/electric-field.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
