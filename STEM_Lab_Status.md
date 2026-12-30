@@ -2,6 +2,7 @@
 
 | Εργαστήριο | Κατάσταση |
 |---|---|
+| ΚεντρομόλοςLab 01 | Εγκρίθηκε 30/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 56 ερωτήσεις. [Κεντρομόλος δύναμη](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/centripetal-force.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΚυκλικήLab 01 | Εγκρίθηκε 29/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 57 ερωτήσεις. [Ομαλή κυκλική κίνηση](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/circular-motion.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΒολήLab 01 | Εγκρίθηκε 29/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 24 δράσεις, 34 κάρτες, 64 ερωτήσεις. [Οριζόντια βολή](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/horizontal-throw.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | Αρχική σελίδα | Εγκρίθηκε 29/12/2026, δημοσιευμένη στο main. Δωμάτια ανά τάξη: [Α΄](https://stefanoszormpas.github.io/quizlab/#a), [Β΄](https://stefanoszormpas.github.io/quizlab/#b), [Γ΄](https://stefanoszormpas.github.io/quizlab/#c). Παράγεται από το `shell/build_index.py` (§15.23). |

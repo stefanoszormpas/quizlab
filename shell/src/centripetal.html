@@ -1,0 +1,580 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Κεντρομόλος δύναμη · ΚεντρομόλοςLab</title><style>
+:root{color-scheme:dark;--bg:#0c1424;--panel:#142238;--line:#2b405b;--muted:#a8bad1;--cyan:#62e4d3;--gold:#ffd477;--white:#f3f7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.brand{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.brandmark img{display:block;width:min(180px,30vw);height:auto;opacity:.96}h1{font-size:clamp(24px,4vw,37px);line-height:1.16;margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0;color:var(--muted)}.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:var(--white);background:#243853;border:1px solid #45607e;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{background:#345274}button.active,button.primary{background:var(--cyan);color:#092620;border-color:var(--cyan);font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stage{background:#0a1323;border:1px solid var(--line);border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,Arial,sans-serif}.status{font-weight:750;color:var(--cyan);margin-top:12px}.control{padding:10px 0;border-bottom:1px solid var(--line)}.control label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.angle-fine{display:flex;gap:8px;justify-content:space-between;margin:8px 0 2px}.angle-fine button{min-height:44px;min-width:76px;font-weight:650;touch-action:manipulation}.angle-fine button:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px;cursor:pointer}.small{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(18px,2.5vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums}.bars{margin:10px 0}.bar{display:flex;height:25px;border-radius:5px;overflow:hidden;background:#283950}.bar div{transition:width .15s}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.formula{font-size:20px;color:var(--white);margin:9px 0}.graphhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.quiz{max-width:780px;margin:auto}.answers{display:grid;gap:10px;margin:18px 0}.answers button{text-align:left;padding:14px}.answers .correct{background:#16483e;border-color:var(--cyan)}.answers .wrong{background:#592d3d;border-color:#ff9cae}.feedback{padding:12px;background:#0c1729;border-radius:9px;min-height:55px}.hidden{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}.hideData .reveal{visibility:hidden}.hideData .graphdata{visibility:hidden}@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:13px}button{padding:8px 10px}.control label{font-size:15px}.header-right{width:100%;justify-content:space-between}.brandmark img{width:min(150px,46vw)}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+select{width:100%;margin-top:10px;padding:9px;background:#0c1729;color:var(--white);border:1px solid #45607e;border-radius:8px;font:inherit}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted)}input[type=checkbox]{accent-color:var(--cyan)}.metric:last-child{border-color:#62e4d3}.activity{border-top:1px solid var(--line);padding-top:16px}.act-meta{font-size:12px;color:var(--cyan);margin-top:12px;font-weight:650}.act-task{margin-top:8px;white-space:pre-line;line-height:1.55}.activity details{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0c1729}.activity summary{cursor:pointer;color:var(--gold);font-weight:650}.activity button:disabled{opacity:.45;cursor:default}.flashface{width:100%;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:#0c1729;border:1px solid #45607e;border-radius:15px;padding:28px;margin:16px 0}.flashface.flipped{background:#123b37;border-color:var(--cyan)}.flashface strong{font-size:clamp(20px,3vw,30px);line-height:1.4}.flashhint{font-size:13px;color:var(--muted)}.flashstats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.flashbar{height:8px;background:#243853;border-radius:8px;overflow:hidden;margin-top:12px}.flashbar div{height:100%;background:var(--cyan);transition:width .2s}.flashactions button{flex:1}.flashactions button:disabled{opacity:.4;cursor:default}.appbrand{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.schoolmark{display:inline-flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid var(--line);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0}.schoolmark img{width:29px;height:29px;object-fit:contain;border-radius:5px;display:block}.metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modebar{margin-bottom:12px}.stage svg{min-height:220px}.act-task{color:var(--white)}.symbols{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#scene.orbitable{touch-action:none;cursor:grab}#scene.orbitable.dragging{cursor:grabbing}.viewtools{margin:10px 0 3px;gap:6px}.viewtools button{font-size:13px;padding:6px 9px}.viewtools label{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted)}.viewtools input{accent-color:var(--cyan)}.flashface strong{overflow-wrap:anywhere;max-width:100%}.math-inline{display:inline-block;vertical-align:middle;max-width:100%}.math-inline svg{max-width:100%;height:auto;overflow:visible}.math-inline mjx-container{display:inline-block;margin:0!important}.flashface strong mjx-container svg{max-width:100%}#question,#feedback,.answers button{overflow-wrap:anywhere}
+.large-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}.large-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.large-stage{flex:1 1 200px;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.large-stage svg{width:100%;height:100%;max-height:58vh;touch-action:none}.large-controls{flex:none}.large-angle label{display:flex;justify-content:space-between;font-weight:700}.large-angle output{color:var(--gold)}.large-range{display:flex;align-items:center;gap:8px}.large-range input{flex:1;min-width:0;margin:8px 0}.large-range button,.large-head button,.large-controls button{min-height:44px;touch-action:manipulation}.large-range button:disabled{opacity:.42}.large-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.large-metrics div{background:var(--panel);padding:5px 8px;border-radius:6px;font-size:13px}.large-metrics strong{color:var(--cyan);display:block;font-size:16px}.large-controls label{align-self:center}.large-open{overflow:hidden}@media(orientation:landscape) and (max-height:520px){.large-overlay{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.large-head{grid-column:1/-1}.large-stage{min-height:0}.large-stage svg{max-height:100%}.large-controls{overflow:auto;min-height:0}.large-controls button{min-height:36px}}.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}.teacher-panel header{margin:0;flex:none;gap:8px}.teacher-panel header strong{color:var(--cyan)}.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}.teacher-tools{flex:none}.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}.teacher-tools select{width:auto}.teacher-tools input[type=color]{height:44px;width:48px}.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}.teacher-side{background:var(--panel);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}.teacher-side>label:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:750}.teacher-side output{font-size:clamp(26px,3vw,48px);color:var(--gold)}.teacher-pair{display:flex;gap:6px}.teacher-pair button{flex:1}.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-metrics div{background:#0b1628;padding:8px;border-radius:8px;font-size:.8em}.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}.teacher-side input[type=range]{margin:8px 0}.teacher-panel p{font-size:.75em;margin:0}.teacher-open{overflow:hidden}@media(max-width:850px){.teacher-main{grid-template-columns:1fr;min-height:auto}.teacher-stage{height:50vh;flex:auto}.teacher-side{overflow:visible}}.teacher-tools{gap:5px}.teacher-tools button{min-height:36px;padding:5px 9px;font-size:clamp(12px,1vw,17px)}.teacher-tools input[type=color]{height:36px}.teacher-colors{display:flex;gap:3px;align-items:center}.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}.teacher-side{gap:5px;padding:10px}.teacher-side button{min-height:34px;padding:4px 8px;font-size:clamp(13px,1vw,19px)}.teacher-side output{font-size:clamp(25px,2.5vw,42px)}.teacher-metrics div{padding:5px 8px}.teacher-side input[type=range]{margin:4px 0}.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}.teacher-light button:not(.active):not(.primary){background:#e8edf4;color:#182332;border-color:#a1b0c1}.teacher-light select{background:#fff;color:#182332}.teacher-light .teacher-colors button{background:#64748b;border-color:#64748b}.export-option{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.teacher-side details{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.8em}.teacher-side summary{cursor:pointer;font-weight:650}#teacherParams label{display:flex;justify-content:space-between;gap:4px;margin-top:6px}#teacherParams output{font-size:1em}#teacherParams input{margin:2px 0}.teacher-side{gap:4px}.teacher-side button{min-height:32px}.teacher-side>label select{font-size:.85em;padding:3px}.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}.vector-directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:4px 0 8px}.vector-directions button{padding:4px 2px;min-width:0}#vectorControls{font-size:.85em}#vectorControls label{display:block;margin:4px 0}#vectorResult{color:var(--cyan);font-weight:700;padding:5px 0}#teacherAngleControls>label{display:flex;justify-content:space-between;align-items:center;font-weight:750}#teacherAngleControls .teacher-pair{margin:4px 0}
+#scene{touch-action:none}.teacher .layout{grid-template-columns:7fr 3fr}.teacher #lower,.teacher #tabs{display:none}.teacher main{max-width:none}.teacher #scene{max-height:70vh}.teacher #tools{display:flex!important}.light .stage{background:white}.light #scene text{fill:#243853}.light #scene .field{stroke:#8090a0} @media(max-width:800px){.teacher .layout{grid-template-columns:1fr}} 
+.optrow button{flex:1 1 auto;padding:7px 10px;font-size:14px}.opt label{margin-bottom:6px}
+#task{white-space:pre-line}.status{min-height:1.5em}
+.optrow button:disabled{opacity:.45}
+.angq{gap:5px;margin-top:4px}.angq button{padding:5px 9px;font-size:13px;min-height:34px}#play:disabled{opacity:.4}</style></head><body><main><header><div><div class="brand appbrand">STEM LAB / ΚΕΝΤΡΟΜΟΛΟΣLAB 01 <span class="schoolmark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAABzCAIAAADL48GPAAA8YElEQVR42u19d7wdVdX2s9beM6fclptegJAAAUIHiSG0UAUBBUREkfJSRFBeAUUUFEXABoi9YaUICIqivPTeQ4dQAoGQTspNbj/nzOy91vfHzJxySwh8Ub/39/su5xfuvZlMWbP2Ks961tqkqvj/Xxv6y/7H70ChBFqPw6rfZd8S0f86sW4oLX7XZ1eowhMIMIn4VJNfQ1UAQMRYS0TJL1E9oab3KSoqABORIxAREwwUIBUSgTKIQEhfHgFDvMahnpcGvND38NTDie/fKVaoqoJAXhVQNoYHHSZArOK9F1EDKGCYLbNhHuKcoiIRCMIspBbEIIABKBjJd40LQQeLTymR0P8+sapCvJAHG66unH7xazrjhYvWvrVs0dIVq99Z1rFi1eqV3Z29pXJ/X1liYSIiKhbyLU1N7U1NI9vbJ0wYM3Z088Zjxmw6efyESW3thbAqOC9e1BODwQApEUCsmdQAgqL20/8ysWrdsoICKgooZ7pWjuSVJd1Pz31jzkuvzp07b9HCjtWr+mOJ06c2FsZAFcQQAgHMcAIRqMB7iMIw51DImwkTx26+6eTdt9tit50333brSePacsklIvEKMkREiVgb1ZWGMefvy37/i8WqRKlNU8ADUCUVYhAMAVjVEz3+9GsPP/XKA488+8aitV29Dt6hWACJMUQwhgI27L0X+OQVMUDEqhBRAJT8R6QEQcU5wAeIBHHJ5rHJRs07bzdt/1k777fH9ptPaE20N4qctUzWA1YBIg8AajP1rAr1/XvEf59YVWMRGBMC6AOeeurNm297+I5HnntzcQdiQS40oWVmIhIRqAFUlVSViIhI1BMRVJlZlVQ0ESpUQCCWRMRMBIJhQ0TO+6gcoVSBsRPHjzhg1y2POGi3vfbYrr0pACCVSAOAiRI/KDaVY7rqpd7F/b9oBETVOx8EFsDSrr6b737yz/984Kmnl8T9ZTTnKB+yYwgk8fuaGA4GSJWQeX5VIUr+ilTq/YsAINJMHESJAlf9IZFao160qx+q06ePPeaj+xx7yKypE9oAxN6DDBNYayJpDAD+3xOrwquoMRagxYtX/upvj15zyz2Llq2BBtRUZMPqvYqQMDU6YoIBGjw2QTIvQvX+Jfu9rCPgFQpAxEyA+v4+lEtjxzZ/8qP7nHn0gZttPhpA5Pst50n5ffuodYl1Qy18BYhURJmVyKxc0/er6/7n19fdsWR5jHwuKARKIuIBghqoEgSURjhE9TqSGTsFaSI+qqYQSAUvALSqnlVV1Vq2oQhT0ZMYJoJGpRh9bqMxxeOP3ueMkw+aNKZVvYjAGAZtAClseLEqSIBYpGA4Bn5z3f0/+PXN85esQfOo0FISetYZL6r5BwUSWwcAojUxpaFo1UGpal1mJgBIuXo8yBCy11DvhZTrTRMbjl0FvWs3m9R+9qlHn37C/gw4SeRO72oD1i2rDS9WJ0IGFubup+ZdcuU1Dz06H00tYS70Iln+VBPHgMAcACMTKwGAEFgTl5eIL9XTqp/OdIuqxydrmQafXxuuJSRkwcS+t4S+0r67b3vR+Z/aY4epToWVuBpu/wfEqtXgKT2b92KtWdMjl/zoT7+44c5yhW2xWUU8BIq6mx1WrETZbdXEygAgvj5IxwAHk/2++hqyu+KG8J7qkYjsBTEsmaij1NKiX/nc4V8+43ALeC9p/vbvFmv1+UgI6j0rqTX82DNvn3nhH599/pVw7EhPisgRIEwK03iTMkgZKPXpdSJQZLayKtYhlUgpEfAg4Ga47wGAVQGvJCC1QRNiVNZ0HHrQbj/+1glTJrR5H5MJaBjB/jvEKuIYARm6/Hf/c9EVt/QKgpxRgVIVbxocXcvQ0Eb6x6BMPxPrgItnqRBnJ1xHvDlkIpUEdAwlNmSsLXd2bTKxcNV3zzpwt61iH1sOhky//6VGgEAQ8caYzr7y2Rf+6g83PhKMHW04iKIo8QzDn3PokEiZgGzhp8JI49jEWVGWxhNz4skUUK9Qr6kZQBVSqRoKxbu4ICKTLBYTcKXc2QT9/rn/dcbx+ycRC9cBOnWKsgHFqlWTJgQ4UWuCZctXHfXlKx+/75XcqEmxxKlLT4JRes9iJSIDJmJVFVGJnXqBc1CFj6GZ9SCACUEexoDBlgwbQFREVQeIdbCaDxZratpVyHoR0a7er5/20YvO+5R3sbFBHTyWgBMbWKwJdOkJrhRLISg899ay4z5z6cuLu01zq5YjIihYkWoYWNYpVlJSUiKFVZAhZao4BwdUYmhkcjR6bNv40e0btRbbmltGtI/I53NEXqClcqmnt3dlV/mdFWvXdPR0dHSX+/tgCE3FIFcA8iLiEQPKmgUK6xBrNdojgGIhaxRuVceZJ+5/+aWfZecM2ypqpPXqQhiclQ0r1nfDSdX5yJrco68s+PhJ31re4W1Tk/cx1IAkC2UYWMdblczfCRs2wlSSqL8CikeMaZq+xcRddpq+yxaTpk6euOnU8a0tYZs1Q54lBvoj17kmWrhw2fPzXn/yuddenLdw3oKVcX8O+ZCKlo1o5KpmW4exBZTBWMLpT0qwzK5z9cnH7veri07jsqe8TXKTBhNQwxBQe+r3J1bvvTHmvpfeOO6US5ctj4K2oks9N9diy/UQqzUsqq63BNc/fsLofWbu/OE9dpw5Y6uNN27NDcS6Aah4FU3xgQR1TREsrt3t6v74+bkLHnz02VvvevjF+cvhQ9PcaomcSA1eHUas9YEaKcDgkP3yFWeffNgV3zzJR94Yk5YpaLBY6X1rqwKx92RM8OLc+fv910UdPRKGI+LYwJSBBouWXoAHrxEClBmiIr0lhOHMaROOPnLfww7YefOJI7LDIucdVJgC0hAgsgJVr0m4abI8llRArIKY1KkScaCcKnavix945MU/3nT/bY++WVrbw80FG1jvfSY7HVK4dfEvABXjA3C8as0FFxx/yemHu4oz1hJVVZbqxMrvbltpmLBCfMw2fPbNZUd+6isLu02umI8rHpIHVUCiiY2qU9BMj5SUSHLEFSIHslF/KQzcQXvvfNKxh+47c6sWCwCx8168YRhmIoUKYKAGRAn0pxABIAaoD2wTW+8JrDBeIaoiPkgEADzx6opfXHvbDbfeF/XGPHIEiZeYlfJEEQ3wnJmos3hZST1gTGCjrs5fXvb5046cFVdckOMUl9Sh8dn3JlYVJWDxqt4Dj7/gtUVdQaEpLkfETESqwFAwUi0JVCIExlCl1AONPjR767NPPupDH5wOIHYqqmyIKc1FB1+cs+BGqVGvMPTxkmBXIgwEzAAefunt7/z8utvveRG2iYOiCojjOkhmsGngOptrVHyOe2/9/YX7fWCaE2fSZUjvLRIYLFbvvSgqwkcc9+17HnspGN0SVxxgmA2S+LRBrAmQVXuZxMxk4o6ezTcb99VzjznhwzMM4EuewAgUhHX7SCKuVfNSodVZ8PrHI01LKppkgNCYAHDAHrj6709e/KObFrzdUSjmI/LVV5OEuw2OIMUWsts3cOXuLSaOuf3P39p0dCupBw1IjutymvUXa1SphLncGRf+6RdX3ZwfNb4iBI5VU8xJMUBbJc1CmQgw1sb9/RxXPv9fh5x3xscmjmySWNN/S6rkKSkk0GBaQPVeTfaNDBZrA4zSeBsAqRooiVMQTECLVnd/8dvX3PzX+6m53ViTBPyDxUqN0AwUgcmVO1cdc8Tu1//wc+I9pdpMNKikuD5iVYWLPUIT/OqWR08/66fhiBbnRTUPihWS1FW0duK0qploqzEMaGXtmsmbTfjxN079yN47AOIqno0Fk6aRDFhSXDVd3coAxIiCIARVUHJ/Cmi6NpJqQfp/JZASo175lJLvNIsAVNSpy9tAgct+f+u3Lruxj3Iml9c4ljS7qxdrI56gRGCyEnet/cVlZ332qJm+UjEBCxvS5Bo1iIfWJwWIpRxw/tG5bx98/IV9LlQ28EqpTNJ0s245CGUZJAOGfWlN/8EH7Hr5pSdPH98eOUeGmYaIu0gzsSb4ksKRUzKGjVmPLEXEqTNkCExKMHUBk9bFmqwQhbrYhuH9T71x/NlXLlnRa1sKzsuAaLAxPWQArAIm8dJStI/ecNH0TUeJVBDkSXh9iy51q0idaG9JDvyvi555Zp5pafeagsaNSSFndy5EklQHSSTuXvuFzxz53fOPyxMqscsFVtL3OXCVayYeL95ak2aTQMn75Sv6X1+ycsmy5X19lf7+/iiKvZeRI1rb21omj5kweZOxYyfkmjLhi2gMHxKnaR6lJiP5w6RcGHgvNjAvvbX845//zrz5K0zLSO/88GJNoQgFwjAsdaz61OEzr77ybLgKBZbUDLBa7y5W78UYPv9nf/vO9/4Uto2KWRRVLH6gy0/BOQixGkVUKl127nFf/MzBsUYGlonXVXFSdeJDQ0kh662FPXc//fwTz7328otvLF3evaKn7CtlEOA9oCAGM0xQNIViniZNbt9m6yn77Lrt7Fnbbz6hJX1BTokZnGorDwJbYucDa95c0XHYSd949bUO09auzg0Qq9KgTIyIGdq74parvn7IPrt4X2HOradYk3iJRDxb8/BL73z40xc6T5EnDdKIvFY/Qu36RKoQCgzFQn29V178mc99al/nPVg4WZ81T5JYU5Pol/MSBgbAm53x3ffOufP2OXOefX1Zx1owUy4fBBYqbNhaq2lAq94LAV68d4oYqFTAftz4tj123epjB886ZP8PtAYMwEfCzBnDQKWOg+UBeG+Nmb+i48iTvvfS68uD5ia4isDWHm4osZLhuK931s6T77zm4iZTUQ2JuDGhHUqsyX0bgTjfp+bgk3706MPPFtpbI/GalEPqwKmkSJf5QQGBTT7uWnvlJaec9cl9YxeTtUYHuMGqK2fvhYmJsfCdjt/fcNdVf3t22eLVMLD50BoDkKokN5k4LCFVSurUmrxaSqI8YhDiKHalCtRvt/3EEz9+0Ckf27s1b3zkiImZFSCuBQppeuR9YMy8hasO/vQFb3dUbBiqRxWc0UF4LYNApCb0vR1Xff/zpxz+QXFCbJMCfCr64YyAAOoqxuZ+/pcHzzzvqlxLexRHSUm1mt5lGLvUVUrFwpbf6fzWRcd9/fTDKnFsA1v1sEQNd6qAcxIE3FPWX17zz59e/Y9FS1ajODIsFKAQES9SC/W1rn5dNcbZqTipzjIBZA2raNTbj3LPjttv8uVzjjt63x0dYnYUsE0ijwHRo/feGnPnky9/7NTvlHgEiUszn7rHrD1FQkUwNu7v2WGr0fdcf9moPCfZbpbywnzzm98crKopmYGwtKv3s1/9SUdnJDCahjNZeldbJdXgQq0xlbVr/vvUw75z7tFSETYGdQWh+qBN4EjYWH7s4dc/edaVf7zlsS5fsE1tAJxzXryopNehOixhQCWBQFXLkkbPIuIgLhfaMF9cvKL3L/94ZOmqFbN23r6tmJM4JiZOFjKS2E0ISoySc1tvMkFteO+dTwTFombWosG21j2FqlI+987it6dtuckuW04W74lJKS358HBEPueE2f7+pgfmv7w8yBcVKamknvyRUUlSo2BMvrKm64C9dv7u10/wzhNzskbTyKku0hGvTCY2dNGPrv/wKd94+s0O2zqC1PtKrOIZntWzeoIjeFJH6ghJ1u8Z1QOEVVg8iWcv2TFJlKuRSiRiw0KYb/vtNQ8ccOxXn3zlLQ4D9ZK5dF+XGHFgg8j7L/7XoZ86bMeopwOWFcTKnDxmlRabhfwEsBjitmtuvC/ywoYJBPg0sh5sBFRVvEJpaWfPrCO/uuqdCHnrExYq05CoPikMkatUNm4P77v5sqkbtTofgUIhMtUYm5QAJYhXY3jZ2srnLvjx325/xLSPNWrjSgSihKHGaEgt0gVYB/01lAmlGuEJ0lgaJBCYKhRiLPvu1aNb7VVXfO3wfbZ2kbehaSQqJJGZMNOipatnHHnuyj4lLgaeHTulhEpWS3Az5TLGBBJ13/XH82Z/YCsRFY5YDWGoiEdVvBcT0B9uvHvp2+9woehUlaph/zARknemsuaKS06fulFbxXvmjF5SH/6Ri7xnw68vXXnYcd/6261PF1o2kXIujhwl/6CG0qcfTdY5EbTu0yCOuuMVqgrhxNhmh6r3UdDS3tVXPO6zl19z6/M2NHESpTUCJcwcR36TSWPOO+MY7e8zHCh0AGDdGMyqqsTl+IZ/PuIBrz6JNjCkWEXUWrN6Te8fbryX822VVEk1qzYM8cXWxp09J3/q4CP236kcR9YYogRlbsBexFPO2FeWrDzqlK8/++ri4riNyy6RGyX5amK+BzMBaqYGgwvMOih+TpLa5NCUdxCLSJH7Qv/ZL1180z0vBMaId4PLfMZY7+WUYw6ctcuOcU+ZjNa/ucZrayJWCvP/uP/ZhWu7YAzDJKQ8HpBQwSt5YUM33PHEgsWrg3xRERM8qaaBzaDKlhL5SjR187Ff+dKJ0CgwjhRQroYaiSUSxGzswpU9x5727ZfmrQhGtJTjPjIxOKqpaHYBbUjM05gTyqQM5eROqGatVTMtSixN3QnSDJ3gRcscaDnIn/GVKx57ZRGbnPiBj8MMKFpyfM7Jh5D2OSNCBsoAN/ohTXEh9WEht2xZ571PvBqAnPMYTCpRVYUYa3oi/4dbHkJQUDiCG5bYkeA6NpD+7vM+97HJIwuxRMyGUn5wAu9IUogGtLPsTj3n8hfmLs63T5BKROopizyVKf3UoxZ1RbvsB04dCZMyJY5ceIC5rRNr8oahrMpi4IzJFVd3+5POvmJpRz9AKgOTaLZc8eVD99121gc39X2d1jAxcQIqc/oxBkQgVmI15AHc/8i8+vIADzinqoD5vqdfef7F12yYi4WSMurQzSHkA7Lx2rUf2GnysYfvJaLWFAVU1bHEwXmWSJQ4PO/bv7jnwWeKrWN87AeEjlonjEYjkErbWkMsgshL2XvvPbxTImMD5sZTkRI1sDMaFrJ3zrS2zZu3+Lxv/5YNiaqqAHGDQVCTC4PPfPJD7EpBaKxlMkoGhjj5ELNhJD+ANCjknnv2+bU9ZWuN6hBiTQwg/fX2J3xJyAQgTim5ifmjhgCSAPbWRJXzP39MU2gUArCAE+Jk6m9gI+9zAV9/08O/+ePtTSMni4TwPBx9oO73SoBh8i52/T2VjpWupxsaNzfnJozIjQwl73p918p4zRrf10cpApmiVNXnotoJKdN2eKd2zEY33vrAffc/bwyLRIr+upACRDZW+eh+u24xeVL/ksWVrjVRV2fU1Vnp6q109VW6esudvaWu3nJnb7mzt7+zNy67115+9YXnXgRYVTPksvpivaqVZWujWUeeu2hZN4dNqqTsE4ZTkuCk8Y8qQch411X+yD4fuPmqs1k9m0AICrFgqE9CEecdG/PqgjWHfPLLy/qgmmOySo7gFam1plpJDmlErcTWxhqje02xOZy545Yzdtpq+pZTJk6aNHZMe2vI5ZJbu3bNoiVL58xd8Nicl+a8vMT3ixlVZPa+IkChLhBMTXAVjnCUY5CWuvbaqv22Gy8v5KxyzJqrVsc8SOACNg/NmffyW0tsPmRKlixXa11crdaoqipLZfbOW07ddCNJWPn1YnVxbMPgmpvuP/G8H1PrWHFZzYi0WrClGlSh0H4TVf5y9bcPnTnNO8dslZOwhqokszj2xOaoz1zx9weftG3jNfaZnxE0esCUbQyyygbU391ZHKVHHzb71I8fMGPrTS0PT/10cs/Tb/z6+jtvuft+OJMrjIq9IfZVXg8pQJK8NsnwfGON61z+ux998YSP7Bl5CesI4Sm3W5X4PXZZik8AUlu/5MSwE9z7xKuizqRqVPO2A/rvDFPcH+2xy/Z77jLNqxprNbXBVKWJiEgQmJv+56nb7n0oHD0hdo7TZL7RU2iNuU4O5CtxpfcTh+x57hcO3WXa5IQf4J0DpXGbVonEXgFYywfN3PKgmVve8ejeX7/0z0+/sKhpTFsZkhUttU4fADCrEjMRS3Hkj3/79w/vs1N7c1O9RczY7hDvJWlYSvSlnldbTyLRpERvKIusbIMHMqanzz/x3FvIF1Q9kkRlGCtIZLRc+cRhM9sCeC9IeAmDalHlUvkHv7zJ5QpBQkKrRlBUz/+npJeQLce+p2jKV/zg7FOO2B2Ai4UAMkwmoLrAUQE1xAyCE7ik3eWg3XeYccP0My745Y23PhyOGRu7mGrcTmIQETGT9z7uL6Fczo8IxrX43q6+0S3Nqg2gSvYGTOoPlas53VAZFA8gqdn6nwww982Fby1fDmNT4Fc1A4u4LnwBMeIoGjNp/If22xUKVk6MCaUAgCoI3htj/nrfc3NeXBC2tzvnEvup6gmSEDVSyEPZqzEB+XLXhIL89qeXHLzbVmUXBUxsbBaUppxsgpAiPRWTggSeKSQlF7mRrebqn5zZVsCvr3+wOG6TOKpYRM4wmL33rhKjFJkczdhm449+eM8D99x+p603MoBTZZXUdxA00fR6trd6UOKIq7xcrWPnS/UOk1TU1mdXbMwTL74cl3psW3tSsQQN5ooKAGKWUu8eH9pr0/HtEgmDlbUxaFRPGnu96qYHhHIUgyCaUChU0oJ/prCsxCaUqK+Z4ht++M29dpsWxS4MlOABZjEQgASGlTgr9Wb35Jg5ea1kQiuqFEU/vvizq7tKf73/pcKI0XA+9oqeLiDeesvJ++218xH7fXC3HacWbK3JyFAVS8m43NQQCqd4ZF1pOGtXqj+esjp+vViJADz71JuQnEUYp8xRGpIxyGBYOnj/nUjVQ9XWcH8GoOTUBWwfm7tgzrMv55qavaiaJNvKbHRdozXBWy750urLv/2FvfacVi77XM4AQjCABxxIYApw3X7NG7pmAUVrHeWodQKP25zzUwgBqQprSqMPgoDp8m+e9tTcLy5eugyGxk8eOfvQvY+Y/YF9Zm43piVMdCONnS0ZpRq4qTUsMqtP11Njhyml1Bk0HWBbmbkUuXmvrkDYAjJDnoEUrKSEOIqb24of3HkLIiLLESPUzPwo4KHwxPa2u57u7+zPjWqXKFaYzHewsDS0SgTa37nimKP2PvmoPctRFORNYjtBolpR9qp97pW/9rz2cLzypXz/0lylElEouTZtGWc32715+8PMqG28BoYYSKynTJnQdvGXTrzpb3d//PADZu+9/cYjW5PAMPaOQMxEtkpvGIbDO2yvxDqP1zpqm4gy06sLV+7xkfM6oyIbK1TSGgsOtdUKIHBxb3nWzlvdc8OF+QScJVgIJaZSAYEzrs/pvkdd8uzcBTZfFIWyVzLVfIoz28oExG5MGz948/emThzhJWZmUgMQi8BAO19aee/PgjfvyZuYLYEBH5AKiSPxJYjPT87POrmwy/EeeSgMBARR0mrxFohdrApjDSEBD5OqD5OmPGtFrWehweNrnZ4ShgAnG49viARUFaC3Fi3trPRQ0Oxjhh2CvpM2j7DAVbaftkkBcHHMzAGYmKpWxpNa2JfmzZ87fyHli0oK5TT3GMgiJmZb6e879sTDN5/YXvHOmiBdfKLCrKue677t0ublj4X5nCJUnwRVSetboDZfRM6WV629/6eqfcVdTvTUDoGSKjEUIslpyBqu6lvGOWxs1KH6zgXUqlL1tOJhGhHqjx+ACSiAJUtWSdkTC7gy/EowKjl4TJ8+EZS65oaUU5E0tD337OtRT29gTMpdTosEDaglAc5F7SPDE46arU4DJaPKoixgJi29sfqf5xeW30M565QSX1dXmFBSpyjFgWkL+uP7ftz/4o0GETyRmAzoIWOYhq7brKubdbjcWtfv+IYgbNGSLjgiEphoyBMroDASh1TMbzJlbOp5mAa0nigIiqefWQxQRn7QjNEu9fCzYeN7+2bN2GbrTUepJO5Os+7guO/xn4XLn8nbovUB19McUzxSlSQy6rgCLRW51P/cX7RrIVITABqCyUVDsvYHM99pmL8dniM/lFiTmOXtFWthciKurs4zBGrlJGptKUzdZFISOcqgK1jL5Yq+NP8t2JzXTKza4CAo7V4XqNtv5jQmSJJuKjkiGC9rnjWvPtDEQUyFlACXlpWS/wmpsILFWCGFIjRBx7y+V29DkJTcpZ7UrgMeXPHu7SpDKel69hmnUGVC7l3V0wsyQxa4ai/FxvB97c35cW2tAiizcEPVlxSG0NHbt7yzA2GgqjWyG1DXo65Q9c4FBbPjtPFpkYiT9JUB1z3/Xt/bE+byMB7sEl5XxlDQhJLE8HmpGFESa51pgvfzHxTtSmZA1OuWEg2rjOsUbqMyrG8XfBVMo1i1u7c3fXxeZ0eI17bWVrYkIsNdp2vt2v7+CplwuHtOZgOISEtLyyaTpyK7KgEGIlJ2S+dZcrWCAWmjEaitgZR9qWCodK/wne948cgM8fq07ii9z79dp1izumOprw+BZSIanixFCqg2t7YE1qiiWu+trzAC6OrqrlQqgQ2g3Mj+rlNqEID2thGtbc0ZMZigYIKXSlNpecgiWuVaDqhuUQNcnQ4W8UH/anQvY0oO2BASGkoC72oKbIMHF6EgGJ4WndXIRfI2CI0hL1WtGaC2UeTEK4J6yFsHULaUoQ7FYiEXmEjEgEAMVaNGBMb3M2XM1sYSlxINgSWBiJTVu7gSUBpFNxRfSN+HraRh5jitr1jTUhZRNsiDhh2mlqlPlYlMw3SPic+aKet6Uikz6MlIsKhScV454Fry4WGFIyqKgE3dwAGq9z8pf6TeaArgOAiLY1Q9JTWC4WzietvK96fe9dxwstaoiIjWlTIHBygEkItiSvj+WiVzNRwahiEbm7GzhmmTVhCop7u3UnE2q2SCVQkUFPqLUyMxNHykOCDcAkiUqXWMHTFRQP/ZSXk1hpQ1pqm5BSKqCh2SEkBpbZhMb29fVEcFbcRhCcDIUaPCMCdISCpDiFWTIRaMvnK5Y1WHpBdUYaeqME1m8gyRBMOlYY18uiY5KUVLHPGmO5lis8AI/uNiTZInoD3XBC9ZXjeIM1LDZU13f6kSezIQTn2SNubL7e1NLbkC1NWpcW0iVmYpla3p7Su9vmAJE0hESRUQo+KkZcvd47FTepxjirXa/VBnnzWlpSkjBouoVPJjc1seQpon5Q3inf6vxEpZw9WYphaUy8nLr9VOGsWqqmyCNV3dvb0VJpLE5fJAfRzRlt9kwjjE5YbkqK7sn6QSZNhXorsematZFz1gQPCGqXmz/AePr8AQdTOVWLXemtRXvwkxkfTEoA+ebDfaG2JI8Z8dlsn1UdHYCS1wFUIACYfgESklFE1rTFdPz6qVKwGIDkHWEcSWeLNpE4FokI2rkquSUq9HsenWB+csXls2JqsGJyxaR4WtjirueFRPhZQTuthAaoEAQkZtPo68bHd4YeYpKhbkUwazqMi7eXrFu+QD/1diBQBMmDgCOUtgkvww0yOIlNjYuL+8cMGClKg6qPyoUiFg1xmbZxDrkH4vLfOZfG75ko6bb3uEiFR9lokRGfIUFPc8j2desNKNdi4ilZRVRZx8jHpT6uiOrZtx/IiDz43RBHWAYREVMYaTV+W9DJ03KobhdW0w20oANh4/wlgDCJnhMAFo4mS9PvHaO6hvw29wWgGAGTtsaXMF72QYj0MJPUMVVCj84nd/eae7BA4ko+oKoEY1GNW81zmjD/+em/qRNcHIEjyimCudiHqjOO4JRq7d5EPFj17UvPf5oDEhSgQDtQJhy0/PXfjy/BXMbK1hZheri1TVq6YUhQ0rTarj8tkM9SQA06Zs3NJU6NaIjEKGSzrJe49i81OvLY8Uhnkg1g0CW4HfYbOJM7bZ8rE5r1FLk3oZKrAFKcGrzYXz31p28Q/+8LNvnh47n0CjDCYikBOvwZRDwo1mh6uelVWvytpVGnWKKYSjpxRHb8qTdiIU4cmQBQzUeogJ7ILla478zIXdXfFHdt/2wINnz95zp41GFxJNcnFElBBm+V0lO1yglrUzaBboUy0nUbX1D7nxpHFjRo/qfGe1zeXWYW0EAmvemP/mitW9G41pHjRQVgEvjorWHL7fjo89/qJqU2OaNUhxnWlqHXfVdXfPmLnzCQd9MI6cDQ3UJ3kEG3iNyRqauKeduCdBGb6WyKgCDgnG762HOkZvrCef/6PFnVEuN+La+1665r65G08aecCuWx22/4zddt9mXEtT2jEQCxlmToix72daa1WaVfmmYVXSO0AEVQ1DvvPRBfPfeMsWCiJDr5GkWs6GeztX7rndFlttvrETqbLLklHLCkcSEHT06JFX3zYnioUaesTrbVBa0AYKTs39Dz48e6ftJk8e611MpkJkU24AeU8VwKiSQkhIJYPZktEuRAmH1Rj2zKed/8tb//GwbR0D5CjXgmKuq6/03Itv3Hj7Y3++8/E3FnVYG44fMyqfMymZg4ad1jqcttJA+m6tp6ChJcN7sczzFyx/4LHnudiiItX4pZYxZj8ZY3xvqb2teOj+u6qqycqDlLUVM1kfR2NGtS5Y2PHMnDe4uQj1NIT/ooQUKKomCEpRdPudd2225RbTp24ERVmYmTkVnyHAEkzKXCNKPJtCVCviY/WhDbor7owLfnrt9ffb9rHinSp8El0YY4tNKDR39pmn57x6wz8evueRFxetWNvaWhw/ZoRqki++ByOw7iMbxu4pMHPbiaZgvApoIDJZF4mQeqJ8++0Pv7CyszcwhhpAOCIEIMBaqH7uuANaRjSLOk6I541fWsX42AuczbcsjXOfOOd73/zlX7tcWDCGFd4BYggm634WVInvgFd1TkJrCyb/2KtL9v/0V66+5T47dqQjLwxhD46UYhXvnJfYESqmreALhSfnLb74a1f+8+5Hk9GCGzbEqmlrgr8FhdY/3XZ/b3/MZDOauA6sNAIKBGHYuXrV9Gkb7bj1phUfczo6peZficiLjh/Tsryrc84jzxWaWrzKuu/GK7EJHXIPPvDUPU++Mn5k++ZTxltDxARlUYJABAL1KmBiAzZkLC9Z3vvD3/zPWd+69s0lnWZEu3dx0oSbNTxlGVmWiBhmctF20yf95NtnFUKbtI5QY91aREVEREXTGVCqKtkn/THhx6qoNNKftH5allfPdPAZl99z9xzbNFqEsgGXqPIaq132bDju6d5v5rQ7rv56BT7HxjQuBFX1okK6pLP/gI+ev2hlLxeLXrwOjzxqWjkmMuT7SvDYc9ctPvGRGbN323GLSa1hGDS8A2BtT+WFuW/fetfjf71jzpJ3ekxbCxjeSYIBZR02jojSgSfpmANlY6W35+afnnvEATt575yxRlHtBxZSEmJ+z+GXF880aLJQMkfrshvv+fIFPw9aJ0ns64YvDJjtl8D4xHHvP/944b4ztnDO19U4ayGIj70N7dX/nHPC6d8NxkyIPROUEaVjFwZFGSQKhRITWyYb9XUh7m8Z3TxtXNO0zaeMHDe+paWJ2KxY0bF0yZL5Cxa9vbLke0soNgWFvPdOVUktVadvVbHDrMlZSYxlv2rNp4458A+XnmLUk4EjQ9X+aEDUW7aPP/XW7Y++YAIDTSaKQTJKPKWgezLaXwOTD0M+7ojdx41qSqZp1otVVTyxfXFZx55Hf6Wnyxg2dRNYBqxfJpWQTX9314Gzp//91xcEEDaD4DgFYvWmwiZ/2teuuurqO8LRm3jnQeVhYsZ0xg2y8aJgAzISO0QRnAcz4EEKcWAgCNjmjDEiA/MoqR/kUk3EFdaEcV/XVlPb7r320okjC6oeZIS4AXUWqVSw18Ffe27+EhQI3iVztzN1qiMQJLzKftl42tjnbv9+azE0qtQIYxMxi8pWE0fN2nbKHXe9wm0jk/FGg3xX+qc4n2ttu+eBp2998Jmj99vFOWftIJ6tJSLjRL53/kmvzHv70afeamofW5LhEfJGFFFESMFMXCwSkUJAag2L+MSyQeC9rF/ZFMYY7S2PK4a/veKsCaOaxVeS/uJG5q+E1v7shnvmLni7eeKYKIqR0EeYlIxyNmgja4w01lRWrz7143uOKoYV5xOeBw+MI0VD6NEH74UBrIqBuXM12mOxxct/cUMcOx400kJJhUXJgLS9yH/44Ze232xSf083hUHDeOtG86oDSRKadDaKd+pVvcSR886LVwhU3yWprz4DG5Y4Cqnvtz/8wqzpU7zzTKZaEU6SGhENjFn8TtcPfvE311QoRSWBikIAL+q8OOec88652PnYOe98uVQutOY+cfBuUFhKue+DpmEwex/vt9v2m2wy2kedMG5QBaduIwGGEwlaRjz1/Fs/vf4eNux8cg8NkSmDLMGJ33xS+w2/OW/qRi2+oyNHRSPGijcSNZQAUm9dt4UF1X2GAILXxa7ImlM1JONLZRP3/PrKsw6ZvY2reAarMmCy7Ug0TbaIvvbDGxav7qZC0SPrUaLa9JcEx+OEAGWt9PYdue8O06ZOFOerRR4eIqZV3mRs66eP3FPLPcxKVGmsntZgU5/csvem0H7xT/78wturA8OugblIWYmULVlxbuspY265+oLpm48qrV4bmHxi+JUG1eXrxVr/aQDFB7SgDUda0TCguLu/nf0ff3resR/+QBxHHIBI6md0sWdx5cCY629/6upbHjIjiuIrICQJXTJJhyGsyhCjyiklUPIhn/bxAzXp886moPIQCAKRKk782L7jx4yWSEF+uKGgSIcoIAjD3s7Sed++tj+ClyGH1RNI2JATv90m42679tIDDtiub/VCBzjbJHW3MdgIoFoE0jqZKkMYwutG9thyYExp5aotpzTfet03Prn/jnGlYlLOUjr4KVkG6mFt7uWFy7584c+tDQlCRHXrRCklggurELySMxRoT+cBu281Y9dtXOTr5hzSoC5CVSLyzm8xsf2oQ2dJaQ2Z/LphHgI5h2Lr2DvveOI7V/0zb9jHvlrJraexQo0lI043HTvib1edc84ZH3bdK6S3K6hGZmnnVENq19BFrFptE80StCzYH+ikyFjrK3G0tuvIg2be9qeL9thhiou9sSHYZj18rGAleAVU+8t02rlXLlkTUbHFk1EYJaPpMdzwDZGSkFAecuaJh1tOu8trTWBDzMFSiKphen35mj0/ds7qMpPksxGRQ2I8yYwoMHkt9/3+x1859kPblp1ny4E6SkCyxnYNEQULs7n1vmcvvew3c17rQ7GYy1sXx6IeIIYBVEmqkRINoNtrlemUltaFPEigsGqtsf3Ui7W9kzYef87njjrnmNkAKhUXBtZDMtuXhFUkIk40Z8PPnf/bn1/3QDB2lHMV0oEErQHUAsthtKbzYx/e6fqfnMUQY4zWTSAdYvpFQgNwXse2NXWV+h+6/0mbH6EqRFTXyN64+gjCogzxuPeR5/abtcPk8SPKTmGSNrEkh09ZVERCDE8cC7aZOvGTRx3QNqrtjTfe7Fi2Qg2xNWxYSZQleVmJmoBZibVqq1O2fxJ9M4HAjNAQG0SodPUUC5Xjj9nnt9//70Nmbu1jVQ9rDCQNiLPuFQAaOZ8Pchf//Kbv//jWYOSEWHuNKjd6SqqffEjKZKyzzTb69RWf33hcGyFrSM/W3LBT27yASJf29O33sQveWtLLYZgO/6KhaQlCqqpBYONyadM2+4/fX7TttAn9XhKvlIo1C+IACEiUnJfAsCEs7ej59U133fzPh16ZuwoqaClwYImtCqkORDOroUmCYzBIVV3stKSQ/vEbtxyy38zTjz5wl60nAuorYkzSYpp2nyYZMhEgFHsJQ/Pd397y1W/8IWzbODaipmTEDpyEVzfXFYC1Jl6+7Lwzj/7uVz7lY2cCrhJXVIczAhnjEiJs+bq7nv306Zfl2kZ6F6Nh4NxAsSbr27DRrr5tNxv9p1+du82UCT52Jm1obhBrMv9OAYiS9xxYAGv74wfvf/6WOx6758m5y1b1QBnWIAhgDTdmxoDCe+8dXIyoAkKxfcSMaVMOOfiDRxy862Zj2gBILNneWDVmuVZH43n4SIKC+eEfb/vSJb/UwiShIEEkDEUDpuSSptt0CYGZfbl/y83HPHLtJSMLBlSdVp52pg9rW9NtVKDeQwL+9Bd++ud/PBKOHOejcurltB7ZSiCMDPdWNAf5nu7OyWOarvvV12ZtO9G5yFhbHS5SFasinaxIEBUWEWMTuhsWr+h9/LlXH3v5rbkvz1+6ZMXKlV2dZS+1efsKQr5QHDOqeetJTZtNnrTddtvM3HW7bae0J2BMHIsBcdKvzNAqERxKiCGhOHBAIPrGFX+6+Ed/tiPG+wTPViZhYledYKRU5WsSSwjEhj3K3Tf87sIjZk2XSj/bEEz6rmKt7aegKh5saOHqnj2P/NKSNd6EzSpZMkcNc/4TbU0lJ2qMiUpRe3P4m8vOOHLf7Zx4RoK41sQ6mLarCvFKBM6apipAX1/0zju9Hd3d3X395XIlWb8tzU2jR48eNap5YnMQBNU6LrwXrs7dSHs+E0Mi2aUr4sma5t5+PeuiX/3+hrvybWMqsKpxMl0L1eVcNywmtTg+KJiw3LX87M8devkXPxXFcWCUJMlr11OsVZ6ZFxOY6+566qQzvoviRp4S6iilXblDjZVNzhAYE0cVq9EFZx71ldM/aoHIizWcjSPjoctb1f0wRQnKmf4Om/ArvPfJzFImGrCDUZpAU5r7aTIFxASvLFp6zlevuvPRt1tGtpddtycPtVm3Rl2FKovclADV0JpoTbTbDhv94/qvtYaGVAwJKSf/rl6sQ0QCA+mNTE50hy026o7cw48/HRRbss2ApJ47PmAoTaI8xgbe8T33PjN3/sLtd9p8fFuzaJogYp1gS9o6RayazBmPVaAe4kW8Jp8sIVMmMibdUK9u2EiVOZqM11TxPuScYXPN35848awfPffqajNybDl2SgmJ0VRJktTwbihJUMiwej+6ha/9+bmbj2/zopxV6NLB57TukeNaI6Qm+hQBJOqZjjntwlvvfStsafUeoBxRRck3bOGXNb0jmw8gotYGlc4VEye3X3Tm8ScftQcBEsdgZlNtA6+H2tBwtoRxQz6bPNJ4TJWayfVLLB1clQ6DhcJ5CpQRvr501beu/PMNtzyu4QjO551WoCBNWjvrvb1Wd9ZQhKqWjKqUglLn1Vd9/ejZ2/lyjDAh0Uo6BK4ROXqX7RySGbVOFaoB8zur1+5z/KVvvN0R2JZYmEwEckn8l3lMrrW8UCrWtKRYLqO89iMHzvramcfsuu1GALwTImKTjbzmQfRjrZash5hMOZjEm8RQ1fnZkuQ1xhigo9/94k93/fSPf1/xTmSamohJRLLHJa5/cBJSqbXMS561EJi4f+38S7752QtO+nAcu4CspgRAqX/kIYouQ4o1eTBPyiDx3lr7+LxFRx530epO4WLoRYjSsDrdJCy7Rm0+niRBgxITBNJTaWqS447Z+/RjD91+yhgALlKQGuZqiDG0+Iah8lajgxrApyqq8GpyBsCaWG687cmf/e7ul1+Yh7YgCFtc5IlTCqKgNldCqwPL1APCqdYHeTK9a5ec8ZkP/eBrpzkvRcMkVXho6L2q12vzkVQwqk4ktPbWh1765Gcvjm2bEkSEyVa56BmqXxsSUicXJilaEzvf5/v6Wsfmjz5k9xOPPHDmNhubjI8lqspcXVLcwPkYkutcNzpEAREiVLe1WbC856Y7Hr32lgdeenklwjDIGy8+2/o5iUlqwxalOhtQRSSGigGBiYyNVq8+9fgDf3LpqfB9hotEBDhSM/yshfeyp0tif5yPgyB33e1PffbMn/UHoc2TeoaGShES4TbuvtZwMbFCnlmJOY770VMqtBb233ObTxyy5167bb9xeyE9Lo6FjToPEBlO55I3dLpAkWDYmUdJMlgAQEc5fuLp1/9+19O33/fUkqUrkG8Ji02QWERVgozzXT/YozaNVkUpnTXkjGViidasPP64w37+zc/k4YljUM6BgNiACbwBxJoZLx+LBCa89m/Pnnz+FWTyRE2xMDhWlnVzbaSO2sIKZvaxk/4S4MZOHDF752kHztp+xnbbbLbZqGL+XYekNLw473XR0q5Hn597/7OvPvzUq28sXI0ScbGQCwIVFfV1mQRlm0IJoJxudJqIAl6VhEgMswtCX1q57ISTD/3JRZ/NqQvUgOGzXRENgdZVkngvYk2r24Q49oXAXHfHE6edebmzI0wxLDvR2iBxHapW2yjWbMtGMuQQq3PoqyBGa8vIadMmbjl9whZbTJgyvmXi+HHjx49vLgStQS1P6XHoK/uutWtXrlj5xqIlr81bvGj+6tdef2fx6jUgRUuBcoEVC0n7rSWZ6ZJsL5fGRCZlx5JodWMfhVMAFCBnpVTqXf6F04665KufDlQtYEgFojCqSspMG25jJyFxiIB8oKS+bGz+lgdePPms762t5IOWJhdFmVOUOofD9aF1vbZmkUbCKyO2BsouZqlEiEqAg62YfFhsam4q5NpsqmlK1OnQX4nK/aW4UkHZgwPYIowJcpYMadJWQpSMJICqF61uVJpuaJZoq4qyR9qhwAC8whgjrkzl1ZdecMrZJxxifJkox0SgGDACTmAFXtdWYO9drIIKkDNqWF3sKQjMY3PfOvlzl7y2oD8YPV58BBWiem0dWqxJ6ptWAoST6BHQNFdiEOBjr0TJ3GFtiFgVhskYQNkYCJRYE6gfCmHSdGhM5mtrYk0bQJmSGecJsJWN02wioqi/Y9KIypXf+eLH95tR8f0hMVEeCrBTNUppqLphxZrus0o1/FCsMUuXvXPK+b+7475n7IgxwiE1VP2GEatPA/dkwkC1UmPqaRlEqEKCog3hcO1uOdX9DKNIIBMiW4vAUqpMklxwlkcJJK6CYmwD601p5crdZm32m++dPn2zjWNftsaT5rLhAwSoZDNZeANumjekf/fO28D2R3rxD373vatuU9teaC5EUTlttqziBFllPdsIaaBYs/HHw/SFDhIrVWs5aWZTFWuSgPIAnDRN3GpAqqg4IiWVIJer9FY47jr7pEMu/OIJrXlTcT6wRBCSJEupBY7JPiVE/8rtc5PFJeJFo8AU/vHAC1+/+PcvzF9uR7RaDlyNvTEwnk1jeKGqWLmmR0NdSDJmwoB5VNWZGzVEjbPx44P3v4KkgKQk7BhjSOJYe/u22nTidy86+SN7b1dRT6oBG0rHT6umG/tl55GhmbAbXqxJLc95BIY7OqMLf3Ljb264PXJkWgpQo66243WV1yYpWjZwf9Z1k8ob97MalLEMPs/g45UT6IUNCZdlbXehpXjqsR/66qlHjB+VK4swwVIypI3T8Jio7jxK69FxsAE2e64fe++dGMsg3PvUa9+68uqH5ryCfCsXilCoV5IaJpGW6gal08OJVVSHUZH09QwwDjRk/6EygZmNeo37e8BdB+21/YX/feJuO0wGEPvIJPs/19G4kjIvCQ25Od6/SayJd1ARDrjice1fHrr8D7e8Nu9t5Jo532LB4n12dx4DNk9SwtBjpRPqqw5IWzPjJg1GpoohcS2MS20qMbOJXSx93UR+3913PPuEAw/ZbxcAcckhUDATON3lsLa9jgqDG8Q6NHPlXyvWBOAWFTYA8eoef+M/H7rqhttfeHE+TIstNrFNeqXigXTwZDaWqU3Kqe++XqdYCeDEVUl2ziQzSTdXMEZVXey1r9eGldm7bnX6pz/y0YN2NYCLK6pqLIGsZkEIUT1wk9nlqqtNs5J/sVgHInSUeQpRhSS7MnVW5I57n7jmlofuf/ylUn+MfBPlikyUMprTWf3JKk03kkUy4TRbypJtNTKg7yBbIyw1kpaBgkjYGDLsogi9vXCV8ZNGfWjvGcd9bI89PrBlDoDznmImm43+zW6hvtss3fMkhRwH8AXWV6xDuIj3IdZUkWqQk4gYk1Dm8eTLC/5816O33f3kgre6ot4IhVbkC9bGlAwBEY9ktkvSvKIDl1s6jlvrxJqE/UoKJlJiELEKXAxEfeC4qTU3c/omRxw865C9PrDppPaEc65e2HBt2mV2aslQKVo/8f0bxdpo2rMgXMQLg8haAGtL8fNPz7vrkecefGbe8/OXljp7oBammQoFtuWEEqvOGQ44pQgNSVlVIiR7lIh6KLnIalxC3IuQNho/dpftpsyete3sPXbebuqYZHlLFHtWYy2lDrBum8b0jb031/RvEGt1/TTse0p1O92oUNIXyTaN+kvOv/rW8qdffG3uK0tffGHBgkVrlvf1xaUSnMAaMIMZZAdO4hCFeIjAO/h+sCKXb2prndLWOm3z8dvvNHXH6VN33nKzjce1JodHKirJHpMpWyHb9MY0roMBasHv2yJuOLEOzMMGTb5EVvdRVYF3ngyZxi2cl73TO29xx8LFS95euHJFR8fyjq7u3r6+/r7evpJzSQ+RgrRY5OZioVAotre3TZk0csLYtvETxk+duukWY5vamsLavXgVCBEr17YzrDZ0KZRrO9LVPS+tI6P8D4h16Da8YdvFJE3doSrqQTCDBlG7ZHC9iHNePapZlg3IGGuAYPBZxYsmEyFrjQySci7rLTUPooFvyM6sDShWGZaHPJxYa7RdybL1ZKJJsvFFWigeTBTQbBPrWHy6MxJnQ7MHTHfS6kjbAU0QQ2zKuAHFavGv+1Jal8UnGuoXWXJUzVTTTUgbVmXVlYRka0+gjVuxa30RrVpqey8DGd5Xc/EGFyut05Wtt6Wqw1WJBlIGKB1vlnYsU+P5Kd1Xj4aRkGLwsMF/zdf/ASobDp/zRKcoAAAAAElFTkSuQmCC" alt=""/><span>νεο επικεντρο</span></span></div><h1>Κεντρομόλος δύναμη</h1><p>Φυσική Β΄ Λυκείου · Καμπυλόγραμμες κινήσεις</p></div><div class="tabs" id="tabs"><button data-tab="experiment" class="active">Πείραμα</button><button data-tab="flash">Flashcards</button><button data-tab="quiz">Εξάσκηση</button></div><button id="teacher">Λειτουργία διδασκαλίας</button></header>
+<section id="experiment"><div class="buttons modebar"><button data-mode="s">Νήμα σε λείο τραπέζι</button><button data-mode="f">Στροφή και δίσκος</button><button data-mode="v">Κατακόρυφος κύκλος</button><button data-mode="x">Κόβεται το νήμα</button></div>
+<div class="layout"><article class="card"><div class="stage"><svg id="scene" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg"><g id="drawing"/></svg></div><p id="status" class="status"></p><div class="buttons"><button id="play" class="primary">▶ Έναρξη</button><button id="hide">Απόκρυψη αποτελεσμάτων</button><button id="reset">Επαναφορά πειράματος</button></div><div id="metrics" class="metrics reveal"></div><p class="small">Η κεντρομόλος δεν είναι επιπλέον δύναμη. Η πράσινη διακεκομμένη ΣF είναι η συνισταμένη των δυνάμεων που φαίνονται.</p></article>
+<article class="card"><h2>Ρύθμισε το πείραμα</h2><div id="controls"></div></article></div>
+<div id="lower" class="layout" style="margin-top:16px"><article class="card"><h2>Γραφική παράσταση</h2><select id="gx"></select><div class="stage"><svg id="graph" viewBox="0 0 480 270"></svg></div><p id="formula" class="formula reveal"></p></article>
+<article class="card"><h2>Πρόβλεψε πριν δοκιμάσεις</h2><select id="acts"></select><p id="task"></p><div class="buttons"><button id="setup">1. Αρχικές ρυθμίσεις</button><button id="change">2. Δοκίμασε τη μεταβολή</button></div><details id="answer"><summary>3. Έλεγχος πρόβλεψης</summary><p id="explain"></p></details><div class="buttons"><button id="prev">Προηγούμενη</button><button id="nextAct">Επόμενη</button></div></article></div></section>
+<section id="flash" class="hidden"><article class="card quiz"><p id="fp"></p><button id="face" class="flashface"><strong id="ft"></strong><span>Πάτησε για αναστροφή</span></button><div class="buttons"><button id="known">Το γνωρίζω</button><button id="miss">Θέλει επανάληψη</button><button id="all">Όλες οι κάρτες</button><button id="retry">Επανάληψη δύσκολων</button><button id="toquiz">Στην εξάσκηση</button></div></article></section>
+<section id="quiz" class="hidden"><article class="card quiz"><p id="qp"></p><p id="given" class="hidden">Δίνεται $g = 10\ \text{m/s}^2$. Η αντίσταση του αέρα αγνοείται.</p><h2 id="question"></h2><div id="options" class="answers"></div><p id="feedback"></p><div class="buttons"><button id="nextQ">Επόμενη</button><button id="restart">Νέα προσπάθεια</button></div></article></section></main><script>
+/* ΚεντρομόλοςLab — Κεντρομόλος δύναμη (Φυσική Β΄ Λυκείου, κεφ. 1 §3) · πηγή εργαστηρίου για το κοινό κέλυφος */
+/* Δράσεις: [τίτλος, διάταξη, αρχικές ρυθμίσεις, μεταβολή (ή λίστα βημάτων), ερμηνεία]. Τα κείμενα έρχονται από το actions-centripetal.json. */
+const activities=[
+ ["Ποια δύναμη κρατά το σφαιρίδιο στον κύκλο;", "s", {"m": 0.4, "R": 0.5, "drv": "w", "w": 10, "hq": "T"}, {"to": 1.8849555921538759, "run": 1}, ""],
+ ["Διπλάσια ταχύτητα", "s", {"m": 0.4, "R": 0.5, "drv": "v", "v": 2.5}, {"v": 5, "to": 1.8849555921538759, "run": 1, "gh": 1}, ""],
+ ["Διπλάσια ακτίνα, ίδια γωνιακή ταχύτητα", "s", {"m": 0.4, "R": 0.5, "drv": "w", "w": 10}, {"R": 1, "to": 1.8849555921538759, "run": 1, "gh": 1}, ""],
+ ["Πόσο έργο παράγει η κεντρομόλος;", "s", {"m": 0.4, "R": 0.5, "drv": "v", "v": 5, "hq": "W"}, {"to": 0.6283185307179586, "run": 1}, ""],
+ ["Ως ποια ταχύτητα αντέχει το νήμα;", "s", {"m": 0.5, "R": 1, "drv": "v", "v": 6, "lon": "1", "lim": 72}, {"ramp": 1, "run": 1}, ""],
+ ["Μισό σχοινί, ίδιο όριο", "s", {"m": 0.4, "R": 1, "drv": "w", "w": 7, "lon": "1", "lim": 20}, [{"R": 0.5, "to": 1.7951958020513104, "run": 1, "gh": 1}, {"ramp": 1, "t": 0, "run": 1}], ""],
+ ["Ποια δύναμη στρίβει το αυτοκίνητο;", "f", {"cs": "c", "m": 1000, "R": 50, "v": 10, "mu": 0.5, "hq": "T vm"}, {"to": 31.41592653589793, "run": 1}, ""],
+ ["Πόσο γρήγορα παίρνει τη στροφή;", "f", {"cs": "c", "m": 1000, "R": 50, "v": 10, "mu": 0.5, "hq": "vm"}, [{"v": 15.8, "to": 19.883497807530336, "run": 1}, {"v": 17, "t": 0, "run": 1}], ""],
+ ["Φορτωμένο αυτοκίνητο", "f", {"cs": "c", "m": 1000, "R": 50, "v": 15, "mu": 0.5}, {"m": 2000, "to": 20.943951023931955, "run": 1}, ""],
+ ["Βρεγμένος δρόμος", "f", {"cs": "c", "m": 1000, "R": 50, "v": 12, "mu": 0.5}, {"mu": 0.2, "run": 1}, ""],
+ ["Το ζάρι στο πικάπ", "f", {"cs": "d", "m": 0.1, "R": 0.1, "w": 3, "mu": 0.5}, {"w": 6, "to": 2.0943951023931953, "run": 1}, ""],
+ ["Το ζάρι πιο μακριά από το κέντρο", "f", {"cs": "d", "m": 0.1, "R": 0.1, "w": 6, "mu": 0.5}, {"R": 0.2, "run": 1}, ""],
+ ["Είναι ομαλή η κίνηση;", "v", {"m": 0.2, "L": 0.5, "at": "G", "vG": 3, "hq": "vA tA tG td"}, {"toE": "A", "run": 1}, ""],
+ ["Πού τεντώνεται περισσότερο το νήμα;", "v", {"m": 0.2, "L": 0.5, "at": "G", "vG": 3, "hq": "tA tG td"}, {"toE": "A", "run": 1}, ""],
+ ["Πιο γρήγορα: αλλάζει η διαφορά των τάσεων;", "v", {"m": 0.2, "L": 0.5, "at": "G", "vG": 3, "s0": "A"}, {"vG": 4, "toE": "A", "run": 1}, ""],
+ ["Θα κλείσει ο κύκλος;", "v", {"m": 0.2, "L": 0.5, "at": "A", "vA": 5.4, "s0": "A", "hq": "vm"}, {"vA": 4.5, "run": 1}, ""],
+ ["Πού θα σπάσει το νήμα;", "v", {"m": 0.2, "L": 0.5, "at": "G", "vG": 3, "lon": "1", "lim": 13.6, "hq": "vA tA tG td"}, {"run": 1}, ""],
+ ["Από την άκρη του τραπεζιού", "x", {"xs": "t", "m": 0.4, "R": 0.5, "v": 5, "h": 1.25}, {"tc": 0, "run": 1}, ""],
+ ["Διπλάσια ταχύτητα πριν κοπεί το νήμα", "x", {"xs": "t", "m": 0.4, "R": 0.5, "v": 5, "h": 1.25, "tc": 0, "t": 0.5}, {"v": 10, "t": 0, "run": 1, "gh": 1}, ""],
+ ["Κόβεται στο κατώτερο σημείο", "x", {"xs": "l", "L": 0.8, "H": 1.25, "v": 4, "hq": "dr"}, {"tc": 0, "run": 1}, ""],
+ ["Το πακέτο του αεροπλάνου", "x", {"xs": "a", "R": 10, "v": 100, "h": 1280}, {"tc": 0, "run": 1}, ""],
+ ["Η σφύρα", "x", {"xs": "h", "m": 4, "R": 1.5, "v": 15, "h": 1.8, "hq": "T"}, {"tc": 0, "run": 1}, ""]
+];
+/* Flashcards: [μπροστά, πίσω] */
+const cards=[
+ ["Τι ονομάζουμε κεντρομόλο δύναμη;", "Τη συνισταμένη των δυνάμεων που έχει κατεύθυνση προς το κέντρο της κυκλικής τροχιάς."],
+ ["Γιατί η κεντρομόλος δεν είναι ένα νέο είδος δύναμης;", "Γιατί είναι ο ρόλος που παίζει μια γνωστή δύναμη ή η συνισταμένη γνωστών δυνάμεων, π.χ. η τάση ή η στατική τριβή."],
+ ["Με ποιες σχέσεις υπολογίζεται η κεντρομόλος δύναμη;", "$F_\\kappa = m\\alpha_\\kappa = \\dfrac{m\\upsilon^2}{R} = m\\omega^2R$."],
+ ["Σφαιρίδιο δεμένο με νήμα κινείται ομαλά σε κύκλο, σε λείο οριζόντιο τραπέζι. Ποιες δυνάμεις δέχεται και ποια είναι η κεντρομόλος;", "Βάρος, κάθετη δύναμη από το τραπέζι και τάση. Οι δύο πρώτες εξουδετερώνονται, άρα κεντρομόλος είναι η τάση."],
+ ["Πόσο έργο παράγει η κεντρομόλος δύναμη στην ομαλή κυκλική κίνηση, και γιατί;", "Μηδέν, γιατί είναι κάθετη στην ταχύτητα κάθε στιγμή. Η κινητική ενέργεια μένει σταθερή."],
+ ["Σώμα κινείται ομαλά σε κύκλο σταθερής ακτίνας. Τι παθαίνει η κεντρομόλος δύναμη αν διπλασιαστεί η ταχύτητά του;", "Τετραπλασιάζεται, γιατί $F_\\kappa = \\dfrac{m\\upsilon^2}{R}$."],
+ ["Τι παθαίνει η κεντρομόλος δύναμη αν διπλασιαστεί η ακτίνα και μείνει ίδια η γωνιακή ταχύτητα;", "Διπλασιάζεται, γιατί $F_\\kappa = m\\omega^2R$."],
+ ["Τι παθαίνει η κεντρομόλος δύναμη αν διπλασιαστεί η ακτίνα και μείνει ίδια η γραμμική ταχύτητα;", "Υποδιπλασιάζεται, γιατί $F_\\kappa = \\dfrac{m\\upsilon^2}{R}$."],
+ ["Στην οριζόντια βολή το βάρος είναι αρχικά κάθετο στην ταχύτητα. Γιατί το σώμα δεν κάνει κυκλική κίνηση;", "Γιατί για κυκλική κίνηση η συνισταμένη πρέπει να έχει συνεχώς κατεύθυνση προς το κέντρο, άρα στην ομαλή να είναι κάθε στιγμή κάθετη στην ταχύτητα. Εδώ είναι κάθετη μόνο στην αρχή."],
+ ["Ποια δύναμη παίζει τον ρόλο της κεντρομόλου όταν ένα αυτοκίνητο παίρνει επίπεδη στροφή;", "Η στατική τριβή από το οδόστρωμα."],
+ ["Ποια δύναμη κρατά ένα αντικείμενο πάνω σε οριζόντιο δίσκο που περιστρέφεται;", "Η στατική τριβή από τον δίσκο, με κατεύθυνση προς το κέντρο."],
+ ["Από ποια σχέση βρίσκουμε τη μέγιστη ταχύτητα αυτοκινήτου σε επίπεδη στροφή;", "Από $\\dfrac{m\\upsilon^2}{R} = \\mu_{\\sigma\\tau} mg$, άρα $\\upsilon = \\sqrt{\\mu_{\\sigma\\tau} gR}$."],
+ ["Πώς επηρεάζει η μάζα του αυτοκινήτου τη μέγιστη ταχύτητα σε επίπεδη στροφή, αν ο συντελεστής τριβής μένει ίδιος;", "Δεν την επηρεάζει. Και η δύναμη που χρειάζεται και η μέγιστη τριβή είναι ανάλογες της μάζας."],
+ ["Δύο ίδια ζάρια βρίσκονται πάνω σε δίσκο που γυρίζει όλο και πιο γρήγορα. Ποιο γλιστρά πρώτο;", "Το πιο μακρινό από το κέντρο. Με κοινή ω χρειάζεται μεγαλύτερη δύναμη $m\\omega^2R$, ενώ η μέγιστη τριβή είναι ίδια."],
+ ["Πότε σπάει το νήμα σε μια κυκλική κίνηση;", "Όταν η τάση του φτάσει το όριο θραύσης."],
+ ["Σώμα κινείται σε λείο τραπέζι δεμένο με νήμα που έχει όριο θραύσης $T_\\theta$. Ποια είναι η μέγιστη ταχύτητά του;", "Από $T_\\theta = \\dfrac{m\\upsilon^2}{R}$ βγαίνει $\\upsilon = \\sqrt{\\dfrac{T_\\theta R}{m}}$."],
+ ["Σώμα δεμένο με σχοινί κινείται σε λείο οριζόντιο επίπεδο. Αν το σχοινί γίνει μισό, σπάει με μεγαλύτερη ή με μικρότερη γωνιακή ταχύτητα;", "Με μεγαλύτερη, κατά $\\sqrt2$. Το όριο $m\\omega^2R$ είναι ίδιο και η ακτίνα μισή."],
+ ["Σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο. Γιατί η κίνηση δεν είναι ομαλή;", "Γιατί το βάρος παράγει έργο, άρα το μέτρο της ταχύτητας αλλάζει."],
+ ["Σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο. Ποια σχέση ισχύει για την τάση στο κατώτερο σημείο;", "$T_\\text{A} - mg = \\dfrac{m\\upsilon_\\text{A}^2}{\\ell}$."],
+ ["Σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο. Ποια σχέση ισχύει για την τάση στο ανώτερο σημείο;", "$T_\\Gamma + mg = \\dfrac{m\\upsilon_\\Gamma^2}{\\ell}$."],
+ ["Πώς συνδέονται οι ταχύτητες στο κατώτερο (Α) και στο ανώτερο (Γ) σημείο ενός κατακόρυφου κύκλου με νήμα;", "Με την ΑΔΜΕ: $\\upsilon_\\text{A}^2 = \\upsilon_\\Gamma^2 + 4g\\ell$. Η τάση δεν παράγει έργο."],
+ ["Σε ποιο σημείο ενός κατακόρυφου κύκλου είναι μέγιστη η τάση του νήματος, και γιατί;", "Στο κατώτερο. Εκεί η ταχύτητα είναι μέγιστη και το βάρος αντίθετο στην κεντρομόλο."],
+ ["Ποια είναι η ελάχιστη ταχύτητα στο ανώτερο σημείο ενός κατακόρυφου κύκλου, ώστε το νήμα να μένει τεντωμένο;", "$\\sqrt{g\\ell}$. Οριακά η τάση είναι μηδέν και κεντρομόλος είναι μόνο το βάρος."],
+ ["Σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο. Πόσο διαφέρει η τάση στο κατώτερο από την τάση στο ανώτερο σημείο;", "Κατά $6mg$, όποια κι αν είναι η ταχύτητα."],
+ ["Τι συμβαίνει σε σφαιρίδιο που ανεβαίνει σε κατακόρυφο κύκλο με νήμα, αν η τάση μηδενιστεί πριν από το ανώτερο σημείο;", "Το νήμα χαλαρώνει και το σφαιρίδιο αφήνει την κυκλική τροχιά."],
+ ["Τι κίνηση κάνει ένα σώμα σε λείο οριζόντιο τραπέζι μόλις κοπεί το νήμα που το κρατά στον κύκλο;", "Ευθύγραμμη ομαλή, κατά την εφαπτομένη της τροχιάς στο σημείο εκείνο."],
+ ["Κόβεται το νήμα σε μια κυκλική κίνηση. Υπάρχει «φυγόκεντρος» δύναμη που σπρώχνει το σώμα προς τα έξω;", "Όχι. Απλώς σταματά η δύναμη προς το κέντρο και το σώμα συνεχίζει με την ταχύτητα που είχε."],
+ ["Σφαιρίδιο κινείται κυκλικά πάνω σε τραπέζι. Το νήμα κόβεται όταν βρίσκεται στην άκρη, με ταχύτητα κάθετη στο χείλος. Τι κίνηση κάνει;", "Οριζόντια βολή, με αρχική ταχύτητα τη γραμμική ταχύτητα της κυκλικής κίνησης."],
+ ["Σφαίρα κινείται σε κατακόρυφο κύκλο και το νήμα κόβεται στο κατώτερο σημείο. Γιατί κάνει οριζόντια βολή;", "Γιατί στο κατώτερο σημείο η ταχύτητά της είναι οριζόντια."],
+ ["Σφαίρα κρέμεται με νήμα μήκους ℓ από σημείο που απέχει H από το δάπεδο. Το νήμα κόβεται στο κατώτερο σημείο της τροχιάς. Από ποιο ύψος πέφτει;", "Από ύψος $H - \\ell$."],
+ ["Αεροπλάνο που πετά σε οριζόντιο κύκλο αφήνει ένα πακέτο. Πώς φαίνεται από πάνω η κίνηση του πακέτου, χωρίς αντίσταση αέρα;", "Ευθύγραμμη, κατά την εφαπτομένη του κύκλου στο σημείο όπου αφέθηκε."],
+ ["Πόσο είναι το μέτρο της μεταβολής της ταχύτητας και πόση η μεταβολή της κινητικής ενέργειας ανάμεσα σε δύο αντιδιαμετρικά σημεία μιας ομαλής κυκλικής κίνησης;", "$\\lvert\\Delta\\vec{\\upsilon}\\rvert = 2\\upsilon$ και $\\Delta K = 0$."]
+];
+/* Ερωτήσεις: [εκφώνηση, σωστή, λάθος…] */
+const questions=[
+ ["Κεντρομόλος δύναμη ονομάζεται:", "η συνισταμένη των δυνάμεων που έχει κατεύθυνση προς το κέντρο της κυκλικής τροχιάς", "μια νέα δύναμη που εμφανίζεται μόνο στις κυκλικές κινήσεις", "η δύναμη που απομακρύνει το σώμα από το κέντρο της κυκλικής τροχιάς", "πάντα το βάρος του σώματος"],
+ ["Σώμα εκτελεί ομαλή κυκλική κίνηση σε κύκλο σταθερής ακτίνας. Αν διπλασιαστεί το μέτρο της ταχύτητάς του, η κεντρομόλος δύναμη:", "τετραπλασιάζεται", "διπλασιάζεται", "υποδιπλασιάζεται", "μένει ίδια"],
+ ["Το έργο της κεντρομόλου δύναμης σε μια ομαλή κυκλική κίνηση είναι:", "μηδέν", "θετικό", "αρνητικό", "ίσο με την κινητική ενέργεια του σώματος"],
+ ["Σωστό ή λάθος: «Στην ομαλή κυκλική κίνηση η κεντρομόλος δύναμη είναι κάθετη στην ταχύτητα του σώματος.»", "Σωστό", "Λάθος"],
+ ["Σωστό ή λάθος: «Για να κάνει ένα σώμα κυκλική κίνηση αρκεί η συνισταμένη δύναμη να είναι κάθετη στην ταχύτητα μία μόνο στιγμή.»", "Λάθος", "Σωστό"],
+ ["Σωστό ή λάθος: «Στην ομαλή κυκλική κίνηση η κεντρομόλος δύναμη μεταβάλλει την κινητική ενέργεια του σώματος.»", "Λάθος", "Σωστό"],
+ ["Σωστό ή λάθος: «Για σταθερή γωνιακή ταχύτητα η κεντρομόλος δύναμη που δέχεται ένα σώμα είναι ανάλογη της ακτίνας.»", "Σωστό", "Λάθος"],
+ ["Το μέτρο της κεντρομόλου δύναμης δίνεται από τη σχέση:", "$F_\\kappa = \\dfrac{m\\upsilon^2}{R} = m\\omega^2R$", "$F_\\kappa = \\dfrac{m\\upsilon}{R} = m\\omega R$", "$F_\\kappa = m\\upsilon^2R = \\dfrac{m\\omega^2}{R}$", "$F_\\kappa = \\dfrac{m\\upsilon^2}{2R} = \\dfrac{1}{2}m\\omega^2R$"],
+ ["Σφαιρίδιο δεμένο με νήμα κινείται ομαλά σε κύκλο πάνω σε λείο οριζόντιο τραπέζι. Οι δυνάμεις που δέχεται είναι:", "βάρος, κάθετη δύναμη από το τραπέζι, τάση", "βάρος, κάθετη δύναμη από το τραπέζι, τάση, κεντρομόλος", "βάρος, κάθετη δύναμη από το τραπέζι, τάση, φυγόκεντρος", "μόνο κεντρομόλος"],
+ ["Σώμα εκτελεί ομαλή κυκλική κίνηση. Η συνισταμένη δύναμη που δέχεται είναι:", "κάθετη στη γραμμική ταχύτητα κάθε στιγμή", "παράλληλη στη γραμμική ταχύτητα κάθε στιγμή", "κάθετη στη γραμμική ταχύτητα μόνο σε δύο σημεία της τροχιάς", "μηδέν, αφού το μέτρο της ταχύτητας είναι σταθερό"],
+ ["Σώμα εκτοξεύεται οριζόντια και εκείνη τη στιγμή το βάρος του είναι κάθετο στην ταχύτητα. Το σώμα δεν διαγράφει κύκλο, γιατί:", "η δύναμη πρέπει να είναι συνέχεια κάθετη στην ταχύτητα και όχι μια στιγμή", "φτάνει στο δάπεδο πριν προλάβει να ολοκληρώσει τον κύκλο", "πρέπει να ασκείται και μια άλλη δύναμη, που λέγεται κεντρομόλος", "το βάρος είναι πολύ μικρό σε σχέση με την ταχύτητα"],
+ ["Ζάρι βρίσκεται πάνω στον δίσκο ενός πικάπ. Σε απόσταση $R_1$ με γωνιακή ταχύτητα $\\omega_1$ δέχεται κεντρομόλο δύναμη $F_1$. Σε απόσταση $R_2$ με $\\omega_2$ δέχεται $F_2$. Ο λόγος $\\dfrac{F_1}{F_2}$ είναι:", "$\\dfrac{\\omega_1^2 R_1}{\\omega_2^2 R_2}$", "$\\dfrac{\\omega_1^2 R_2}{\\omega_2^2 R_1}$", "$\\dfrac{\\omega_1 R_1}{\\omega_2 R_2}$", "$\\dfrac{\\omega_1^2 R_1^2}{\\omega_2^2 R_2^2}$"],
+ ["Σφαιρίδιο μάζας 0,5 kg, δεμένο σε νήμα μήκους 0,8 m, κάνει ομαλή κυκλική κίνηση σε λείο οριζόντιο τραπέζι με συχνότητα 2 Hz. Με $\\pi^2 \\approx 10$, η τάση του νήματος είναι:", "64 N", "16 N", "128 N", "80 N"],
+ ["Σφαιρίδιο μάζας 0,4 kg κάνει ομαλή κυκλική κίνηση ακτίνας 0,5 m σε λείο οριζόντιο τραπέζι, δεμένο σε νήμα, με γωνιακή ταχύτητα 10 rad/s. Η τάση του νήματος είναι:", "20 N", "2 N", "80 N", "4 N"],
+ ["Η σφαίρα μιας σφύρας έχει μάζα 4 kg και κινείται σε κύκλο ακτίνας 1,5 m με ταχύτητα 15 m/s. Η κεντρομόλος δύναμη που δέχεται είναι:", "600 N", "40 N", "150 N", "1350 N"],
+ ["Αεροπλάνο πετά σε οριζόντιο κύκλο με σταθερό μέτρο ταχύτητας 100 m/s. Για να μην ξεπερνά η κεντρομόλος επιτάχυνσή του το $0{,}1g$, με $g = 10\\ \\text{m/s}^2$, η ακτίνα του κύκλου πρέπει να είναι τουλάχιστον:", "10 km", "1 km", "100 m", "100 km"],
+ ["Αυτοκίνητο παίρνει στροφή σε οριζόντιο δρόμο με σταθερό μέτρο ταχύτητας. Τον ρόλο της κεντρομόλου δύναμης παίζει:", "η στατική τριβή από το οδόστρωμα", "το βάρος του", "η κάθετη δύναμη από το οδόστρωμα", "η δύναμη του κινητήρα"],
+ ["Σωστό ή λάθος: «Σε σώμα που δεν γλιστρά πάνω σε περιστρεφόμενο οριζόντιο δίσκο, την κεντρομόλο δύναμη τη δίνει η στατική τριβή.»", "Σωστό", "Λάθος"],
+ ["Αυτοκίνητο μάζας m μπορεί να πάρει μια επίπεδη στροφή με μέγιστη ταχύτητα υ, χωρίς να γλιστρήσει. Αν η μάζα του διπλασιαστεί με φορτίο και ο συντελεστής στατικής τριβής μείνει ίδιος, η μέγιστη ταχύτητα είναι:", "$\\upsilon$", "$2\\upsilon$", "$\\dfrac{\\upsilon}{2}$", "$\\dfrac{\\upsilon}{\\sqrt2}$"],
+ ["Αυτοκίνητο μπορεί να πάρει επίπεδη στροφή ακτίνας R με μέγιστη ταχύτητα υ, χωρίς να γλιστρήσει. Σε επίπεδη στροφή ακτίνας 4R, στον ίδιο δρόμο, η μέγιστη ταχύτητα είναι:", "$2\\upsilon$", "$4\\upsilon$", "$\\dfrac{\\upsilon}{2}$", "$16\\upsilon$"],
+ ["Δύο ίδια ζάρια βρίσκονται πάνω σε οριζόντιο δίσκο, το ένα κοντά στο κέντρο και το άλλο κοντά στην άκρη. Η γωνιακή ταχύτητα του δίσκου αυξάνεται πολύ αργά. Πρώτο θα γλιστρήσει:", "το ζάρι κοντά στην άκρη", "το ζάρι κοντά στο κέντρο", "κανένα, γιατί έχουν ίσες μάζες", "και τα δύο μαζί, γιατί έχουν κοινή γωνιακή ταχύτητα"],
+ ["Αυτοκίνητο μάζας 1000 kg παίρνει επίπεδη στροφή ακτίνας 50 m με 10 m/s. Η κεντρομόλος δύναμη που δέχεται είναι:", "2000 N", "200 N", "5000 N", "10 000 N"],
+ ["Αυτοκίνητο μάζας 1000 kg βρίσκεται σε οριζόντιο δρόμο με συντελεστή στατικής τριβής $\\mu_{\\sigma\\tau} = 0{,}5$. Με $g = 10\\ \\text{m/s}^2$, η μέγιστη στατική τριβή που μπορεί να ασκηθεί στα λάστιχα είναι:", "5000 N", "500 N", "10 000 N", "20 000 N"],
+ ["Ο συντελεστής στατικής τριβής ανάμεσα στα λάστιχα και στον δρόμο είναι $\\mu_{\\sigma\\tau} = 0{,}5$ και $g = 10\\ \\text{m/s}^2$. Η μέγιστη ταχύτητα σε επίπεδη στροφή ακτίνας 50 m, χωρίς ολίσθηση, είναι περίπου:", "15,8 m/s", "22,4 m/s", "250 m/s", "5 m/s"],
+ ["Σώμα κινείται κυκλικά σε λείο οριζόντιο επίπεδο, δεμένο σε σχοινί με ορισμένο όριο θραύσης. Σε κύκλο ακτίνας R το σχοινί σπάει με γωνιακή ταχύτητα $\\omega_1$ και σε κύκλο ακτίνας $\\dfrac{R}{2}$ με $\\omega_2$. Ο λόγος $\\dfrac{\\omega_1}{\\omega_2}$ είναι:", "$\\dfrac{\\sqrt2}{2}$", "$2$", "$\\dfrac{1}{2}$", "$\\sqrt2$"],
+ ["Σώμα κινείται κυκλικά σε λείο οριζόντιο τραπέζι, δεμένο με νήμα μήκους R, και το νήμα σπάει όταν η ταχύτητα γίνει υ. Με νήμα ίδιου ορίου θραύσης αλλά μήκους 4R, το νήμα σπάει με ταχύτητα:", "$2\\upsilon$", "$4\\upsilon$", "$\\dfrac{\\upsilon}{2}$", "$\\upsilon$"],
+ ["Μικρή σφαίρα μάζας m, δεμένη σε νήμα μήκους d, περιστρέφεται σε κατακόρυφο κύκλο. Στο ανώτερο σημείο έχει ταχύτητα υ. Αν το νήμα κόβεται όταν η σφαίρα βρίσκεται στην κατώτερη θέση, το όριο θραύσης του είναι:", "$m\\left(\\dfrac{\\upsilon^2}{d} + 5g\\right)$", "$m\\dfrac{\\upsilon^2}{d}$", "$m\\left(\\dfrac{\\upsilon^2}{d} - 5g\\right)$", "$m\\left(\\dfrac{\\upsilon^2}{d} + g\\right)$"],
+ ["Σφαιρίδιο μάζας 0,5 kg κινείται σε κύκλο ακτίνας 1 m πάνω σε λείο οριζόντιο τραπέζι, δεμένο σε νήμα που αντέχει μέγιστη τάση 72 N. Η μέγιστη ταχύτητα που μπορεί να έχει είναι:", "12 m/s", "144 m/s", "6 m/s", "8,5 m/s"],
+ ["Σφαιρίδιο κινείται σε κύκλο ακτίνας 1 m, δεμένο σε νήμα που σπάει όταν η ταχύτητα γίνει 12 m/s. Η αντίστοιχη γωνιακή ταχύτητα είναι:", "12 rad/s", "24π rad/s", "144 rad/s", "6 rad/s"],
+ ["Σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο. Η τάση του νήματος είναι μέγιστη όταν το σφαιρίδιο βρίσκεται:", "στο κατώτερο σημείο", "στο ανώτερο σημείο", "στο ύψος του κέντρου", "οπουδήποτε, γιατί είναι ίδια σε όλα τα σημεία"],
+ ["Σφαιρίδιο μάζας m, δεμένο σε νήμα μήκους ℓ, διαγράφει κατακόρυφο κύκλο. Στο κατώτερο σημείο, όπου έχει ταχύτητα υ, ισχύει:", "$T - mg = \\dfrac{m\\upsilon^2}{\\ell}$", "$T + mg = \\dfrac{m\\upsilon^2}{\\ell}$", "$T = \\dfrac{m\\upsilon^2}{\\ell}$", "$mg - T = \\dfrac{m\\upsilon^2}{\\ell}$"],
+ ["Σφαιρίδιο μάζας m, δεμένο σε νήμα μήκους ℓ, διαγράφει κατακόρυφο κύκλο. Στο ανώτερο σημείο, όπου έχει ταχύτητα υ, ισχύει:", "$T + mg = \\dfrac{m\\upsilon^2}{\\ell}$", "$T - mg = \\dfrac{m\\upsilon^2}{\\ell}$", "$T = \\dfrac{m\\upsilon^2}{\\ell}$", "$mg - T = \\dfrac{m\\upsilon^2}{\\ell}$"],
+ ["Σωστό ή λάθος: «Όταν σφαιρίδιο δεμένο σε νήμα διαγράφει κατακόρυφο κύκλο, το μέτρο της ταχύτητάς του είναι σταθερό.»", "Λάθος", "Σωστό"],
+ ["Σώμα δεμένο σε αβαρές μη εκτατό νήμα διαγράφει κατακόρυφο κύκλο. Αν $F_\\text{A}$ και $F_\\Gamma$ είναι τα μέτρα των δυνάμεων που δέχεται από το νήμα στο κατώτερο σημείο Α και στο ανώτερο σημείο Γ, ισχύει:", "$F_\\text{A} > F_\\Gamma$", "$F_\\text{A} = F_\\Gamma$", "$F_\\text{A} < F_\\Gamma$", "$F_\\text{A} = F_\\Gamma + mg$"],
+ ["Σώμα μάζας m, δεμένο σε νήμα, διαγράφει κατακόρυφο κύκλο. Η τάση στο κατώτερο σημείο είναι μεγαλύτερη από την τάση στο ανώτερο κατά:", "$6mg$", "$2mg$", "$4mg$", "$mg$"],
+ ["Σφαιρίδιο δεμένο σε νήμα μήκους ℓ διαγράφει κατακόρυφο κύκλο. Η ελάχιστη ταχύτητα που πρέπει να έχει στο ανώτερο σημείο, ώστε το νήμα να μένει τεντωμένο, είναι:", "$\\sqrt{g\\ell}$", "$0$", "$\\sqrt{2g\\ell}$", "$\\sqrt{5g\\ell}$"],
+ ["Σφαιρίδιο μάζας 0,2 kg, δεμένο σε νήμα μήκους 0,5 m, διαγράφει κατακόρυφο κύκλο. Στο ανώτερο σημείο έχει ταχύτητα 3 m/s και $g = 10\\ \\text{m/s}^2$. Η τάση του νήματος εκεί είναι:", "1,6 N", "3,6 N", "5,6 N", "2 N"],
+ ["Σφαιρίδιο δεμένο σε νήμα μήκους 0,5 m διαγράφει κατακόρυφο κύκλο. Στο ανώτερο σημείο έχει ταχύτητα 3 m/s και $g = 10\\ \\text{m/s}^2$. Στο κατώτερο σημείο η ταχύτητά του είναι περίπου:", "5,4 m/s", "3 m/s", "4,4 m/s", "4,5 m/s"],
+ ["Σφαιρίδιο μάζας 0,2 kg, δεμένο σε νήμα μήκους 0,5 m, διαγράφει κατακόρυφο κύκλο. Στο κατώτερο σημείο έχει ταχύτητα $\\sqrt{29}\\ \\text{m/s}$ και $g = 10\\ \\text{m/s}^2$. Η τάση του νήματος εκεί είναι:", "13,6 N", "11,6 N", "9,6 N", "2 N"],
+ ["Σφαιρίδιο δεμένο σε νήμα μήκους 0,5 m διαγράφει κατακόρυφο κύκλο, με $g = 10\\ \\text{m/s}^2$. Η ελάχιστη ταχύτητα στο ανώτερο σημείο, ώστε το νήμα να μένει τεντωμένο, είναι περίπου:", "2,2 m/s", "5 m/s", "3,2 m/s", "0"],
+ ["Σφαιρίδιο κινείται κυκλικά σε λείο οριζόντιο τραπέζι, δεμένο σε νήμα. Αν το νήμα κοπεί, το σφαιρίδιο:", "κινείται ευθύγραμμα, κατά την εφαπτομένη της τροχιάς", "κινείται ακτινικά, απομακρυνόμενο από το κέντρο", "συνεχίζει την κυκλική κίνηση", "σταματά αμέσως"],
+ ["Σωστό ή λάθος: «Μόλις κοπεί το νήμα σε μια κυκλική κίνηση, μια φυγόκεντρος δύναμη σπρώχνει το σώμα προς τα έξω.»", "Λάθος", "Σωστό"],
+ ["Σε κάτοψη, μια σφαίρα κινείται ομαλά σε λείο οριζόντιο τραπέζι με νήμα, κατά τη φορά των δεικτών του ρολογιού. Το νήμα κόβεται όταν η σφαίρα βρίσκεται στο δεξιότερο σημείο του κύκλου. Στο σχήμα η σφαίρα θα κινηθεί:", "σε ευθεία προς τα κάτω", "σε ευθεία προς τα δεξιά", "σε καμπύλη προς τα κάτω και δεξιά", "σε ευθεία προς τα πάνω"],
+ ["Σφαιρίδιο κινείται κυκλικά πάνω σε λείο τραπέζι και το νήμα κόβεται στην άκρη του, με ταχύτητα κάθετη στο χείλος. Αν η ταχύτητα ήταν διπλάσια, ο χρόνος πτώσης και το βεληνεκές θα ήταν:", "ίδιος χρόνος, διπλάσιο βεληνεκές", "διπλάσιος χρόνος, διπλάσιο βεληνεκές", "μισός χρόνος, ίδιο βεληνεκές", "ίδιος χρόνος, τετραπλάσιο βεληνεκές"],
+ ["Σώμα διαφεύγει οριζόντια από την ταράτσα ενός ουρανοξύστη και κάνει οριζόντια βολή. Όταν φτάνει στο έδαφος, η γωνία της ταχύτητάς του με το έδαφος έχει εφαπτομένη 2. Το ύψος H από το οποίο έπεσε και το βεληνεκές S συνδέονται με τη σχέση:", "$H = S$", "$H = 2S$", "$S = 2H$", "$H = 4S$"],
+ ["Σφαιρίδιο κινείται κυκλικά με 12 m/s σε λείο τραπέζι ύψους 0,8 m. Το νήμα σπάει όταν βρίσκεται στην άκρη, με ταχύτητα κάθετη στο χείλος. Με $g = 10\\ \\text{m/s}^2$, η οριζόντια απόσταση από το τραπέζι όπου πέφτει στο δάπεδο είναι:", "4,8 m", "9,6 m", "1,9 m", "3,4 m"],
+ ["Σφαιρίδιο κινείται κυκλικά με 5 m/s σε λείο τραπέζι ύψους 1,25 m. Το νήμα κόβεται όταν βρίσκεται στην άκρη, με ταχύτητα κάθετη στο χείλος. Με $g = 10\\ \\text{m/s}^2$, το βεληνεκές είναι:", "2,5 m", "5 m", "1,25 m", "6,25 m"],
+ ["Σφαιρίδιο φεύγει οριζόντια με 5 m/s από τραπέζι ύψους 1,25 m. Με $g = 10\\ \\text{m/s}^2$, η ταχύτητα με την οποία φτάνει στο δάπεδο έχει μέτρο και γωνία με το δάπεδο:", "7,1 m/s και 45°", "10 m/s και 45°", "5 m/s και 90°", "7,1 m/s και 30°"],
+ ["Αντικείμενο μάζας 1 kg κάνει ομαλή κυκλική κίνηση σε λείο οριζόντιο τραπέζι, δεμένο σε νήμα μήκους 0,5 m, με συχνότητα $\\dfrac{10}{\\pi}\\ \\text{Hz}$. Η τάση του νήματος είναι:", "200 N", "10 N", "20 N", "50 N"],
+ ["Αεροπλάνο πετά σε οριζόντιο κύκλο με σταθερό μέτρο ταχύτητας 100 m/s. Το μέτρο της μεταβολής της ταχύτητάς του ανάμεσα σε δύο αντιδιαμετρικά σημεία είναι:", "200 m/s", "0", "100 m/s", "141 m/s"],
+ ["Αεροπλάνο που πετά οριζόντια με 100 m/s, σε ύψος 1280 m, αφήνει ένα πακέτο. Η αντίσταση του αέρα αγνοείται και $g = 10\\ \\text{m/s}^2$. Το βεληνεκές του πακέτου είναι:", "1600 m", "1280 m", "1131 m", "25 600 m"],
+ ["Σφαίρα κρέμεται με νήμα μήκους ℓ από σημείο που απέχει 1,25 m από το δάπεδο. Όταν περνά από την κατώτερη θέση, το νήμα κόβεται και η σφαίρα φτάνει στο δάπεδο σε 0,3 s. Με $g = 10\\ \\text{m/s}^2$, το μήκος ℓ είναι:", "0,8 m", "0,45 m", "1,25 m", "0,35 m"],
+ ["Σφαίρα δεμένη σε νήμα μήκους 0,8 m περνά από την κατώτερη θέση της με κεντρομόλο επιτάχυνση 20 m/s². Ακριβώς τότε το νήμα κόβεται και η σφαίρα φτάνει στο δάπεδο σε 0,3 s. Η οριζόντια απόσταση που διανύει είναι:", "1,2 m", "4,8 m", "6 m", "1,5 m"],
+ ["Σώμα κινείται ομαλά σε κύκλο ακτίνας $\\dfrac{5}{\\pi}\\ \\text{m}$ με περίοδο 0,5 s, δεμένο σε σχοινί. Η γραμμική του ταχύτητα είναι:", "20 m/s", "10 m/s", "5 m/s", "40 m/s"],
+ ["Σώμα διαφεύγει οριζόντια με 20 m/s από την ταράτσα ενός ουρανοξύστη. Με $g = 10\\ \\text{m/s}^2$, ύστερα από 2 s, και πριν φτάσει στο έδαφος, η ταχύτητά του έχει μέτρο και γωνία κάτω από την οριζόντια:", "$20\\sqrt2\\ \\text{m/s}$ και 45°", "$40\\ \\text{m/s}$ και 45°", "$20\\ \\text{m/s}$ και 90°", "$20\\sqrt5\\ \\text{m/s}$ και 45°"],
+ ["Αθλήτρια αφήνει τη σφαίρα μιας σφύρας με οριζόντια ταχύτητα 15 m/s, σε ύψος 1,8 m από το έδαφος. Με $g = 10\\ \\text{m/s}^2$, η οριζόντια απόσταση όπου πέφτει η σφαίρα είναι:", "9 m", "27 m", "5,4 m", "6,4 m"]
+];
+/* Γραμμή «Δίνεται»: το κείμενο και οι ερωτήσεις υπολογισμού όπου εμφανίζεται */
+const given="Δίνεται $g = 10\\ \\text{m/s}^2$. Η αντίσταση του αέρα αγνοείται.", needGiven=[];
+/* ---------- Βοηθητικά ---------- */
+const $=x=>document.getElementById(x), txt=(id,x)=>{const e=$(id);if(e)e.textContent=x};
+const fmt=(x,d=1)=>Number.isFinite(x)?(Math.abs(x)<.5*10**-d?0:x).toLocaleString('el-GR',{maximumFractionDigits:d,useGrouping:false}).replace('-','−'):'—';
+/* g = 10 m/s² παντού, χωρίς αντίσταση αέρα */
+const G0=10;
+const C={bg:'#0b1628',muted:'#a8bad1',grid:'#233c55',frame:'#45607e',text:'#f3f7ff',
+  x:'#6fa8ff',y:'#ffa24d',v:'#c4b5fd',K:'#6ee7b7',a:'#ffd477',b:'#62e4d3',g:'#ff6b6b',tg:'#4ade80',ghost:'#94a3b8',wall:'#1e3a5f'};
+const f1=x=>x.toFixed(1);
+const line=(x,y,X,Y,c=C.muted,w=2,ex='')=>`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(X)}" y2="${f1(Y)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const label=(x,y,t,c=C.muted,sz=15,an='middle',wt=650)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c}" font-size="${sz}" font-weight="${wt}" text-anchor="${an}" dominant-baseline="middle">${t}</text>`;
+function arrow(x,y,X,Y,c,w=3){const L=Math.hypot(X-x,Y-y);if(L<3)return '';const a=Math.atan2(Y-y,X-x),h=Math.min(12,L*.55),bx=X-h*Math.cos(a),by=Y-h*Math.sin(a),q=h*.45;
+  return line(x,y,bx,by,c,w)+`<polygon points="${f1(X)},${f1(Y)} ${f1(bx-q*Math.sin(a))},${f1(by+q*Math.cos(a))} ${f1(bx+q*Math.sin(a))},${f1(by-q*Math.cos(a))}" fill="${c}"/>`}
+const circ=(cx,cy,r,fill,stroke,w=2,ex='')=>`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${ex}/>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" fill="${fill}" ${ex}/>`;
+const poly=(pts,c,w=2.6,ex='')=>pts.length>1?`<polyline points="${pts.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`:'';
+const dim=(x,y,X,Y,c=C.muted)=>{const mx=(x+X)/2,my=(y+Y)/2;return arrow(mx,my,X,Y,c,1.6)+arrow(mx,my,x,y,c,1.6)};
+const sub=(a,b)=>a+'<tspan font-size="0.7em" dy="4">'+b+'</tspan><tspan dy="-4">\u200b</tspan>';
+const hs=(a,b)=>a+'<sub>'+b+'</sub>',PI=Math.PI,PI2=2*Math.PI,GR='Γ';
+const TST=sub('T','στ');
+
+/* ---------- Φυσική ---------- */
+/* 1. Νήμα σε λείο τραπέζι. Ο μαθητής ρυθμίζει υ ή ω. Με ramp η ταχύτητα αυξάνεται αργά (σχηματικά) ώσπου η τάση να φτάσει το όριο */
+const w0=(q=p)=>q.drv==='w'?q.w:q.v/q.R;
+const wLim=(q=p)=>Math.sqrt(q.lim/(q.m*q.R));
+const tensS=(w,q=p)=>q.m*w*w*q.R;
+const LV=1.1; /* πόσες ακτίνες διανύει το σώμα αφού φύγει από τον κύκλο */
+/* στιγμή που σπάει το νήμα: Infinity αν αντέχει */
+function tBreak(q=p){if(q.lon!=='1')return Infinity;const a=w0(q),b=wLim(q);if(a>=b*(1-1e-9))return 0;return q.ramp?3.5*PI2/((a+b)/2):Infinity}
+function strAt(t,q=p){const a=w0(q),tb=tBreak(q),b=wLim(q),be=q.ramp&&tb>0&&tb<Infinity?(b-a)/tb:0,u=Math.min(t,tb),w=a+be*u,th=a*u+be*u*u/2,d=t>tb?w*q.R*(t-tb):0,cut=t>=tb;
+  return {w,v:w*q.R,th,d,cut,T:tensS(w,q),x:q.R*Math.cos(th)-d*Math.sin(th),y:q.R*Math.sin(th)+d*Math.cos(th)}}
+/* 2. Στατική τριβή. need: κεντρομόλος που χρειάζεται, max: μέγιστη στατική τριβή */
+function fric(q=p){const car=q.cs==='c',w=car?q.v/q.R:q.w,v=w*q.R,need=q.m*v*v/q.R,max=q.mu*q.m*G0;return {car,w,v,need,max,slip:need>max*(1+1e-9),vm:Math.sqrt(q.mu*G0*q.R),wm:Math.sqrt(q.mu*G0/q.R)}}
+/* όταν γλιστρά: σχηματικά σε κύκλο μεγαλύτερης ακτίνας, R·(χρειάζεται/δίνει), που εφάπτεται στην αρχική θέση */
+const slipL=q=>q.cs==='c'?1.6*q.R:.26;
+function fricAt(t,q=p){const f=fric(q);if(!f.slip){const th=f.w*t;return {...f,th,x:q.R*Math.cos(th),y:q.R*Math.sin(th),dir:th}}
+  const R=q.R*f.need/f.max,a=f.v*t/R;return {...f,th:a,x:q.R-R+R*Math.cos(a),y:R*Math.sin(a),dir:a}}
+/* 3. Κατακόρυφος κύκλος: φ από το κατώτερο σημείο Α, αριστερόστροφα. Αριθμητική ολοκλήρωση φ″ = −(g/ℓ)ημφ */
+const vAof=(q=p)=>q.at==='G'?Math.sqrt(q.vG**2+4*G0*q.L):q.vA;
+const reaches=(q=p)=>vAof(q)**2>=5*G0*q.L-1e-7;
+const vGof=(q=p)=>Math.sqrt(Math.max(0,vAof(q)**2-4*G0*q.L));
+const TAof=(q=p)=>q.m*vAof(q)**2/q.L+q.m*G0,TGof=(q=p)=>q.m*vGof(q)**2/q.L-q.m*G0;
+let VC={k:''};
+function vert(q=p){const key=[q.m,q.L,vAof(q),q.at,q.s0,q.lon,q.lim].join();if(VC.k===key)return VC;
+  const g=G0/q.L,dt=.0006*Math.sqrt(q.L),va=vAof(q),lim=q.lon==='1'?q.lim:Infinity,atG=q.at==='G'&&q.s0!=='A',P=[],ev=[],phi0=atG?PI:0;
+  let ph=phi0,w=atG?vGof(q)/q.L:va/q.L,t=0,end='turn',te=0;const ten=(a,b)=>q.m*b*b*q.L+q.m*G0*Math.cos(a),tol=1e-6;
+  const w2=a=>Math.max(0,(va*va-2*G0*q.L*(1-Math.cos(a)))/(q.L*q.L)); /* από την ΑΔΜΕ */
+  ev.push([0,atG?'G':'A']);const tmax=14*Math.sqrt(q.L/G0)*PI;let brk=null;
+  if(ten(ph,w)>=lim-tol)brk={t:0,ph,w,why:'cut'};
+  while(!brk){P.push([t,ph,w]);const f=a=>-g*Math.sin(a),k1=w,l1=f(ph),k2=w+l1*dt/2,l2=f(ph+k1*dt/2),k3=w+l2*dt/2,l3=f(ph+k2*dt/2),k4=w+l3*dt,l4=f(ph+k3*dt);
+    let a=ph+dt*(k1+2*k2+2*k3+k4)/6,b=w+dt*(l1+2*l2+2*l3+l4)/6;b=Math.sign(b)*Math.sqrt(w2(a))||b;
+    /* πέρασμα από Α (φ = 2πk) ή Γ (φ = π + 2πk) */
+    const n0=Math.floor(ph/PI+1e-9),n1=Math.floor(a/PI+1e-9);if(n0!==n1&&Math.abs(a-ph)>1e-12){const n=b>0?n1:n0,ex=n*PI,s=(ex-ph)/(a-ph);if(s>1e-6){const T=t+s*dt,isA=((n%2)+2)%2===0;ev.push([T,isA?'A':'G']);const we=Math.sign(b)*Math.sqrt(w2(ex));if(ten(ex,we)>=lim-tol){P.push([T,ex,we]);brk={t:T,ph:ex,w:we,why:'cut'};break}}}
+    t+=dt;ph=a;w=b;const T=ten(ph,w);
+    if(T>=lim+tol)brk={t,ph,w,why:'cut'};else if(T<-tol)brk={t,ph,w,why:'slack'};
+    else if(Math.abs(ph-phi0)>=3*PI2||t>tmax)break}
+  if(brk){P.push([brk.t,brk.ph,brk.w]);const x0=q.L*Math.sin(brk.ph),y0=-q.L*Math.cos(brk.ph),vx=brk.w*q.L*Math.cos(brk.ph),vy=brk.w*q.L*Math.sin(brk.ph);let u=0;
+    for(;u<5;u+=dt){const x=x0+vx*u,y=y0+vy*u-G0*u*u/2;if(brk.why==='slack'?u>8*dt&&Math.hypot(x,y)>=q.L:y<-1.75*q.L||Math.abs(x)>1.35*q.L)break}
+    Object.assign(brk,{x0,y0,vx,vy});te=brk.t+u}else{te=Math.abs(ph-phi0)>=3*PI2-.02?ev[Math.min(6,ev.length-1)][0]:t}
+  return VC={k:key,P,ev,brk,te,dt}}
+function vertAt(t,q=p){const V=vert(q),b=V.brk;if(b&&t>b.t+1e-9){const u=t-b.t,x=b.x0+b.vx*u,y=b.y0+b.vy*u-G0*u*u/2,vx=b.vx,vy=b.vy-G0*u;return {free:b.why,x,y,vx,vy,v:Math.hypot(vx,vy),T:0,ev:''}}
+  let i=Math.min(V.P.length-1,Math.floor(t/V.dt));while(i>0&&V.P[i][0]>t)i--;while(i<V.P.length-1&&V.P[i+1][0]<=t)i++;const A=V.P[i],B=V.P[i+1]||A,s=B[0]>A[0]?(t-A[0])/(B[0]-A[0]):0;let ph=A[1]+s*(B[1]-A[1]);
+  const e=V.ev.find(e=>Math.abs(e[0]-t)<1e-6);if(e)ph=Math.round(ph/PI)*PI;const w=Math.sign(A[2]||B[2]||1)*Math.sqrt(Math.max(0,vAof(q)**2-2*G0*q.L*(1-Math.cos(ph))))/q.L;
+  return {free:'',ph,x:q.L*Math.sin(ph),y:-q.L*Math.cos(ph),vx:w*q.L*Math.cos(ph),vy:w*q.L*Math.sin(ph),v:Math.abs(w)*q.L,T:q.m*w*w*q.L+q.m*G0*Math.cos(ph),ev:e?e[1]:''}}
+const nextEv=(kind,t0)=>{const e=vert().ev.find(e=>e[1]===kind&&e[0]>t0+1e-6);return e?e[0]:vert().te};
+/* 4. Κόβεται το νήμα: κύκλος σε κάτοψη και οριζόντια βολή σε πλάγια όψη. Το σώμα αφήνεται πάντα στο ίδιο σημείο Β */
+const RX=(q=p)=>q.xs==='a'?q.R*1000:q.xs==='l'?q.L:q.R;
+const drop=(q=p)=>q.xs==='l'?q.H-q.L:q.h;
+const tFall=(q=p)=>Math.sqrt(2*drop(q)/G0);
+const cut=(q=p)=>q.tc!==undefined;
+/* δευτερόλεπτα μετά το κόψιμο· αρνητικό όσο το σώμα συνεχίζει στον κύκλο */
+const since=(t=p.t,q=p)=>cut(q)?t-q.tc:-1;
+function throwAt(u,q=p){u=Math.min(Math.max(0,u),tFall(q));return {x:q.v*u,y:.5*G0*u*u,h:Math.max(0,drop(q)-.5*G0*u*u),vy:G0*u,sp:Math.hypot(q.v,G0*u)}}
+const landed=()=>cut()&&since()>=tFall()-1e-9;
+
+function period(){if(mode==='s')return PI2/strAt(p.t).w;if(mode==='f')return PI2/fric().w;if(mode==='v')return 1.2*PI2*Math.sqrt(p.L/G0)/2;return PI2*RX()/p.v}
+/* ως πού φτάνει το ρυθμιστικό του χρόνου */
+function tMax(){if(mode==='s'){const b=tBreak();if(b<Infinity)return b+LV*p.R/(Math.max(w0(),wLim())*p.R);const T=PI2/w0();return Math.max(2*T,Math.ceil(p.t/T-1e-9)*T)}
+  if(mode==='f'){const f=fric();if(f.slip)return slipL(p)/f.v;const T=PI2/f.w;return Math.max(2*T,Math.ceil(p.t/T-1e-9)*T)}
+  if(mode==='v')return vert().te;
+  if(cut())return p.tc+tFall();if(p.xs==='l')return tFall();const T=period();return Math.max(T,Math.ceil(p.t/T-1e-9)*T)}
+/* πότε σταματά μόνη της η κίνηση */
+function endOf(){if(mode==='s')return tBreak()<Infinity?tMax():20*PI2/w0();if(mode==='f')return fric().slip?tMax():20*PI2/fric().w;if(mode==='v')return tMax();return cut()?tMax():20*period()}
+
+/* ---------- Χρόνος προβολής ---------- */
+const RATES=[.005,.01,.02,.05,.1,.25,.5,1,2,5,10,20,50];
+function pace(){const s={s:.25,q:4}[p.sp]||1;let r=1;
+  if(mode==='s'){const b=tBreak(),w=b<Infinity?wLim():w0(),T=PI2/Math.max(w,w0());r=b===0?LV/w0()/1.3:T<.9?T/2:T>9?T/6:1}
+  else if(mode==='f'){const f=fric();r=f.slip?tMax()/2.2:PI2/f.w<.9?PI2/f.w/2:PI2/f.w>9?PI2/f.w/6:1}
+  else if(mode==='v')r=2*Math.sqrt(p.L/G0)*PI/4.5;
+  else{const T=tFall();r=cut()||p.xs==='l'?(T<.7?T/1.6:T>5?T/4:1):period()<.9?period()/2:period()>9?period()/7:1}
+  const L=RATES.filter(x=>x<=r*1.05);return s*(L.length?L[L.length-1]:RATES[0])}
+const rateText=()=>{const r=pace();return Math.abs(r-1)<1e-9?'πραγματικός χρόνος':r<1?'αργή κίνηση 1:'+fmt(1/r,0):'γρήγορη κίνηση ×'+fmt(r,1)};
+
+/* ---------- Παράμετροι ---------- */
+const isDie=()=>mode==='f'&&p.cs==='d';
+function defOf(k){const d={
+    m:mode==='f'?(isDie()?['Μάζα ζαριού m (kg)',.05,.5]:['Μάζα αυτοκινήτου m (kg)',500,3000]):mode==='x'&&p.xs==='h'?['Μάζα σφαίρας m (kg)',1,8]:['Μάζα m (kg)',.1,2],
+    R:mode==='f'?(isDie()?['Απόσταση από το κέντρο R (m)',.02,.28]:['Ακτίνα στροφής R (m)',20,200]):mode==='x'?(p.xs==='a'?['Ακτίνα κύκλου R (km)',2,20]:p.xs==='h'?['Ακτίνα R (m)',.5,2.5]:['Ακτίνα R (m)',.2,1]):['Ακτίνα R (m)',.2,2],
+    v:mode==='f'?['Ταχύτητα υ (m/s)',2,40]:mode==='x'?{a:['Ταχύτητα υ (m/s)',50,250],h:['Ταχύτητα υ (m/s)',5,30],t:['Ταχύτητα υ (m/s)',1,12],l:['Ταχύτητα στο κατώτερο υ (m/s)',1,8]}[p.xs]:['Ταχύτητα υ (m/s)',.5,16],
+    w:isDie()?['Γωνιακή ταχύτητα ω (rad/s)',1,15]:['Γωνιακή ταχύτητα ω (rad/s)',1,20],
+    mu:['Συντελεστής στατικής τριβής μστ',.1,1],lim:['Όριο θραύσης (N)',mode==='v'?2:5,mode==='v'?80:200],
+    L:mode==='x'?['Μήκος νήματος ℓ (m)',.2,1.2]:['Μήκος νήματος ℓ (m)',.2,1.5],
+    vG:['Ταχύτητα στο ανώτερο Γ (m/s)',Math.sqrt(G0*p.L),8],vA:['Ταχύτητα στο κατώτερο Α (m/s)',.5,12],
+    h:p.xs==='a'?['Ύψος πτήσης h (m)',200,3000]:p.xs==='h'?['Ύψος αφετηρίας h (m)',.5,3]:['Ύψος τραπεζιού h (m)',.2,2.5],H:['Ύψος του Ο από το δάπεδο (m)',Math.max(.5,+(p.L+.05).toFixed(2)),3],
+    t:['Χρόνος t (s)',0,tMax()]}[k];return d.concat(stepK(k))}
+function stepK(k){if(k==='t'){const m=tMax();return m<1.5?.01:m<4?.05:m>60?1:.1}
+  if(k==='m')return mode==='f'?(isDie()?.05:100):mode==='x'&&p.xs==='h'?.5:.1;if(k==='R')return mode==='f'?(isDie()?.01:5):mode==='x'&&p.xs==='a'?1:.1;
+  if(k==='v')return mode==='x'&&p.xs==='a'?10:.1;if(k==='w')return isDie()?.1:.1;if(k==='mu')return .05;if(k==='lim')return .1;if(k==='L')return .05;if(k==='h')return p.xs==='a'?20:.05;if(k==='H')return .05;return .1}
+const stepB=k=>k==='v'?(mode==='x'&&p.xs==='a'?10:mode==='f'?1:.5):k==='w'?.5:k==='lim'?(mode==='v'?.2:1):stepK(k);
+function quant(k,x){const s=stepK(k);if(k==='t'){const e=tMax();if(x>e-s*.45)return e;
+    if(mode==='v'){const v=vert().ev.find(v=>Math.abs(v[0]-x)<=s*.7);if(v)return v[0]}
+    if(mode==='s'&&tBreak()<Infinity&&Math.abs(tBreak()-x)<=s*.7)return tBreak();
+    if(mode==='s'&&tBreak()===Infinity||mode==='f'&&!fric().slip||mode==='x'&&!cut()){const T=period(),q=Math.round(x/T*4)*T/4;if(Math.abs(q-x)<=s*.6)return q}
+    if(mode==='x'&&cut()&&Math.abs(p.tc-x)<=s*.6)return p.tc}
+  return +(Math.round(x/s)*s).toFixed(4)}
+/* τιμή που δείχνει το ρυθμιστικό: όσο η ταχύτητα αυξάνεται, η τρέχουσα */
+const live=k=>p.ramp&&k===p.drv?(k==='w'?strAt(p.t).w:strAt(p.t).v):p[k];
+const fmtK=(k,x)=>fmt(p.ramp&&k===p.drv?live(k):x,k==='t'||k==='mu'||k==='L'||k==='H'||k==='h'&&p.xs!=='a'||isDie()&&(k==='R'||k==='m')?2:1);
+const initial={
+  s:{m:.4,R:.5,drv:'v',v:3,w:6,lon:'0',lim:20,sf:'1',sp:'1',t:0},
+  f:{cs:'c',sp:'1',sf:'0',t:0},
+  v:{m:.2,L:.5,at:'G',vG:3,vA:5.4,s0:'G',lon:'0',lim:20,fc:'2',sp:'1',t:0},
+  x:{xs:'t',sp:'1',t:0}
+};
+const SUB={c:{m:1000,R:50,v:10,mu:.5},d:{m:.1,R:.1,w:4,mu:.5},t:{m:.4,R:.5,v:5,h:1.25},l:{L:.8,H:1.25,v:4},a:{R:10,v:100,h:1280},h:{m:4,R:1.5,v:15,h:1.8}};
+let mode='s',p={},hide=false,playing=false,last=0,view={},drag=null,dragV=null,chg=0,ghosts=[],flown=null;
+/* κρυμμένες τιμές μιας δράσης: «?» ώσπου να δοκιμαστεί η μεταβολή ή να αλλάξει κάτι ο μαθητής */
+const H=k=>!!p.hq&&p.hq.split(' ').includes(k);
+const hv=(k,x)=>H(k)?'?':x;
+const keys=()=>mode==='s'?['m','R',p.drv,...(p.lon==='1'?['lim']:[]),'t']:mode==='f'?(p.cs==='c'?['m','R','v','mu','t']:['m','R','w','mu','t']):mode==='v'?['m','L',p.at==='G'?'vG':'vA',...(p.lon==='1'?['lim']:[]),'t']:p.xs==='t'||p.xs==='h'?['m','R','v','h','t']:p.xs==='l'?['L','H','v','t']:['R','v','h','t'];
+const SP=['sp','Ταχύτητα προβολής',[['1','Αυτόματη'],['s','Πιο αργά'],['q','Πιο γρήγορα']]];
+const LON=['lon','Όριο θραύσης',[['0','Το νήμα αντέχει'],['1','Έχει όριο']]];
+function OPTS(){
+  if(mode==='s')return [['drv','Ρυθμίζω και μένει σταθερή',[['v','Ταχύτητα υ'],['w','Γωνιακή ω']]],LON,...(p.lon==='1'?[['ramp','Ως το όριο',[['1','Αύξησε αργά την ταχύτητα']]]]:[]),['sf','Συνισταμένη ΣF',[['1','Ναι'],['0','Όχι']]],SP];
+  if(mode==='f')return [['cs','Σώμα',[['c','Αυτοκίνητο σε στροφή'],['d','Ζάρι σε πικάπ']]],['sf','Συνισταμένη ΣF',[['1','Ναι'],['0','Όχι']]],SP];
+  if(mode==='v')return [['at','Ρυθμίζω την ταχύτητα',[['G','στο ανώτερο Γ'],['A','στο κατώτερο Α']]],LON,['ev','Πήγαινε',[['G','στο Γ'],['A','στο Α']]],['fc','Δυνάμεις',[['2','Τάση και βάρος'],['3','και ΣF στα Α, Γ'],['0','Καμία']]],SP];
+  return [['xs','Τι αφήνεται',[['t','Τραπέζι'],['l','Κατώτερο σημείο'],['a','Αεροπλάνο'],['h','Σφύρα']]],['cut',p.xs==='a'?'Πακέτο':'Νήμα',[['1',p.xs==='a'?'Άφησε το πακέτο':p.xs==='h'?'Άφησε τη σφύρα':'✂ Κόψε το νήμα'],['0','Από την αρχή']]],SP]}
+const GOPTS=()=>mode==='s'?[['tv',p.drv==='v'?'Τάση T – ταχύτητα υ':'Τάση T – γωνιακή ω'],['tr','Τάση T – ακτίνα R']]:mode==='f'?[['tv',p.cs==='c'?'Δύναμη που χρειάζεται – υ':'Δύναμη που χρειάζεται – ω'],['tr','Δύναμη που χρειάζεται – R']]:mode==='v'?[['vt','υ – t'],['en','K και U – t']]:[['h','ύψος h – t'],['x','απόσταση x – t']];
+const done=()=>p.t>=endOf()-1e-9;
+
+/* ---------- Κλίμακα σχήματος ---------- */
+const RP={s:100,f:104,v:122};
+/* px ανά m που χωρά η ρύθμιση q */
+function kOf(q){if(mode==='s')return RP.s/q.R;if(mode==='f')return q.cs==='d'?390:RP.f/q.R;if(mode==='v')return RP.v/q.L;
+  const S=q.v*tFall(q);if(q.xs==='l')return Math.min(345/q.H,420/(S+q.L*.3),190/q.L);if(q.xs==='a')return Math.min(188/q.h,430/S);return Math.min(62/q.R,430/S,176/q.h)}
+/* [ταχύτητα, δύναμη] που καθορίζουν το μήκος των βελών */
+function vecs(q){if(mode==='s'){const w=q.lon==='1'?Math.max(w0(q),q.ramp?wLim(q):0):w0(q);return [w*q.R,tensS(w,q)]}if(mode==='f'){const f=fric(q);return [f.v,Math.max(f.need,f.max)]}
+  if(mode==='v')return [vAof(q),TAof(q)];return [Math.hypot(q.v,G0*tFall(q)),1]}
+function rescale(L){L=L||[p];view={k:Math.min(...L.map(kOf)),v:Math.max(...L.map(q=>vecs(q)[0])),F:Math.max(...L.map(q=>vecs(q)[1]))}}
+function fixView(){const L=[p,...ghosts],k=Math.min(...L.map(kOf)),v=Math.max(...L.map(q=>vecs(q)[0])),F=Math.max(...L.map(q=>vecs(q)[1])),N='Άλλαξε η κλίμακα των διανυσμάτων.';
+  if(!view.k||view.k>k*1.001||view.k<k*.35){if(view.k)view.note='Άλλαξε η κλίμακα του σχήματος.';view.k=k}
+  if(!view.v||v>view.v*1.001||v<view.v*.2){if(view.v&&!view.note)view.note=N;view.v=v}
+  if(!view.F||F>view.F*1.001||F<view.F*.12){if(view.F&&!view.note)view.note=N;view.F=F}}
+const note=()=>view.note?label(12,450,view.note,C.a,12.5,'start',650):'';
+
+/* ---------- Σχήμα ---------- */
+const m1=(x,d=1)=>fmt(x,d)+' m',ms=x=>fmt(x)+' m/s',sec=x=>fmt(x,2)+' s',dF=()=>isDie()?2:mode==='f'?0:1,nN=x=>{const s=fmt(x,dF());return (Math.abs(x)>=1e4?s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):s)+' N'};
+const at=(c,r,th)=>[c[0]+r*Math.cos(th),c[1]-r*Math.sin(th)];
+function arcP(c,r,a,b,col,w,ex=''){const n=Math.max(40,Math.ceil(Math.abs(b-a)/.09)),q=[];for(let i=0;i<=n;i++)q.push(at(c,r,a+(b-a)*i/n));return poly(q,col,w,ex)}
+/* βέλος από το P κατά (dx, dy) σε px, με ετικέτα στην άκρη ή δίπλα */
+function vec(P,dx,dy,col,n,w=4,side=0){const L=Math.hypot(dx,dy);if(L<3)return '';const X=P[0]+dx,Y=P[1]+dy,ux=dx/L,uy=dy/L;
+  const q=side?[P[0]+dx*.6-uy*17*side,P[1]+dy*.6+ux*17*side]:[X+ux*13,Y+uy*13];
+  return arrow(P[0],P[1],X,Y,col,w)+(n?label(Math.max(14,Math.min(624,q[0])),Math.max(62,Math.min(446,q[1])),n,col,16,'middle',750):'')}
+/* διακεκομμένο βέλος της συνισταμένης, παράλληλα δίπλα στη δύναμη */
+function dash(P,dx,dy,n,off=13){const L=Math.hypot(dx,dy);if(L<10)return '';const ux=dx/L,uy=dy/L,a=[P[0]+uy*off,P[1]-ux*off],b=[a[0]+dx,a[1]+dy];
+  return line(a[0],a[1],b[0]-ux*9,b[1]-uy*9,C.tg,3,'stroke-dasharray="7 5"')+arrow(b[0]-ux*12,b[1]-uy*12,b[0],b[1],C.tg,3)+(n?label(a[0]+ux*Math.max(L*.5,30)+Math.sign(off)*uy*17,a[1]+uy*Math.max(L*.5,30)-Math.sign(off)*ux*13,n,C.tg,15,'middle',750):'')}
+function head(a,b){return label(12,18,a,C.text,15.5,'start',700)+label(628,18,'t = '+sec(p.t),C.a,18,'end',800)+label(628,42,rateText(),C.muted,12.5,'end',500)+(hide?label(12,42,'Αποτελέσματα κρυμμένα',C.muted,14,'start'):label(12,42,b,C.text,14.5,'start',600))}
+const grab=(x,y,r=22)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="transparent" style="touch-action:none;cursor:grab"/>`;
+const sep=x=>line(x,60,x,436,C.grid,1.5);
+const ghostNote=()=>label(12,432,'Αχνά: πριν από την αλλαγή',C.ghost,12.5,'start',600);
+
+const CO=[208,256],PX=536; /* κέντρο της κάτοψης, άξονας του δεξιού πλαισίου */
+const VL=58,FL=84; /* μέγιστο μήκος βέλους ταχύτητας και δύναμης (px) */
+/* πλάγια όψη: βάρος και κάθετη δύναμη εξουδετερώνονται, μένει η οριζόντια δύναμη προς το κέντρο */
+function sideView(kind,Fh,name,show,brk=0){const y=136,x=PX+34;let s=label(PX,70,kind==='c'?'Από πίσω':'Από το πλάι',C.text,14)+line(PX-88,y+10,PX+88,y+10,C.frame,3);
+  if(kind==='s')s+=line(PX-70,y,brk?PX-38:x,y,C.muted,2)+circ(PX-70,y,4,C.text,C.bg,1)+circ(x,y,8,C.a,C.bg,1.5);
+  else if(kind==='c')s+=rect(x-17,y-22,34,20,C.a,'rx="5"')+rect(x-15,y-5,8,14,C.text,'rx="2"')+rect(x+7,y-5,8,14,C.text,'rx="2"')+line(PX-70,y-26,PX-70,y+10,C.grid,2,'stroke-dasharray="3 4"');
+  else s+=line(PX-70,y+10,PX-70,y+24,C.frame,4)+rect(x-9,y-9,18,18,C.a,'rx="3"')+circ(x-3,y-3,1.7,C.bg,C.bg,0)+circ(x+3,y+3,1.7,C.bg,C.bg,0);
+  if(!show)return s;const L=32,oy=kind==='c'?-10:0;
+  s+=arrow(x,y+oy-(kind==='s'?8:12),x,y-L-22,C.x,3)+label(x+13,y-L-14,'N',C.x,14.5,'middle',750)+arrow(x,y+(kind==='c'?10:8),x,y+L+18,C.y,3)+label(x+17,y+L+12,'mg',C.y,14.5,'middle',750);
+  if(brk)return s;if(!Fh)return s+label(x-46,y-(kind==='c'?6:15),'?',C.g,17,'middle',800);
+  return s+arrow(x-(kind==='c'?17:9),y+(kind==='c'?5:0),x-58,y+(kind==='c'?5:0),C.g,3.6)+label(x-46,y-(kind==='c'?10:15),name,C.g,15,'middle',750)}
+
+function sceneS(){const q=strAt(p.t),k=view.k,r=p.R*k,P=[CO[0]+q.x*k,CO[1]-q.y*k],br=tBreak(),lim=p.lon==='1',cu=q.cut&&br<Infinity;
+  let s=head('m = '+fmt(p.m)+' kg · R = '+m1(p.R)+' · '+(p.drv==='v'?'υ = '+ms(q.v):'ω = '+fmt(q.w)+' rad/s'),cu?'Το νήμα έσπασε με '+(p.drv==='v'?'υ = '+ms(q.v):'ω = '+fmt(q.w)+' rad/s'):'T = '+hv('T',nN(q.T))+(p.drv==='v'?' · ω = '+fmt(q.w)+' rad/s':' · υ = '+ms(q.v)))+sep(432)+label(12,68,'Κάτοψη',C.muted,13,'start');
+  const g=ghosts[ghosts.length-1];if(g&&!hide&&!cu){const w=w0(g),rg=g.R*k,a=q.th-1.9,Q=at(CO,rg,a);s+=circ(...CO,rg,'none',C.ghost,1.6,'stroke-dasharray="4 6"')+vec(Q,-Math.sin(a)*w*g.R/view.v*VL,-Math.cos(a)*w*g.R/view.v*VL,C.ghost,'',2.6)+vec(Q,-Math.cos(a)*tensS(w,g)/view.F*FL,Math.sin(a)*tensS(w,g)/view.F*FL,C.ghost,'',2.6)+circ(...Q,6,C.bg,C.ghost,2)+ghostNote()}
+  s+=circ(...CO,r,'none',C.frame,2,cu?'stroke-dasharray="6 6"':'');
+  const c=Math.cos(q.th),n=Math.sin(q.th);
+  if(cu){const A=at(CO,r,q.th);s+=line(A[0]+.5*r*n,A[1]+.5*r*c,A[0]-LV*r*n,A[1]-LV*r*c,C.tg,1.6,'stroke-dasharray="7 5"')+label(A[0]+.5*r*n+(c>0?54:-54),A[1]+.5*r*c+(c>0?10:-10),'εφαπτομένη',C.tg,13)+line(...CO,...at(CO,r*.55,q.th-.3),C.muted,2.4)+line(...A,...P,C.a,3)+circ(...A,4.5,C.bg,C.a,2)}
+  else s+=line(...CO,...P,C.muted,2.4);
+  s+=circ(...CO,5,C.text,C.bg,1);
+  if(!hide){const Lv=q.v/view.v*VL,Lt=Math.min(q.T/view.F*FL,r-8);s+=vec(P,-Lv*n,-Lv*c,C.v,'υ');if(!cu&&!H('T'))s+=vec(P,-Lt*c,Lt*n,C.g,'T',4,-1)+(p.sf==='1'?dash(P,-Lt*c,Lt*n,'ΣF',-13):'')}
+  s+=circ(...P,9,C.a,C.bg,1.6);
+  s+=sideView('s',!H('T'),'T',!hide,cu);
+  /* μετρητής τάσης */
+  const X=446,W=180,top=Math.max(lim?p.lim*1.1:0,view.F*1.08),Y=228,T=cu?0:q.T;s+=label(X,Y-18,'Τάση νήματος',C.text,14,'start')+label(X+W,Y-18,hide||H('T')?'?':nN(T),C.g,16,'end',800)+rect(X,Y,W,16,C.grid,'opacity=".5" rx="4"')+rect(X,Y,hide||H('T')?0:T/top*W,16,C.g,'rx="4"');
+  if(lim){const x=X+p.lim/top*W;s+=line(x,Y-6,x,Y+23,C.text,2.6)+label(Math.min(x,X+W-34),Y+36,'όριο '+nN(p.lim),C.text,13)}
+  const row=(y,a,b,col)=>label(X,y,a,C.text,14,'start')+label(X+W,y,hide?'?':b,col,16,'end',800);
+  s+=row(306,'Ενέργεια K',fmt(.5*p.m*q.v**2,2)+' J',C.K)+row(340,'Έργο της τάσης W',hv('W','0 J'),C.g)+row(374,'Βάρος mg',nN(p.m*G0),C.y);
+  return s+(cu?'':grab(...P))+note()}
+
+const carS=(P,a,col)=>`<g transform="translate(${f1(P[0])},${f1(P[1])}) rotate(${f1(-a*180/PI)})">${rect(-7,-13,14,26,col,'rx="4"')}${rect(-5,-7,10,5,C.bg,'rx="1.5"')}</g>`;
+function sceneF(){const q=fricAt(p.t),k=view.k,r=p.R*k,car=q.car,P=[CO[0]+q.x*k,CO[1]-q.y*k],a=q.dir,c=Math.cos(a),n=Math.sin(a),off=q.slip&&p.t>0;
+  let s=head('m = '+fmt(p.m,2)+' kg · R = '+m1(p.R,2)+' · '+(car?'υ = '+ms(p.v):'ω = '+fmt(p.w)+' rad/s')+' · '+sub('μ','στ')+' = '+fmt(p.mu,2),H('T')?'Κεντρομόλος δύναμη = ?':q.slip?'Χρειάζεται '+nN(q.need)+', η τριβή δίνει ως '+nN(q.max)+': γλιστρά':TST+' = '+nN(q.need)+' · μέγιστη '+nN(q.max))+sep(432)+label(12,68,'Κάτοψη',C.muted,13,'start');
+  if(car)s+=circ(...CO,r,'none',C.wall,26)+circ(...CO,r+13,'none',C.frame,2)+circ(...CO,Math.max(2,r-13),'none',C.frame,2)+circ(...CO,r,'none',C.muted,1.4,'stroke-dasharray="8 8"');
+  else{const D=.3*k,w=p.w*p.t;s+=circ(...CO,D,C.wall,C.frame,2.4)+[.85,.65,.45].map(z=>circ(...CO,D*z,'none',C.grid,1)).join('')+line(...CO,...at(CO,D,w),C.grid,2)+circ(...CO,r,'none',C.muted,1.4,'stroke-dasharray="4 6"')+circ(...CO,5,C.text,C.bg,1)}
+  if(car)s+=circ(...CO,3.5,C.text,C.bg,1);
+  if(!off)s+=line(...CO,...P,C.muted,1.4,'stroke-dasharray="4 5"');
+  if(off){const L=[];for(let i=0;i<=30;i++){const z=fricAt(p.t*i/30);L.push([CO[0]+z.x*k,CO[1]-z.y*k])}s+=poly(L,C.y,3)}
+  if(!hide){const Lv=q.v/view.v*VL,F=Math.min(q.need,q.max),Lt=Math.min(F/view.F*FL,Math.max(24,r-10));s+=vec(P,-Lv*n,-Lv*c,C.v,'υ');if(!H('T'))s+=vec(P,-Lt*c,Lt*n,C.g,off?'T':TST,4,-1)+(p.sf==='1'?dash(P,-Lt*c,Lt*n,'ΣF',-13):'')}
+  s+=car?carS(P,a,C.a):`<g transform="translate(${f1(P[0])},${f1(P[1])}) rotate(${f1(-a*180/PI)})">${rect(-8,-8,16,16,C.a,'rx="3"')}${circ(-3,-3,1.6,C.bg,C.bg,0)}${circ(3,3,1.6,C.bg,C.bg,0)}</g>`;
+  s+=sideView(car?'c':'d',!H('T'),off?'T':TST,!hide);
+  /* ράβδοι: χρειάζεται – δίνει ως */
+  const zy=392,Hb=150,top=view.F*1.08,ym=zy-q.max/top*Hb,ly=y=>y>ym-1&&y-ym<11?ym-11:y-ym>-9&&y<ym?ym-11:y,bar=(x,v,t,col,h)=>rect(x,zy-Hb,46,Hb,C.grid,'opacity=".4" rx="4"')+rect(x,zy-(h?0:v/top*Hb),46,h?0:v/top*Hb,col,'rx="4"')+label(x+23,zy+15,t,C.text,13.5)+label(x+23,h?zy-11:v>q.max?zy-v/top*Hb-11:ly(zy-v/top*Hb-11),h?'?':nN(v),col,14,'middle',800);
+  s+=bar(468,q.need,'χρειάζεται',C.tg,hide||H('T'))+bar(558,q.max,'δίνει ως',C.g,hide||H('T'))+label(536,432,hide||H('T')?'':q.slip?'Γλιστρά':'Δεν γλιστρά',q.slip?C.y:C.tg,15.5,'middle',800);
+  if(!hide&&!H('T'))s+=line(462,zy-q.max/top*Hb,612,zy-q.max/top*Hb,C.g,1.6,'stroke-dasharray="5 4"');
+  return s+(off||q.slip?'':grab(...P))+note()}
+
+const CV=[188,216];
+function sceneV(){const q=vertAt(p.t),k=view.k,r=p.L*k,V=vert(),P=[CV[0]+q.x*k,CV[1]-q.y*k],rc=reaches(),lim=p.lon==='1',vA=vAof(),vG=vGof();
+  let s=head('m = '+fmt(p.m)+' kg · ℓ = '+m1(p.L,2)+' · '+(p.at==='G'?sub('υ',GR)+' = '+ms(vG):sub('υ','Α')+' = '+ms(vA)),q.free==='slack'?'Το νήμα χαλάρωσε: το σφαιρίδιο άφησε τον κύκλο':q.free==='cut'?'Το νήμα έσπασε':q.ev==='A'?'Στο Α: υ = '+hv('vA',ms(vA))+' · T = '+hv('tA',nN(TAof())):q.ev==='G'?'Στο Γ: υ = '+ms(vG)+' · T = '+hv('tG',nN(TGof())):'υ = '+ms(q.v))+sep(432);
+  s+=circ(...CV,r,'none',C.frame,2,q.free?'stroke-dasharray="6 6"':'')+line(CV[0],CV[1]-r,CV[0],CV[1]+r,C.grid,1.4,'stroke-dasharray="4 5"');
+  const gA=[CV[0],CV[1]+r],gG=[CV[0],CV[1]-r];s+=circ(...gA,4,C.bg,C.muted,2)+circ(...gG,4,C.bg,C.muted,2)+label(gA[0]-24,gA[1]+12,'Α',C.text,16,'middle',800)+label(gG[0]-15,gG[1]-13,GR,C.text,16,'middle',800)+label(CV[0]+15,CV[1]-2,'Ο',C.muted,14.5);
+  if(q.free){const b=V.brk,L=[],n=40;for(let i=0;i<=n;i++){const z=vertAt(b.t+1e-7+(p.t-b.t)*i/n);L.push([CV[0]+z.x*k,CV[1]-z.y*k])}s+=poly(L,C.a,2.8);const B=[CV[0]+b.x0*k,CV[1]-b.y0*k];s+=circ(...B,4.5,C.bg,C.a,2);
+    if(q.free==='slack'){const d=Math.hypot(q.x,q.y),sl=Math.max(0,p.L-d)*k*1.2+6,mx=(CV[0]+P[0])/2,my=(CV[1]+P[1])/2+sl;s+=`<path d="M${f1(CV[0])},${f1(CV[1])} Q${f1(mx)},${f1(my)} ${f1(P[0])},${f1(P[1])}" fill="none" stroke="${C.muted}" stroke-width="2.2"/>`}else s+=line(...CV,CV[0]+(B[0]-CV[0])*.5-6,CV[1]+(B[1]-CV[1])*.5,C.muted,2.4)}
+  else s+=line(...CV,...P,C.muted,2.4);
+  s+=circ(...CV,5,C.text,C.bg,1);
+  if(!hide){const u=VL/view.v;if(!(q.ev==='A'&&H('vA')))s+=vec(P,q.vx*u,-q.vy*u,C.v,'υ');
+    if(p.fc!=='0'){const f=106/view.F,W=p.m*G0*f,top=q.ev==='G',hid=H('tA'),X=P[0]+(top?6:0),sd=top||Math.abs(q.vx)>Math.abs(q.vy)||q.vx<0?1:-1;s+=arrow(X,P[1]+8,X,P[1]+8+W,C.y,3.6)+label(X+sd*19,P[1]+14+W/2,'mg',C.y,15.5,'middle',750);
+      if(!q.free&&!hid){const Lt=Math.min(q.T*f,r-12),ux=-q.x/p.L,uy=q.y/p.L;if(Lt>=3){const A=[P[0]+ux*8-(top?6:0),P[1]+uy*8],z=uy>.15?-sd:q.x>0?1:-1;s+=arrow(A[0],A[1],A[0]+ux*Lt,A[1]+uy*Lt,C.g,3.8)+(top?label(A[0]-15,A[1]+Lt/2+3,'T',C.g,16,'middle',750):label(A[0]+ux*Math.max(Lt*.6,16)+z*uy*16,A[1]+uy*Math.max(Lt*.6,16)-z*ux*16,'T',C.g,16,'middle',750))}}
+      if(p.fc==='3'&&q.ev&&!hid){const S=p.m*q.v**2/p.L*f;s+=dash([P[0],P[1]+(q.ev==='A'?-8:8)],0,q.ev==='A'?-Math.min(S,r-12):Math.min(S,r-12),'ΣF',q.ev==='A'?-26:44)}}}
+  s+=circ(...P,9,C.a,C.bg,1.6);
+  /* ράβδοι ενέργειας, U = 0 στο Α */
+  const E=.5*p.m*vA*vA,U=p.m*G0*(q.y+p.L),K=.5*p.m*q.v**2,zy=330,Hb=220,tp=(E+(V.brk&&V.brk.why==='cut'?p.m*G0*p.L*.8:0))*1.06,X=[456,518,580];s+=label(PX,74,'Ενέργειες (U = 0 στο Α)',C.text,14);
+  [['K',K,C.K],['U',U,C.x],['E',E,C.a]].forEach(([n,v,col],i)=>{const h=hide||H('vA')?0:Math.max(0,v)/tp*Hb;s+=rect(X[i],zy-Hb,40,Hb,C.grid,'opacity=".4" rx="4"')+rect(X[i],zy-h,40,h,col,'rx="4"')+label(X[i]+20,zy+15,n,col,16,'middle',800)+label(X[i]+20,zy-h-11,hide||H('vA')?'?':fmt(v,1)+' J',C.text,13)});
+  const W=172,T=hide||H('tA')?0:Math.max(0,q.T),tt=Math.max(view.F*1.05,lim?p.lim*1.08:0),Y=386;s+=label(452,Y-14,'Τάση νήματος',C.text,13.5,'start')+(q.ev&&!hide&&!H('tA')?label(452+W,Y-14,nN(q.T),C.g,15,'end',800):'')+rect(452,Y,W,14,C.grid,'opacity=".5" rx="4"')+rect(452,Y,Math.min(1,T/tt)*W,14,C.g,'rx="4"');
+  if(lim){const x=452+p.lim/tt*W;s+=line(x,Y-5,x,Y+20,C.text,2.6)+label(Math.min(x,590),Y+32,'όριο '+nN(p.lim),C.text,13)}
+  return s+(q.free?'':grab(...P))+note()}
+
+const BX=150,TY=196,GY=424; /* σημείο Β όπου φεύγει το σώμα: x, ύψος στην κάτοψη, έδαφος στην πλάγια όψη */
+function sceneX(){const k=view.k,u=since(),fr=u>=0,q=throwAt(u),F=tFall(),S=p.v*F,end=landed(),l=p.xs==='l',R=RX(),r=R*k,a=p.xs==='a',yB=GY-drop()*k;
+  const nm={t:'Τραπέζι',l:'Κατώτερο σημείο',a:'Αεροπλάνο',h:'Σφύρα'}[p.xs];
+  let s=head(nm+' · '+(l?'ℓ = '+m1(p.L,2)+' · Ο στα '+m1(p.H,2):(a?'R = '+fmt(p.R)+' km':'R = '+m1(p.R))+' · h = '+m1(p.h,2))+' · υ = '+ms(p.v),fr?'x = '+m1(q.x,a?0:2)+' · ύψος = '+m1(q.h,a?0:2):l?'Τη στιγμή αυτή το σώμα περνά από το κατώτερο σημείο Β':a?'Το πακέτο είναι ακόμη στο αεροπλάνο':'Το σώμα κινείται ομαλά στον κύκλο');
+  const Lv=p.v/view.v*56;
+  if(!l){s+=label(12,68,'Κάτοψη',C.muted,13,'start')+line(8,216,632,216,C.grid,1.5)+label(12,232,'Από το πλάι',C.muted,13,'start');
+    const c=[BX,TY-r],w=p.v/R,th=-PI/2+w*(fr?p.tc:p.t),B=[BX,TY],P=fr?[BX+q.x*k,TY]:at(c,r,th),cc=a?.25:0;
+    if(a)s+=arcP(c,r,-PI/2-Math.min(1,125/r),-PI/2+Math.min(1,Math.min(470,Math.sqrt(2*r*118))/r),C.frame,2);else s+=circ(...c,r,'none',C.frame,2)+circ(...c,3.5,C.text,C.bg,1);
+    s+=line(BX-26,TY,Math.min(628,BX+Math.max(S*k,60)+10),TY,C.tg,1.5,'stroke-dasharray="7 5"');
+    if(!fr&&!a)s+=line(...c,...P,C.muted,2);
+    if(!hide){if(fr)s+=line(...B,...P,C.a,3)+(end?'':vec(P,Lv,0,C.v,'',3.4));else{s+=vec(P,-Lv*Math.sin(th),-Lv*Math.cos(th),C.v,'υ',3.6,-1);if(!a&&!H('T'))s+=vec(P,-Math.cos(th)*r*.62,Math.sin(th)*r*.62,C.g,p.xs==='h'?'F':'T',3.6,-1)}}
+    s+=circ(...B,4,C.bg,C.muted,2)+label(BX-(a?26:0),TY+13,'Β',C.text,13.5,'middle',800);
+    if(a){const z=-PI/2+w*p.t,Q=at(c,r,fr?-PI/2+w*u:th);s+=plane(Q,(fr?-PI/2+w*u:th)+PI/2)}
+    if(fr||!a)s+=circ(...P,7,C.a,C.bg,1.5)}
+  /* πλάγια όψη */
+  const GO=l?-1:1,O=[BX,GY-(l?p.H*k:0)];
+  s+=line(8,GY,632,GY,C.frame,2.6);
+  if(p.xs==='t')s+=rect(20,yB+7,BX-20,7,C.frame,'rx="2"')+rect(34,yB+14,7,GY-yB-14,C.frame)+rect(BX-20,yB+14,7,GY-yB-14,C.frame);
+  if(l){s+=line(O[0]-34,O[1],O[0]+34,O[1],C.frame,5)+arcP(O,r,-PI/2-1,-PI/2+1,C.frame,1.8,'stroke-dasharray="5 5"')+circ(...O,4.5,C.text,C.bg,1)+label(O[0]+16,O[1]+16,'Ο',C.muted,14.5)+dim(BX-80,GY,BX-80,O[1])+label(BX-95,(GY+O[1])/2,'H',C.muted,14.5)+(fr?line(...O,O[0]-9,O[1]+r*.45,C.muted,2.4):line(...O,BX,yB,C.muted,2.4)+label(BX-13,(O[1]+yB)/2,'ℓ',C.muted,15))}
+  if(!l||drop()*k>26)s+=dim(BX-(l?36:p.xs==='t'?64:40),GY,BX-(l?36:p.xs==='t'?64:40),yB+(p.xs==='t'?7:0))+label(BX-(l?58:p.xs==='t'?76:52),(GY+yB)/2+4,l?'H−ℓ':'h',C.muted,l?11.5:14.5);
+  s+=line(BX,yB,BX,GY,C.ghost,1.3,'stroke-dasharray="4 5"');
+  const path=(z,U)=>Array.from({length:41},(_,i)=>{const y=throwAt(U*i/40,z);return [BX+y.x*k,GY-y.h*k]});
+  ghosts.forEach(g=>{const L=path(g,tFall(g));s+=poly(L,C.ghost,1.8,'stroke-dasharray="3 6"')+circ(...L[40],5,C.bg,C.ghost,1.8)});
+  const P=[BX+q.x*k,GY-q.h*k];
+  if(fr)s+=poly(path(p,Math.min(u,F)),C.a,2.8);
+  if(a){const X=BX+R*Math.sin(p.v/R*Math.max(0,u))*k;s+=plane([Math.min(620,X),yB-(fr?0:0)],0)}
+  const show=!hide&&(fr||l||Math.abs(p.t/period()-Math.round(p.t/period()))<1e-6);
+  const two=fr&&q.vy/view.v*56>19;if(show&&!end){s+=vec(P,Lv,0,two?C.x:C.v,two?sub('υ','x'):'υ',3.6);if(two){const y=q.vy/view.v*56;s+=vec(P,0,end?-0:Math.min(y,GY-P[1]+30),C.y,end?'':sub('υ','y'),3.2);if(!end)s+=vec(P,Lv,y,C.v,'υ',3.8)}}
+  if(end&&!hide&&q.x*k>16)s+=dim(BX,GY+13,P[0],GY+13)+label((BX+P[0])/2,GY+27,'x = '+m1(q.x,a?0:2),C.text,14);
+  if(!a||fr)s+=circ(P[0],P[1],fr||show?7:6,fr||show?C.a:C.bg,fr||show?C.bg:C.a,1.6);
+  if(l)s+=label(BX+16,yB+17,'Β',C.text,13.5,'middle',800);
+  return s+(fr?grab(...P):'')+note()}
+const plane=(P,a)=>`<g transform="translate(${f1(P[0])},${f1(P[1])}) rotate(${f1(-a*180/PI)})"><polygon points="15,0 4,-3 -3,-13 -6,-13 -3,-3 -10,-2 -14,-6 -16,-6 -14,0 -16,6 -14,6 -10,2 -3,3 -6,13 -3,13 4,3" fill="${C.text}"/></g>`;
+function scene(){$('drawing').innerHTML=mode==='s'?sceneS():mode==='f'?sceneF():mode==='v'?sceneV():sceneX()}
+
+/* ---------- Ενδείξεις: [όνομα, τιμή, κλειδί απόκρυψης] ---------- */
+function metrics(){
+  if(mode==='s'){const q=strAt(p.t),cu=q.cut&&tBreak()<Infinity;return [['Ταχύτητα υ',ms(q.v)],['Γωνιακή ταχύτητα ω',fmt(q.w)+' rad/s'],['Κεντρομόλος επιτάχυνση '+hs('α','κ'),fmt(q.w*q.w*p.R)+' m/s²'],['Τάση νήματος T',cu?'έσπασε στα '+nN(q.T):nN(q.T),'T'],['Κινητική ενέργεια K',fmt(.5*p.m*q.v**2,2)+' J'],['Έργο της τάσης W','0 J','W'],['Βάρος mg = κάθετη N',nN(p.m*G0)],...(p.lon==='1'?[['Όριο θραύσης',nN(p.lim)]]:[])]}
+  if(mode==='f'){const f=fric(),c=f.car;return [['Χρειάζεται: '+(c?'mυ²/R':'mω²R'),nN(f.need),'T'],['Μέγιστη στατική τριβή '+hs('μ','στ')+'mg',nN(f.max),'T'],['Στατική τριβή '+hs('T','στ'),f.slip?'δεν φτάνει':nN(f.need),'T'],['Γλιστρά;',f.slip?'Ναι':'Όχι','T'],[c?'Μέγιστη ταχύτητα χωρίς ολίσθηση':'Μέγιστη ω χωρίς ολίσθηση',c?ms(f.vm):fmt(f.wm)+' rad/s','vm'],[c?'Γωνιακή ταχύτητα ω':'Ταχύτητα υ',c?fmt(f.w,2)+' rad/s':fmt(f.v,2)+' m/s'],['Κεντρομόλος επιτάχυνση '+hs('α','κ'),fmt(f.v*f.v/p.R)+' m/s²'],['Βάρος mg',nN(p.m*G0)]]}
+  if(mode==='v'){const q=vertAt(p.t),r=reaches(),b=vert().brk,no=!r?'δεν φτάνει στο Γ':'';return [['Ταχύτητα στο ανώτερο Γ',no||ms(vGof())],['Ταχύτητα στο κατώτερο Α',ms(vAof()),'vA'],['Τάση στο Γ',no||nN(TGof()),'tG'],['Τάση στο Α',nN(TAof()),'tA'],['Διαφορά '+hs('T','Α')+' − '+hs('T','Γ'),no?'—'.replace('—','δεν ορίζεται'):nN(TAof()-TGof()),'td'],['Ελάχιστη υ στο Γ, √(gℓ)',ms(Math.sqrt(G0*p.L)),'vm'],['Τρέχουσα ταχύτητα υ',ms(q.v),q.ev==='A'?'vA':''],['Νήμα',q.free==='cut'?'έσπασε':q.free==='slack'?'χαλαρό':'τεντωμένο']]}
+  const e=landed(),q=throwAt(since()),a=p.xs==='a',R=RX(),ac=p.v**2/R,an=Math.atan2(G0*tFall(),p.v)*180/PI;
+  return [p.xs==='a'||p.xs==='l'?['Κεντρομόλος επιτάχυνση πριν',fmt(ac)+' m/s²']:[p.xs==='h'?'Δύναμη από το σύρμα πριν':'Τάση του νήματος πριν',nN(p.m*ac),'T'],['Ύψος πτώσης',m1(drop(),a?0:2),p.xs==='l'?'dr':''],['Χρόνος πτώσης',e?sec(tFall()):'?'],['Οριζόντια απόσταση από το Β',e?m1(p.v*tFall(),a?0:2):'?'],['Ταχύτητα στο έδαφος',e?ms(Math.hypot(p.v,G0*tFall())):'?'],['Γωνία με το έδαφος',e?fmt(an,0)+'°':'?']]}
+const formula=()=>mode==='s'?(p.drv==='v'?'T = mυ²/R · με σταθερή υ η τάση είναι αντιστρόφως ανάλογη της R':'T = mω²R · με σταθερή ω η τάση είναι ανάλογη της R'):mode==='f'?(p.cs==='c'?'Tστ = mυ²/R ≤ μστ·mg · υmax = √(μστ·g·R)':'Tστ = mω²R ≤ μστ·mg'):mode==='v'?'Α: T − mg = mυ²/ℓ · Γ: T + mg = mυ²/ℓ · ΑΔΜΕ: υΑ² = υΓ² + 4gℓ':(p.xs==='l'?'Πτώση κατά H − ℓ · ':'')+'x = υt · h = ½gt² · αρχική ταχύτητα η υ της κυκλικής κίνησης';
+function status(){
+  if(hide)return 'Αποτελέσματα κρυμμένα — κάνε πρώτα την πρόβλεψή σου';
+  if(p.hq&&!playing)return 'Οι τιμές με «?» εμφανίζονται με τη μεταβολή.';
+  if(mode==='s'){const b=tBreak(),q=strAt(p.t);if(b<Infinity&&q.cut&&(p.t>0||playing))return 'Η τάση έφτασε το όριο των '+nN(p.lim)+': το νήμα έσπασε και το σώμα φεύγει κατά την εφαπτομένη.';if(b===0)return 'Με αυτή την ταχύτητα η τάση ξεπερνά το όριο: το νήμα θα σπάσει.';if(p.ramp)return 'Η ταχύτητα αυξάνεται αργά. Παρακολούθησε την τάση ως το όριο.';
+    if(p.t<=0&&!playing)return 'Πάτησε «Έναρξη» ή σύρε το σώμα πάνω στον κύκλο.';return 'Κεντρομόλος είναι η τάση. Είναι κάθετη στην ταχύτητα, άρα δεν παράγει έργο.'}
+  if(mode==='f'){const f=fric();if(f.slip)return p.t>0||playing?(f.car?'Το αυτοκίνητο':'Το ζάρι')+' γλιστρά: η τριβή δεν φτάνει για αυτόν τον κύκλο. Η κίνηση είναι σχηματική.':'Χρειάζεται μεγαλύτερη δύναμη από όση δίνει η τριβή: θα γλιστρήσει.';return p.t<=0&&!playing?'Πάτησε «Έναρξη».':'Τον ρόλο της κεντρομόλου παίζει η στατική τριβή.'}
+  if(mode==='v'){const q=vertAt(p.t),b=vert().brk;if(q.free==='cut')return Math.abs(b.y0+p.L)<1e-6*p.L+1e-9?'Το νήμα έσπασε στο Α, όπου η τάση είναι μέγιστη: οριζόντια βολή.':'Η τάση έφτασε το όριο και το νήμα έσπασε.';if(q.free==='slack')return 'Η τάση μηδενίστηκε πριν από το Γ: το νήμα χαλάρωσε.';if(q.ev==='A')return 'Κατώτερο σημείο: μέγιστη ταχύτητα και μέγιστη τάση.';if(q.ev==='G')return 'Ανώτερο σημείο: το βάρος έχει φορά προς το κέντρο.';return 'Το βάρος παράγει έργο: το μέτρο της ταχύτητας αλλάζει. Η τάση δεν παράγει έργο.'}
+  if(!cut())return p.xs==='l'?'Πάτησε «Κόψε το νήμα».':p.xs==='a'?'Πάτησε «Άφησε το πακέτο».':'Πάτησε «Έναρξη» για την κυκλική κίνηση ή κόψε το νήμα.';if(since()<0)return 'Θα αφεθεί μόλις περάσει ξανά από το Β.';
+  return landed()?'Έπεσε σε '+sec(tFall())+', '+m1(p.v*tFall(),p.xs==='a'?0:2)+' από το Β.':p.xs==='l'?'Κρατά την οριζόντια ταχύτητα που είχε: οριζόντια βολή.':'Από πάνω: ευθεία, κατά την εφαπτομένη. Από το πλάι: οριζόντια βολή.'}
+
+/* ---------- Γραφικές παραστάσεις ---------- */
+const nice=r=>{const t=r/4.2,e=10**Math.floor(Math.log10(t)),m=t/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e};
+/* xm: μέγιστο του άξονα, cur: τρέχουσα τιμή, prog: η καμπύλη γράφεται όσο κινείται το σώμα, hl: οριζόντια γραμμή-όριο */
+function gspec(key){
+  if(mode==='s'){const w=p.drv==='w',x=w?strAt(p.t).w:strAt(p.t).v,l=p.lon==='1'?[p.lim,'όριο']:null;return key==='tv'?{xn:w?'ω (rad/s)':'υ (m/s)',yn:'T (N)',xm:Math.max(x*1.5,l?Math.sqrt(p.lim/(w?p.m*p.R:p.m/p.R))*1.12:0),cur:x,c:[['T',u=>w?p.m*u*u*p.R:p.m*u*u/p.R,C.g]],hl:l,hid:H('T')}:
+    {xn:'R (m)',yn:'T (N)',xm:Math.max(1,p.R*2),x0:w?0:.15,cur:p.R,c:[['T',u=>w?p.m*x*x*u:p.m*x*x/u,C.g]],hl:l,hid:H('T')}}
+  if(mode==='f'){const f=fric(),c=f.car,x=c?p.v:p.w;return key==='tv'?{xn:c?'υ (m/s)':'ω (rad/s)',yn:'F (N)',xm:Math.max(x,c?f.vm:f.wm)*1.25,cur:x,c:[['F',u=>c?p.m*u*u/p.R:p.m*u*u*p.R,C.tg]],hl:[f.max,'μστ·mg'],hid:H('T')||H('vm')}:
+    {xn:'R (m)',yn:'F (N)',xm:c?Math.max(100,p.R*1.6):.3,x0:c?8:0,cur:p.R,c:[['F',u=>c?p.m*x*x/u:p.m*x*x*u,C.tg]],hl:[f.max,'μστ·mg'],hid:H('T')||H('vm')}}
+  if(mode==='v')return key==='vt'?{xn:'t (s)',yn:'υ (m/s)',xm:tMax(),cur:p.t,prog:1,c:[['υ',u=>vertAt(u).v,C.v]],ym:vAof()*1.25,hid:H('vA')}:{xn:'t (s)',yn:'(J)',xm:tMax(),cur:p.t,prog:1,c:[['K',u=>.5*p.m*vertAt(u).v**2,C.K],['U',u=>p.m*G0*(vertAt(u).y+p.L),C.x]],ym:.5*p.m*vAof()**2*1.2,hid:H('vA')};
+  const T=tFall(),u=Math.max(0,since());return key==='h'?{xn:'t (s)',yn:'h (m)',xm:T,cur:u,prog:1,c:[['h',z=>throwAt(z).h,C.a]],ym:drop()*1.12,tick:landed()}:{xn:'t (s)',yn:'x (m)',xm:T,cur:u,prog:1,c:[['x',z=>throwAt(z).x,C.x]],ym:p.v*T*1.12,tick:landed()}}
+function graph(){const g=$('graph');if(!g)return;const S=gspec($('gx').value);if(!S)return;const X0=66,Y0=226,X1=460,Y1=26,xm=S.prog?S.xm*1.06:S.xm,n=90,a0=S.x0||0,hid=hide||S.hid;
+  let ym=S.ym;if(!ym){const v=S.c.map(c=>c[1](S.cur));ym=Math.max(...v,S.hl?S.hl[0]:0)*1.35}
+  const X=u=>X0+(X1-X0)*u/xm,Y=v=>Y0-(Y0-Y1)*v/ym,sx=nice(xm),sy=nice(ym),tk=S.tick!==false;let s='';
+  for(let u=0;u<=xm*1.0001;u+=sx)s+=line(X(u),Y0,X(u),Y1,C.grid,1)+(tk||!u?label(X(u),Y0+13,fmt(u,3),C.muted,11.5):'');
+  for(let v=0;v<=ym*1.0001;v+=sy)s+=line(X0,Y(v),X1,Y(v),C.grid,1)+(hid&&v||!tk&&v&&S.yn==='x (m)'?'':label(X0-6,Y(v),fmt(v,3),C.muted,11.5,'end'));
+  s+=line(X0,Y0,X1,Y0,C.frame,1.6)+line(X0,Y0,X0,Y1,C.frame,1.6)+label(X1,Y0+31,S.xn,C.muted,13,'end')+label(X0+4,Y1-13,S.yn,C.muted,13,'start');
+  if(hid)s+=label((X0+X1)/2,(Y0+Y1)/2,H('T')||H('vA')||H('vm')?'Εμφανίζεται με τη μεταβολή':'Αποτελέσματα κρυμμένα',C.muted,14);
+  else{if(S.hl&&S.hl[0]<=ym)s+=line(X0,Y(S.hl[0]),X1,Y(S.hl[0]),C.text,1.8,'stroke-dasharray="7 5"')+label(X0+8,Y(S.hl[0])-9,S.hl[1],C.text,12.5,'start');
+    const e=S.prog?Math.min(S.cur,S.xm):xm;S.c.forEach(([m,f,c])=>{const L=[];for(let i=0;i<=n;i++){const u=a0+(e-a0)*i/n,v=f(u);if(v<=ym*1.0005&&v>=0)L.push([X(u),Y(v)])}s+=poly(L,c,2.8);const v=f(S.cur);if(v<=ym*1.001){s+=circ(X(S.cur),Y(v),5,c,C.bg,1.4);const r=X(S.cur)>X1-34;s+=label(X(S.cur)+(r?-10:10),Math.max(14,Y(v)+(r?-12:12)),m,c,14.5,r?'end':'start',750)}});
+    if(S.prog&&S.cur<=0)s+=label((X0+X1)/2,(Y0+Y1)/2,'Η γραφική γράφεται όσο κινείται το σώμα',C.muted,13)}
+  g.innerHTML=s}
+
+/* ---------- Κίνηση ---------- */
+const sig=q=>q&&(mode==='s'?[q.m,q.R,w0(q)]:[q.xs,q.R,q.v,q.h,q.L,q.H]).map(x=>typeof x==='number'?x.toFixed(4):x).join();
+const stopAt=()=>p.to&&p.to>p.t+1e-9?Math.min(p.to,endOf()):endOf();
+const playName=()=>done()?'↻ Επανάληψη':p.t>0?'▶ Συνέχεια':'▶ Έναρξη';
+function resetSim(){playing=false;txt('play',playName())}
+function anim(t){const dt=Math.min(50,t-last)/1000;last=t;if(playing){const e=stopAt();p.t=Math.min(e,p.t+dt*pace());if(p.t>=e-1e-9){p.t=e;delete p.to;playing=false;txt('play',playName())}update()}requestAnimationFrame(anim)}
+requestAnimationFrame(t=>{last=t;anim(t)});
+/* η προηγούμενη ρύθμιση μένει αχνή (στο νήμα και στο κόψιμο) */
+function keep(q){if(q&&!ghosts.some(g=>sig(g)===sig(q))){if(mode==='s')ghosts=[];ghosts.push(q);if(ghosts.length>4)ghosts.shift()}}
+const track=()=>mode==='s'&&!p.ramp&&tBreak()===Infinity||mode==='x'&&cut();
+function play(){if(playing){playing=false;txt('play','▶ Συνέχεια');update();return}
+  if(done()){p.t=mode==='x'&&cut()?p.tc:0;delete p.to}
+  if(mode==='x'&&p.xs==='l'&&!cut()){p.tc=0;p.t=0}
+  delete p.hq;if(track()){if(flown&&flown.xs===p.xs&&sig(flown)!==sig(p))keep({...flown});flown={...p};ghosts=ghosts.filter(g=>sig(g)!==sig(p))}
+  playing=true;txt('play','❚❚ Παύση');fixView();update()}
+
+/* ---------- Σύρσιμο ---------- */
+function svgPt(e){const sv=$('scene'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());return [q.x,q.y]}
+const near=(x,y,P,r=24)=>Math.hypot(x-P[0],y-P[1])<r;
+function hitDrag(x,y){const k=view.k;
+  if(mode==='s'){const q=strAt(p.t);return tBreak()===Infinity&&near(x,y,[CO[0]+q.x*k,CO[1]-q.y*k])?'t':null}
+  if(mode==='f'){const q=fricAt(p.t);return !q.slip&&near(x,y,[CO[0]+q.x*k,CO[1]-q.y*k])?(p.cs==='d'?'R':'t'):null}
+  if(mode==='v'){const q=vertAt(p.t);return !q.free&&near(x,y,[CV[0]+q.x*k,CV[1]-q.y*k])?'v':null}
+  const q=throwAt(since());return cut()&&since()>=0&&near(x,y,[BX+q.x*k,GY-q.h*k])?'x':null}
+function dragAt(x,y){if(!drag)return;const k=view.k,ang=c=>Math.atan2(c[1]-y,x-c[0]);
+  if(drag==='R'){const d=defOf('R');p.R=Math.max(d[1],Math.min(d[2],quant('R',Math.hypot(x-CO[0],y-CO[1])/k)));changed('R',true);return}
+  if(drag==='t'){const T=period(),w=PI2/T;let d=(ang(CO)-w*p.t)%PI2;if(d>PI)d-=PI2;if(d<-PI)d+=PI2;p.t=Math.max(0,quant('t',Math.max(0,p.t+d/w)));changed('t');return}
+  if(drag==='v'){const V=vert(),L=V.P;let b=p.t,m=1e9;for(let i=0;i<L.length;i+=4){const X=CV[0]+p.L*Math.sin(L[i][1])*k,Y=CV[1]+p.L*Math.cos(L[i][1])*k,r=Math.hypot(X-x,Y-y)+Math.abs(L[i][0]-p.t)*8/Math.sqrt(p.L);if(r<m){m=r;b=L[i][0]}}const e=V.ev.find(e=>Math.abs(e[0]-b)<.02*Math.sqrt(p.L));p.t=e?e[0]:b;changed('t');return}
+  let b=0,m=1e9;const T=tFall();for(let i=0;i<=200;i++){const q=throwAt(T*i/200),r=Math.hypot(BX+q.x*k-x,GY-q.h*k-y);if(r<m){m=r;b=T*i/200}}p.t=Math.min(tMax(),p.tc+b);changed('t')}
+function onDown(e){const [x,y]=svgPt(e);drag=hitDrag(x,y);if(drag){$('scene').setPointerCapture(e.pointerId);e.preventDefault()}}
+function onMove(e){if(!drag)return;const [x,y]=svgPt(e);dragAt(x,y)}
+function onUp(){if(drag==='R'){fixView();update()}drag=null;dragV=null}
+
+/* ---------- Ρυθμίσεις και ενημέρωση ---------- */
+function graphOpts(){const cur=p.gx||$('gx').value,o=GOPTS();$('gx').innerHTML=o.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('gx').value=o.some(x=>x[0]===cur)?cur:o[0][0];delete p.gx}
+const clampK=(k,x)=>{const d=defOf(k);return Math.max(d[1],Math.min(d[2],x))};
+function setMode(m,reset=true){
+  mode=m;if(reset){const z=initial[m].cs||initial[m].xs;p={...initial[m],...(z?SUB[z]:{})};ghosts=[];flown=null;rescale()}
+  document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  const row=([k,t,list])=>`<div class="control opt"><label>${t}</label><div class="buttons optrow" data-k="${k}">${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`;
+  const O=OPTS(),first=['cs','xs','cut','drv','at','lon','ramp'];
+  const sl=keys().map(k=>{const d=defOf(k);return `<div class="control"><label><span id="lb${k}">${d[0]}</span><output id="out${k}"></output></label><input type="range" id="in${k}" min="${d[1]}" max="${d[2]}" step="any" value="${p[k]}"></div>`}).join('');
+  $('controls').innerHTML=O.filter(o=>first.includes(o[0])).map(row).join('')+sl+O.filter(o=>!first.includes(o[0])).map(row).join('')+'<div class="buttons xbtns" style="margin-top:8px">'+(m==='s'||m==='x'?'<button type="button" id="wipe">Σβήσε τα αχνά</button>':'')+'<button type="button" id="rescale">Νέα κλίμακα σχήματος</button></div>'+
+    `<p class="small">${m==='s'?'Λείο οριζόντιο τραπέζι. Αριστερά η κάτοψη, δεξιά όλες οι δυνάμεις από το πλάι.':m==='f'?(p.cs==='c'?'Επίπεδος δρόμος. Αν η πράσινη ράβδος περάσει την κόκκινη, το αυτοκίνητο γλιστρά.':'Σύρε το ζάρι για να αλλάξεις την απόστασή του από το κέντρο.'):m==='v'?'Η τάση έχει αριθμό μόνο στα σημεία Α και Γ. Στο Γ η ταχύτητα δεν γίνεται μικρότερη από √(gℓ), αλλιώς το νήμα χαλαρώνει.':'Πάνω η κάτοψη, κάτω η πλάγια όψη, στην ίδια κλίμακα.'} g = 10 m/s².</p>`;
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k,v=b.dataset.v;
+    if(k==='ev'){const e=vert().ev.filter(e=>e[1]===v),n=e.find(e=>e[0]>p.t+1e-6)||e[0];if(n){delete p.hq;p.t=n[0];changed('t')}return}
+    if(k==='cs'||k==='xs'){p={...initial[mode],...SUB[v],[k]:v,sp:p.sp};ghosts=[];flown=null;rescale();setMode(mode,false);return}
+    if(k==='sp'||k==='sf'||k==='fc'){p[k]=v;update();return}
+    delete p.hq;
+    if(k==='ramp'){p.ramp=1;p.t=0;playing=false;fixView();play();return}
+    if(k==='cut'){if(v==='1'){if(cut())return;const T=period();p.tc=p.xs==='l'?0:Math.ceil(p.t/T-1e-6)*T;playing=false;play()}else{delete p.tc;p.t=0;resetSim();update()}return}
+    if(k==='drv'){const w=w0();p.ramp=0;p.w=w;p.v=w*p.R;p.drv=v;p[v]=clampK(v,p[v]);p.t=0;setMode(mode,false);return}
+    if(k==='at'){const a=vAof(),g=vGof(),r=reaches();p.at=v;p.vA=clampK('vA',a);p.vG=clampK('vG',r?g:0);p.s0=v;p.t=0;setMode(mode,false);return}
+    if(k==='lon'){p.lon=v;p.ramp=0;p.t=0;if(v==='1'){const T=mode==='s'?tensS(w0()):TAof();p.lim=clampK('lim',Math.max(5,Math.ceil(T*1.5)))}setMode(mode,false);return}
+    p[k]=v;p.t=0;changed(k)});
+  $('rescale').onclick=()=>{rescale([p,...ghosts]);update()};if($('wipe'))$('wipe').onclick=()=>{ghosts=[];update()};
+  keys().forEach(k=>$('in'+k).oninput=()=>{const d=defOf(k),x=+$('in'+k).value;p[k]=Math.max(d[1],Math.min(d[2],quant(k,x)));changed(k)});
+  fixView();view.note='';resetSim();graphOpts();update();
+}
+function changed(k,soft){playing=false;delete p.to;view.note='';
+  if(k!=='t'){delete p.hq;p.ramp=0;if(k==='L'){if(mode==='v')p.vG=Math.max(p.vG,Math.sqrt(G0*p.L));if(mode==='x')p.H=Math.max(p.H,+(p.L+.05).toFixed(2))}if(mode==='x')delete p.tc;p.t=0;if(!soft)fixView()}
+  if(k==='t'&&mode==='x'&&p.xs==='l'&&!cut())p.tc=0;txt('play',playName());update()}
+function update(){
+  const M=metrics();
+  keys().forEach(k=>{const v=p[k],i=$('in'+k);if(!i)return;txt('out'+k,fmtK(k,v));const d=defOf(k);i.min=d[1];i.max=d[2];i.value=live(k)});
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>{const k=b.parentNode.dataset.k,v=b.dataset.v;
+    if(k==='ev'){b.classList.toggle('active',vertAt(p.t).ev===v);b.disabled=!vert().ev.some(e=>e[1]===v);return}
+    if(k==='cut'){b.classList.toggle('active',cut()===(v==='1'));return}
+    if(k==='ramp'){b.classList.toggle('active',!!p.ramp);b.disabled=tBreak({...p,ramp:0})===0;return}
+    b.classList.toggle('active',p[k]===v)});
+  if($('wipe'))$('wipe').disabled=!ghosts.length;
+  $('metrics').innerHTML=M.map(([k,v,h])=>`<div class="metric"><span>${k}</span><strong>${h&&H(h)?'?':v}</strong></div>`).join('');
+  txt('formula',formula());
+  $('metrics').style.visibility=hide?'hidden':'visible';$('formula').style.visibility=hide?'hidden':'visible';
+  txt('status',status());scene();graph();
+}
+document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('hide').onclick=()=>{hide=!hide;txt('hide',hide?'Εμφάνιση αποτελεσμάτων':'Απόκρυψη αποτελεσμάτων');update()};
+$('reset').onclick=()=>setMode(mode);
+$('play').onclick=play;
+$('gx').onchange=graph;
+$('scene').addEventListener('pointerdown',onDown);$('scene').addEventListener('pointermove',onMove);$('scene').addEventListener('pointerup',onUp);$('scene').addEventListener('pointercancel',onUp);
+
+/* ---------- Δράσεις «Πρόβλεψε» ---------- */
+/* Η μεταβολή (a[3]) είναι μία ρύθμιση ή λίστα βημάτων. run: ξεκινά η κίνηση, to: σταματά τη στιγμή to,
+   toE: σταματά στο επόμενο πέρασμα από το Α ή το Γ, tc: στιγμή που κόβεται το νήμα,
+   gh: η προηγούμενη ρύθμιση μένει αχνή, hq: τιμές που δείχνονται με «?» πριν από τη μεταβολή. */
+const stepsOf=a=>Array.isArray(a[3])?a[3]:[a[3]];
+$('acts').innerHTML=activities.map((a,i)=>`<option value="${i}">${i+1}. ${a[0]}</option>`).join('');
+function chgLabel(){const n=stepsOf(activities[+$('acts').value]).length;txt('change','2. Δοκίμασε τη μεταβολή'+(n>1?` (${Math.min(chg+1,n)}/${n})`:''))}
+function activity(){const i=+$('acts').value,a=activities[i];chg=0;txt('task',a[0]);txt('explain',a[4]);$('answer').open=false;$('prev').disabled=i===0;$('nextAct').disabled=i===activities.length-1;chgLabel()}
+/* Η κλίμακα του σχήματος χωρά και τις αρχικές ρυθμίσεις και τη μεταβολή, ώστε να συγκρίνονται */
+function apply(which){
+  const a=activities[+$('acts').value],st=stepsOf(a);
+  if(which===2)chg=0;else if(chg>=st.length)chg=0;
+  playing=false;mode=a[1];ghosts=[];
+  const mk=(q,c,step)=>{const r={...q,...c};if(step)delete r.hq;delete r.run;delete r.gh;if(!c.to)delete r.to;return r},z=a[2].cs||a[2].xs;
+  const L=[mk({...initial[mode],...(z?SUB[z]:{})},a[2])];st.forEach(c=>L.push(mk(L[L.length-1],c,1)));
+  const i=which===2?0:chg+1;p={...L[i]};
+  const c=i?st[i-1]:{};
+  if(c.gh)ghosts=[{...L[i-1]}];
+  rescale(L);const g=ghosts;setMode(a[1],false);ghosts=g;flown=null;
+  if(i){if(c.toE){p.to=nextEv(c.toE,p.t);delete p.toE}chg++;if(c.run)play();else update()}else update();
+  chgLabel();$('answer').open=false;
+}
+$('acts').onchange=activity;$('setup').onclick=()=>apply(2);$('change').onclick=()=>apply(3);
+$('prev').onclick=()=>{$('acts').selectedIndex--;activity()};$('nextAct').onclick=()=>{$('acts').selectedIndex++;activity()};
+/* ---------- Flashcards και εξάσκηση ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],fi=0,flipped=false,missed=[],known=0;
+function flashStart(a=cards){deck=shuffle(a);fi=0;missed=[];known=0;flipped=false;flashShow()}
+function flashShow(){txt('fp',`${Math.min(fi+1,deck.length)}/${deck.length} · Γνωρίζω ${known} · Επανάληψη ${missed.length}`);txt('ft',fi>=deck.length?'Ολοκλήρωσες τις κάρτες!':deck[fi][flipped?1:0]);$('known').disabled=$('miss').disabled=!flipped||fi>=deck.length;$('retry').disabled=!missed.length}
+$('face').onclick=()=>{if(fi<deck.length){flipped=!flipped;flashShow()}};
+function rate(ok){if(!flipped||fi>=deck.length)return;if(ok)known++;else missed.push(deck[fi]);fi++;flipped=false;flashShow()}
+$('known').onclick=()=>rate(true);$('miss').onclick=()=>rate(false);$('all').onclick=()=>flashStart();$('retry').onclick=()=>flashStart(missed);
+const TF=['Σωστό','Λάθος'];
+const showGiven=i=>$('given').classList.toggle('hidden',!needGiven.includes(i));
+let quiz=[],qi=0,score=0,answered=false;
+function quizStart(){quiz=shuffle(questions);qi=0;score=0;quizShow()}
+function quizShow(){answered=false;$('nextQ').disabled=true;txt('qp',`${Math.min(qi+1,quiz.length)}/${quiz.length} · Σκορ ${score}`);$('options').innerHTML='';txt('feedback','');showGiven(-1);if(qi===quiz.length){txt('question',`Τελική βαθμολογία: ${score}/${quiz.length}`);return}const q=quiz[qi];txt('question',q[0]);showGiven(questions.indexOf(q));
+  const opts=q.length===3&&TF.includes(q[1])&&TF.includes(q[2])?TF:shuffle(q.slice(1));
+  opts.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.onclick=()=>{if(answered)return;answered=true;if(a===q[1])score++;Array.from($('options').children).forEach(c=>{c.disabled=true;if(c.dataset.a===q[1])c.classList.add('correct')});if(a!==q[1])b.classList.add('wrong');const f=(a===q[1]?'Σωστά! ':'Σωστή απάντηση: ')+q[1];$('feedback').dataset.raw=f;txt('feedback',f);$('nextQ').disabled=false};$('options').append(b)})}
+$('nextQ').onclick=()=>{qi++;quizShow()};$('restart').onclick=quizStart;
+function tab(id){['experiment','flash','quiz'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('toquiz').onclick=()=>tab('quiz');
+setMode('s');activity();flashStart();quizStart();
+
+</script></body></html>

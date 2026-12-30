@@ -341,6 +341,24 @@ LABS = {
         },
         'patches': [],
     },
+    'centripetal': {
+        'src': 'shell/src/centripetal.html',
+        'out': 'preview/centripetal-force.html',
+        'subject': 'Φυσική Β΄ Λυκείου',
+        # Νέο εργαστήριο (30/12/2026), στο πρότυπο του ΚυκλικήLab: Κεντρομόλος δύναμη (κεφ. 1 §3).
+        'css': ['teacher-board.css', 'ext-centripetal.css'],
+        'js': ['meta-centripetal.js', 'ext-centripetal.js', 'teacher-board.js', 'math-centripetal.js', 'math-render.js'],
+        'actions': 'actions-centripetal.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: ταχύτητα μωβ, τάση και τριβή κόκκινο, βάρος πορτοκαλί, κάθετη δύναμη μπλε,
+        # συνισταμένη ΣF πράσινο διακεκομμένο, σώμα σκούρο μπλε, προηγούμενη ρύθμιση αχνό γκρι.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
+            '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#8fa3b8', '#f3f7ff': '#18263a',
+        },
+        'patches': [],
+    },
     'circular': {
         'src': 'shell/src/circular.html',
         'out': 'preview/circular-motion.html',
