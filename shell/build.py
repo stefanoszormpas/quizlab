@@ -322,6 +322,24 @@ LABS = {
         },
         'patches': [],
     },
+    'energy': {
+        'src': 'shell/src/energy.html',
+        'out': 'preview/energy.html',
+        'subject': 'Φυσική Α΄ Λυκείου',
+        # Νέο εργαστήριο (30/12/2026), στο πρότυπο του ΕπίπεδοLab: Έργο, ενέργεια και ισχύς (κεφ. 5–6 του βιβλίου Α΄ Λυκείου).
+        'css': ['teacher-board.css', 'ext-energy.css'],
+        'js': ['meta-energy.js', 'ext-energy.js', 'teacher-board.js', 'math-energy.js', 'math-render.js'],
+        'actions': 'actions-energy.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος (§15.5): όπως στο ΕπίπεδοLab· επιπλέον K πετρόλ (= ταχύτητα), U μωβ (= βάρος), E μαύρη, θερμότητα Q πορτοκαλί (= τριβή).
+        'palette': {
+            '#c4b5fd': '#7e22ce', '#ddd6fe': '#a855f7', '#6fa8ff': '#1e6fd9', '#ffc46b': '#e65100', '#ff6b6b': '#d32f2f',
+            '#6ee7b7': '#047857', '#ffd477': '#111827', '#62e4d3': '#0f766e', '#2b405b': '#e8edf4', '#cbd5e1': '#334155',
+            '#7a8ba6': '#475569', '#40516a': '#cbd5e1', '#e2e8f0': '#475569', '#94a3b8': '#64748b', '#e9b65d': '#b45309',
+            '#a8bad1': '#334155', '#f3f7ff': '#18263a', '#0b1628': '#ffffff', '#142238': '#ffffff',
+        },
+        'patches': [],
+    },
     'gravity': {
         'src': 'shell/src/gravity.html',
         'out': 'preview/gravitational-field.html',
