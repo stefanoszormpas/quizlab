@@ -2,6 +2,7 @@
 
 | Εργαστήριο | Κατάσταση |
 |---|---|
+| ΤαλάντωσηLab 01 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 30 δράσεις, 44 κάρτες, 114 ερωτήσεις. [Απλή αρμονική ταλάντωση](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/shm.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΚεντρομόλοςLab 01 | Εγκρίθηκε 30/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 56 ερωτήσεις. [Κεντρομόλος δύναμη](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/centripetal-force.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | FaradayLab 03 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 26 δράσεις, 36 κάρτες, 88 ερωτήσεις. [Αυτεπαγωγή](https://stefanoszormpas.github.io/quizlab/physics/grade-c/electromagnetism/self-induction.html). Εκκρεμεί δοκιμή Wacom. |
 | FaradayLab 02 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 32 δράσεις, 40 κάρτες, 87 ερωτήσεις. [Επαγωγή σε κινούμενους αγωγούς](https://stefanoszormpas.github.io/quizlab/physics/grade-c/electromagnetism/moving-conductors.html). Εκκρεμεί δοκιμή Wacom. |
