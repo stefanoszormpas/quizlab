@@ -18,6 +18,7 @@
   python3 shell/build.py plane                         # → preview/plane-dynamics.html
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
   python3 shell/build.py electric                      # → preview/electric-field.html
+  python3 shell/build.py standing                      # → preview/standing.html
   python3 shell/build.py compton                       # → preview/compton.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
@@ -447,6 +448,24 @@ LABS = {
             '#c4b5fd': '#7e22ce', '#ffa24d': '#e65100', '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857',
             '#ffc46b': '#a16207', '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
             '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b', '#5b7896': '#8fa3b8',
+        },
+        'patches': [],
+    },
+    'standing': {
+        'src': 'shell/src/standing.html',
+        'out': 'preview/standing.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (27/12/2026), στο πρότυπο του ΗλεκτρικόLab: Στάσιμο κύμα (Τεύχος Β, κεφ. 7).
+        'css': ['teacher-board.css', 'ext-standing.css'],
+        'js': ['meta-standing.js', 'ext-standing.js', 'teacher-board.js', 'math-standing.js', 'math-render.js'],
+        'actions': 'actions-standing.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: y₁ μπλε, y₂ πορτοκαλί, στάσιμο πετρόλ, δεσμοί κόκκινο, κοιλίες μωβ, σημείο Κ (Σ) μπλε, Λ ροζ,
+        # K πράσινη, U ώχρα, στιγμιότυπα γκρι, περιοχή όπου υπάρχει το στάσιμο ανοιχτό πετρόλ.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#ffd477': '#1d5fd1', '#ffa24d': '#e65100', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f',
+            '#c4b5fd': '#7e22ce', '#6fa8ff': '#1e6fd9', '#ff9ecf': '#be185d', '#6ee7b7': '#047857', '#ffc46b': '#a16207', '#94a3b8': '#64748b',
+            '#13304a': '#e3f3f0', '#2b405b': '#e8edf4', '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#9aa8b8', '#f3f7ff': '#18263a',
         },
         'patches': [],
     },

@@ -1,0 +1,510 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WaveLab 03 · Στάσιμο κύμα</title><style>
+:root{color-scheme:dark;--bg:#0c1424;--panel:#142238;--line:#2b405b;--muted:#a8bad1;--cyan:#62e4d3;--gold:#ffd477;--white:#f3f7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.brand{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.brandmark img{display:block;width:min(180px,30vw);height:auto;opacity:.96}h1{font-size:clamp(24px,4vw,37px);line-height:1.16;margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0;color:var(--muted)}.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:var(--white);background:#243853;border:1px solid #45607e;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{background:#345274}button.active,button.primary{background:var(--cyan);color:#092620;border-color:var(--cyan);font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stage{background:#0a1323;border:1px solid var(--line);border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,Arial,sans-serif}.status{font-weight:750;color:var(--cyan);margin-top:12px}.control{padding:10px 0;border-bottom:1px solid var(--line)}.control label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.angle-fine{display:flex;gap:8px;justify-content:space-between;margin:8px 0 2px}.angle-fine button{min-height:44px;min-width:76px;font-weight:650;touch-action:manipulation}.angle-fine button:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px;cursor:pointer}.small{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(18px,2.5vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums}.bars{margin:10px 0}.bar{display:flex;height:25px;border-radius:5px;overflow:hidden;background:#283950}.bar div{transition:width .15s}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.formula{font-size:20px;color:var(--white);margin:9px 0}.graphhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.quiz{max-width:780px;margin:auto}.answers{display:grid;gap:10px;margin:18px 0}.answers button{text-align:left;padding:14px}.answers .correct{background:#16483e;border-color:var(--cyan)}.answers .wrong{background:#592d3d;border-color:#ff9cae}.feedback{padding:12px;background:#0c1729;border-radius:9px;min-height:55px}.hidden{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}.hideData .reveal{visibility:hidden}.hideData .graphdata{visibility:hidden}@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:13px}button{padding:8px 10px}.control label{font-size:15px}.header-right{width:100%;justify-content:space-between}.brandmark img{width:min(150px,46vw)}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+select{width:100%;margin-top:10px;padding:9px;background:#0c1729;color:var(--white);border:1px solid #45607e;border-radius:8px;font:inherit}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted)}input[type=checkbox]{accent-color:var(--cyan)}.metric:last-child{border-color:#62e4d3}.activity{border-top:1px solid var(--line);padding-top:16px}.act-meta{font-size:12px;color:var(--cyan);margin-top:12px;font-weight:650}.act-task{margin-top:8px;white-space:pre-line;line-height:1.55}.activity details{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0c1729}.activity summary{cursor:pointer;color:var(--gold);font-weight:650}.activity button:disabled{opacity:.45;cursor:default}.flashface{width:100%;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:#0c1729;border:1px solid #45607e;border-radius:15px;padding:28px;margin:16px 0}.flashface.flipped{background:#123b37;border-color:var(--cyan)}.flashface strong{font-size:clamp(20px,3vw,30px);line-height:1.4}.flashhint{font-size:13px;color:var(--muted)}.flashstats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.flashbar{height:8px;background:#243853;border-radius:8px;overflow:hidden;margin-top:12px}.flashbar div{height:100%;background:var(--cyan);transition:width .2s}.flashactions button{flex:1}.flashactions button:disabled{opacity:.4;cursor:default}.appbrand{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.schoolmark{display:inline-flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid var(--line);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0}.schoolmark img{width:29px;height:29px;object-fit:contain;border-radius:5px;display:block}.metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modebar{margin-bottom:12px}.stage svg{min-height:220px}.act-task{color:var(--white)}.symbols{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#scene.orbitable{touch-action:none;cursor:grab}#scene.orbitable.dragging{cursor:grabbing}.viewtools{margin:10px 0 3px;gap:6px}.viewtools button{font-size:13px;padding:6px 9px}.viewtools label{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted)}.viewtools input{accent-color:var(--cyan)}.flashface strong{overflow-wrap:anywhere;max-width:100%}.math-inline{display:inline-block;vertical-align:middle;max-width:100%}.math-inline svg{max-width:100%;height:auto;overflow:visible}.math-inline mjx-container{display:inline-block;margin:0!important}.flashface strong mjx-container svg{max-width:100%}#question,#feedback,.answers button{overflow-wrap:anywhere}
+.large-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}.large-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.large-stage{flex:1 1 200px;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.large-stage svg{width:100%;height:100%;max-height:58vh;touch-action:none}.large-controls{flex:none}.large-angle label{display:flex;justify-content:space-between;font-weight:700}.large-angle output{color:var(--gold)}.large-range{display:flex;align-items:center;gap:8px}.large-range input{flex:1;min-width:0;margin:8px 0}.large-range button,.large-head button,.large-controls button{min-height:44px;touch-action:manipulation}.large-range button:disabled{opacity:.42}.large-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.large-metrics div{background:var(--panel);padding:5px 8px;border-radius:6px;font-size:13px}.large-metrics strong{color:var(--cyan);display:block;font-size:16px}.large-controls label{align-self:center}.large-open{overflow:hidden}@media(orientation:landscape) and (max-height:520px){.large-overlay{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.large-head{grid-column:1/-1}.large-stage{min-height:0}.large-stage svg{max-height:100%}.large-controls{overflow:auto;min-height:0}.large-controls button{min-height:36px}}.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}.teacher-panel header{margin:0;flex:none;gap:8px}.teacher-panel header strong{color:var(--cyan)}.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}.teacher-tools{flex:none}.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}.teacher-tools select{width:auto}.teacher-tools input[type=color]{height:44px;width:48px}.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}.teacher-side{background:var(--panel);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}.teacher-side>label:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:750}.teacher-side output{font-size:clamp(26px,3vw,48px);color:var(--gold)}.teacher-pair{display:flex;gap:6px}.teacher-pair button{flex:1}.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-metrics div{background:#0b1628;padding:8px;border-radius:8px;font-size:.8em}.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}.teacher-side input[type=range]{margin:8px 0}.teacher-panel p{font-size:.75em;margin:0}.teacher-open{overflow:hidden}@media(max-width:850px){.teacher-main{grid-template-columns:1fr;min-height:auto}.teacher-stage{height:50vh;flex:auto}.teacher-side{overflow:visible}}.teacher-tools{gap:5px}.teacher-tools button{min-height:36px;padding:5px 9px;font-size:clamp(12px,1vw,17px)}.teacher-tools input[type=color]{height:36px}.teacher-colors{display:flex;gap:3px;align-items:center}.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}.teacher-side{gap:5px;padding:10px}.teacher-side button{min-height:34px;padding:4px 8px;font-size:clamp(13px,1vw,19px)}.teacher-side output{font-size:clamp(25px,2.5vw,42px)}.teacher-metrics div{padding:5px 8px}.teacher-side input[type=range]{margin:4px 0}.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}.teacher-light button:not(.active):not(.primary){background:#e8edf4;color:#182332;border-color:#a1b0c1}.teacher-light select{background:#fff;color:#182332}.teacher-light .teacher-colors button{background:#64748b;border-color:#64748b}.export-option{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.teacher-side details{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.8em}.teacher-side summary{cursor:pointer;font-weight:650}#teacherParams label{display:flex;justify-content:space-between;gap:4px;margin-top:6px}#teacherParams output{font-size:1em}#teacherParams input{margin:2px 0}.teacher-side{gap:4px}.teacher-side button{min-height:32px}.teacher-side>label select{font-size:.85em;padding:3px}.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}.vector-directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:4px 0 8px}.vector-directions button{padding:4px 2px;min-width:0}#vectorControls{font-size:.85em}#vectorControls label{display:block;margin:4px 0}#vectorResult{color:var(--cyan);font-weight:700;padding:5px 0}#teacherAngleControls>label{display:flex;justify-content:space-between;align-items:center;font-weight:750}#teacherAngleControls .teacher-pair{margin:4px 0}
+#scene{touch-action:none}.teacher .layout{grid-template-columns:7fr 3fr}.teacher #lower,.teacher #tabs{display:none}.teacher main{max-width:none}.teacher #scene{max-height:70vh}.teacher #tools{display:flex!important}.light .stage{background:white}.light #scene text{fill:#243853}.light #scene .field{stroke:#8090a0} @media(max-width:800px){.teacher .layout{grid-template-columns:1fr}} 
+.optrow button{flex:1 1 auto;padding:7px 10px;font-size:14px}.opt label{margin-bottom:6px}
+#task{white-space:pre-line}.status{min-height:1.5em}
+.optrow button:disabled{opacity:.45}
+.angq{gap:5px;margin-top:4px}.angq button{padding:5px 9px;font-size:13px;min-height:34px}#play:disabled{opacity:.4}</style></head><body><main><header><div><div class="brand appbrand">STEM LAB / WAVELAB 03 <span class="schoolmark"><img src="data:image/png;base64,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" alt=""/><span>νεο επικεντρο</span></span></div><h1>Στάσιμο κύμα</h1><p>Φυσική Γ΄ Λυκείου · Τεύχος Β, κεφ. 7 · Δεσμοί και κοιλίες, φάση, ενέργεια, χορδές</p></div><div class="tabs" id="tabs"><button data-tab="experiment" class="active">Πείραμα</button><button data-tab="flash">Flashcards</button><button data-tab="quiz">Εξάσκηση</button></div><button id="teacher">Λειτουργία διδασκαλίας</button></header>
+<section id="experiment"><div class="buttons modebar"><button data-mode="c">Δημιουργία στάσιμου</button><button data-mode="k">Κίνηση των σημείων</button><button data-mode="l">Χορδή ορισμένου μήκους</button></div>
+<div class="layout"><article class="card"><div class="stage"><svg id="scene" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg"><g id="drawing"/></svg></div><p id="status" class="status"></p><div class="buttons"><button id="play" class="primary">Έναρξη</button><button id="hide">Απόκρυψη αποτελεσμάτων</button><button id="reset">Επαναφορά πειράματος</button></div><p class="small">Ιδεατή χορδή: τα κύματα διαδίδονται χωρίς απώλειες ενέργειας. Η κίνηση προβάλλεται επιβραδυμένη, οι ενδείξεις δίνουν τον πραγματικό χρόνο. Οι απομακρύνσεις σχεδιάζονται μεγεθυμένες.</p></article>
+<article class="card"><h2>Ρύθμισε το πείραμα</h2><div id="controls"></div><div id="metrics" class="metrics reveal"></div></article></div>
+<div id="lower" class="layout" style="margin-top:16px"><article class="card"><h2>Γραφική παράσταση</h2><select id="gx"></select><div class="stage"><svg id="graph" viewBox="0 0 480 270"></svg></div><p id="formula" class="formula reveal"></p></article>
+<article class="card"><h2>Πρόβλεψε πριν δοκιμάσεις</h2><select id="acts"></select><p id="task"></p><div class="buttons"><button id="setup">1. Αρχικές ρυθμίσεις</button><button id="change">2. Δοκίμασε τη μεταβολή</button></div><details id="answer"><summary>3. Έλεγχος πρόβλεψης</summary><p id="explain"></p></details><div class="buttons"><button id="prev">Προηγούμενη</button><button id="nextAct">Επόμενη</button></div></article></div></section>
+<section id="flash" class="hidden"><article class="card quiz"><p id="fp"></p><button id="face" class="flashface"><strong id="ft"></strong><span>Πάτησε για αναστροφή</span></button><div class="buttons"><button id="known">Το γνωρίζω</button><button id="miss">Θέλει επανάληψη</button><button id="all">Όλες οι κάρτες</button><button id="retry">Επανάληψη δύσκολων</button><button id="toquiz">Στην εξάσκηση</button></div></article></section>
+<section id="quiz" class="hidden"><article class="card quiz"><p id="qp"></p><h2 id="question"></h2><div id="options" class="answers"></div><p id="feedback"></p><div class="buttons"><button id="nextQ">Επόμενη</button><button id="restart">Νέα προσπάθεια</button></div></article></section></main><script>
+/* WaveLab 03 — Στάσιμο κύμα (Φυσική Γ΄ Λυκείου, Τεύχος Β, κεφ. 7) · πηγή εργαστηρίου για το κοινό κέλυφος */
+/* Δράσεις: [τίτλος, διάταξη, αρχικές ρυθμίσεις, μεταβολή, ερμηνεία]. Τα κείμενα έρχονται από το actions-standing.json. */
+const activities=[
+ ["Πού έχει σχηματιστεί το στάσιμο;", "c", {"A": 2, "l": 4, "f": 2, "D": 16, "st": "build", "stops": [0.5]}, {"t0": 0.5, "stops": [1], "run": 1}, ""],
+ ["Από τα τρέχοντα στο στάσιμο", "c", {"A": 4, "l": 20, "f": 5, "D": 40, "st": "full", "s": 0, "t0": 0.03}, {"s": 1, "run": 1}, ""],
+ ["Στιγμιότυπα ανά T/4", "c", {"A": 2, "l": 4, "f": 2, "D": 16, "st": "full", "t0": 0.125, "sn": 1}, {"stops": [0.25, 0.375], "run": 1}, ""],
+ ["Αρχή σε κοιλία ή σε δεσμό;", "k", {"u": "m", "A": 0.1, "l": 0.4, "f": 5, "xm": 1, "xK": 0, "two": "1", "num": 1, "t0": 0.05}, {"or": "D"}, ""],
+ ["Πλάτος και θέση", "k", {"A": 15, "l": 40, "f": 20, "xm": 80, "xK": 0, "two": "1", "t0": 0.0125, "gx": "am"}, {"xK": 5}, ""],
+ ["Θέση του πέμπτου δεσμού", "k", {"A": 10, "l": 6, "f": 10, "xm": 30, "xK": 0, "two": "1", "num": 1, "t0": 0.025}, {"l": 12, "f": 5, "t0": 0.05}, ""],
+ ["Πόσοι δεσμοί στο τμήμα;", "k", {"A": 10, "l": 6, "f": 10, "xm": 18, "xK": 3, "xL": 12, "mk": 0, "t0": 0.025}, {"mk": 1}, ""],
+ ["Πού το πλάτος είναι A;", "k", {"A": 4, "l": 12, "f": 4, "xm": 12, "xK": 1.5, "two": "1", "lnA": 1, "gx": "am"}, {"xK": 2}, ""],
+ ["Πόσα σημεία έχουν το ίδιο πλάτος;", "k", {"u": "m", "A": 0.3, "l": 1, "f": 10, "xm": 1, "xK": 0.15, "two": "1", "t0": 0.025, "gx": "am"}, {"eq": 1}, ""],
+ ["Σημεία στην ίδια άτρακτο", "k", {"u": "m", "A": 0.03, "l": 0.24, "f": 50, "xm": 0.48, "xK": 0.04, "xL": 0.02, "t0": 0.005}, {"xL": 0.08}, ""],
+ ["Ίδιο πλάτος, αντίθετη φάση", "k", {"u": "m", "A": 0.25, "l": 2, "f": 4, "xm": 2.5, "xK": 0.2, "xL": 0.8}, {"xL": 1.2}, ""],
+ ["Ένας ή δύο δεσμοί ανάμεσα", "k", {"A": 4, "l": 12, "f": 4, "xm": 18, "xK": 2, "xL": 4}, {"xL": 10}, ""],
+ ["Απόσταση 5λ/2", "k", {"A": 4, "l": 12, "f": 4, "xm": 42, "xK": 1, "xL": 31, "lock": 1}, {"xK": 4, "xL": 34}, ""],
+ ["Το διάγραμμα της φάσης", "k", {"u": "m", "A": 0.03, "l": 0.24, "f": 50, "xm": 0.42, "xK": 0, "two": "1", "t0": 0.005, "gx": "ph"}, {"t0": 0.02}, ""],
+ ["Ποιο φτάνει πρώτο στη θέση ισορροπίας;", "k", {"A": 10, "l": 6, "f": 10, "xm": 12, "xK": 0, "xL": 1, "t0": 0.025}, {"stops": [0.05], "run": 1}, ""],
+ ["Μεγαλύτερο πλάτος ή μεγαλύτερη συχνότητα;", "k", {"u": "m", "A": 0.25, "l": 0.5, "f": 5, "xm": 2, "xK": 0, "two": "1", "t0": 0.05}, {"A": 0.1, "l": 1, "f": 10, "t0": 0.025}, ""],
+ ["Ενεργειακές μετατροπές", "k", {"A": 10, "l": 6, "f": 10, "xm": 12, "xK": 0, "xL": 1.5, "t0": 0.025, "gx": "en"}, {"stops": [0.05], "run": 1}, ""],
+ ["Ενέργεια κοιλίας και σημείου με πλάτος A", "k", {"A": 4, "l": 12, "f": 4, "xm": 18, "xK": 0, "xL": 2}, {"xL": 3}, ""],
+ ["Δεμένα άκρα", "l", {"ends": "dd", "L": 1.2, "v": 60, "f": 25, "xs": 0.6, "t0": 0.01}, {"f": 75, "t0": 0.0033333333333333335}, ""],
+ ["Συχνότητα ανάμεσα σε δύο επιτρεπτές", "l", {"ends": "dd", "L": 1.2, "v": 60, "f": 50, "xs": 0.3, "t0": 0.005}, {"f": 60, "t0": 0.004166666666666667}, ""],
+ ["Ένα ελεύθερο άκρο", "l", {"ends": "de", "L": 0.8, "v": 64, "f": 20, "xs": 0, "t0": 0.0125}, {"f": 40, "t0": 0.00625}, ""],
+ ["Δεσμός, κοιλία ή ενδιάμεσο;", "l", {"ends": "dd", "L": 1.2, "v": 24, "f": 40, "xs": 0.45, "t0": 0.00625}, {"f": 20, "t0": 0.0125}, ""],
+ ["Αλλαγή της συχνότητας", "l", {"ends": "de", "L": 1, "v": 400, "f": 500, "xs": 0, "t0": 0.0005}, {"f": 1100, "t0": 0.00022727272727272727}, ""],
+ ["Δέκα δεσμοί, τρία μήκη", "l", {"u": "cm", "ends": "ee", "L": 30, "v": 60, "f": 10, "xs": 0, "t0": 0.025}, {"ends": "de", "L": 28.5}, ""]
+];
+/* Flashcards: [μπροστά, πίσω] — LaTeX ανάμεσα σε $…$ (MathJax κατά το build) */
+const cards=[
+ ["Τι ονομάζεται στάσιμο κύμα;", "Το αποτέλεσμα της συμβολής δύο κυμάτων ίδιας συχνότητας και ίδιου πλάτους, που διαδίδονται στο ίδιο ελαστικό μέσο με αντίθετες κατευθύνσεις."],
+ ["Ποια είναι η εξίσωση του στάσιμου κύματος όταν στο $x = 0$ υπάρχει κοιλία, και τι υποθέτει για τη στιγμή $t = 0$;", "$y = 2A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$. Τη στιγμή $t = 0$ το σημείο $x = 0$ περνά από τη θέση ισορροπίας με θετική ταχύτητα και το στάσιμο έχει ήδη σχηματιστεί."],
+ ["Πώς αλλάζει η εξίσωση του στάσιμου αν στο $x = 0$ υπάρχει δεσμός;", "Στη θέση του $\\text{συν}\\dfrac{2\\pi x}{\\lambda}$ μπαίνει $\\text{ημ}\\dfrac{2\\pi x}{\\lambda}$: $y = 2A\\,\\text{ημ}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$."],
+ ["Πώς γράφουμε τις εξισώσεις των δύο τρεχόντων κυμάτων από την εξίσωση του στάσιμου;", "Διαβάζουμε A (το μισό του $2A$), λ και f. Προς τα θετικά: $y_1 = A\\,\\text{ημ}\\left(2\\pi ft - \\dfrac{2\\pi x}{\\lambda}\\right)$. Προς τα αρνητικά: το ίδιο με +."],
+ ["Πώς βρίσκουμε την ταχύτητα διάδοσης των κυμάτων από την εξίσωση του στάσιμου;", "Από τον συντελεστή του x βρίσκουμε το λ, από τον συντελεστή του t τη συχνότητα f, και μετά $\\upsilon = \\lambda f$."],
+ ["Μια χορδή με στάσιμο κύμα βρίσκεται στη μέγιστη απομάκρυνση. Τι μορφή έχει μετά από $\\dfrac{T}{4}$ και τι μετά από $\\dfrac{T}{2}$;", "Μετά από $\\dfrac{T}{4}$ είναι ευθεία. Μετά από $\\dfrac{T}{2}$ έχει τη συμμετρική μορφή ως προς τον άξονα x."],
+ ["Τι είναι οι δεσμοί και τι οι κοιλίες ενός στάσιμου κύματος;", "Δεσμοί: τα σημεία που μένουν συνεχώς ακίνητα ($A' = 0$). Κοιλίες: τα σημεία με το μέγιστο πλάτος ($A' = 2A$)."],
+ ["Πόσο είναι το πλάτος ταλάντωσης ενός σημείου στη θέση x, όταν στο $x = 0$ υπάρχει κοιλία;", "$A' = 2A\\left\\lvert\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\right\\rvert$. Παίρνει τιμές από 0 έως 2A και εξαρτάται μόνο από τη θέση, όχι από τον χρόνο."],
+ ["Σε ποιες θέσεις βρίσκονται οι δεσμοί και σε ποιες οι κοιλίες, όταν στο $x = 0$ υπάρχει κοιλία;", "Δεσμοί: $x = (2\\kappa+1)\\dfrac{\\lambda}{4}$. Κοιλίες: $x = \\kappa\\dfrac{\\lambda}{2}$."],
+ ["Πόσο απέχουν δύο διαδοχικοί δεσμοί, δύο διαδοχικές κοιλίες, και ένας δεσμός από την επόμενη κοιλία;", "$\\dfrac{\\lambda}{2}$, $\\dfrac{\\lambda}{2}$ και $\\dfrac{\\lambda}{4}$."],
+ ["Στο $x = 0$ υπάρχει κοιλία. Ποια τιμή του κ αντιστοιχεί στον πέμπτο δεσμό του θετικού ημιάξονα;", "$\\kappa = 4$, γιατί ο πρώτος δεσμός έχει $\\kappa = 0$. Άρα $x = \\dfrac{9\\lambda}{4}$."],
+ ["Πώς βρίσκουμε πόσοι δεσμοί υπάρχουν ανάμεσα σε δύο σημεία $x_1$ και $x_2$;", "Λύνουμε την $x_1 < (2\\kappa+1)\\dfrac{\\lambda}{4} < x_2$ και μετράμε τις ακέραιες τιμές του κ."],
+ ["Ένα σημείο ταλαντώνεται με πλάτος A, όσο κάθε τρέχον κύμα. Πόσο απέχει από τον πλησιέστερο δεσμό και πόσο από την πλησιέστερη κοιλία;", "$\\dfrac{\\lambda}{12}$ από τον δεσμό και $\\dfrac{\\lambda}{6}$ από την κοιλία. Δεν βρίσκεται στο μέσο τους."],
+ ["Πώς βρίσκουμε όλα τα σημεία που έχουν το ίδιο πλάτος με ένα δοσμένο σημείο;", "Λύνουμε $\\left\\lvert\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\right\\rvert = k$, δηλαδή και με +k και με −k, και κρατάμε τις λύσεις του διαστήματος."],
+ ["Ποιες τιμές μπορεί να πάρει η διαφορά φάσης δύο σημείων ενός στάσιμου κύματος που ταλαντώνονται;", "Μόνο 0 ή π."],
+ ["Πόση είναι η διαφορά φάσης δύο σημείων που βρίσκονται ανάμεσα σε δύο διαδοχικούς δεσμούς;", "Μηδέν: ανήκουν στην ίδια άτρακτο και κινούνται πάντα προς την ίδια κατεύθυνση."],
+ ["Πώς βρίσκουμε τη διαφορά φάσης δύο σημείων από το πλήθος των δεσμών ανάμεσά τους;", "Άρτιο πλήθος ή κανένας: $\\Delta\\varphi = 0$. Περιττό πλήθος: $\\Delta\\varphi = \\pi$."],
+ ["Πώς βρίσκουμε τη διαφορά φάσης δύο σημείων από την εξίσωση του στάσιμου;", "Βάζουμε τις θέσεις τους στο $\\text{συν}\\dfrac{2\\pi x}{\\lambda}$. Ίδιο πρόσημο: $\\Delta\\varphi = 0$. Αντίθετο πρόσημο: $\\Delta\\varphi = \\pi$."],
+ ["Δύο σημεία ενός στάσιμου κύματος έχουν το ίδιο πλάτος. Έχουν και την ίδια φάση;", "Όχι πάντα. Μπορεί να έχουν διαφορά φάσης 0 ή π, ανάλογα με το πλήθος των δεσμών ανάμεσά τους."],
+ ["Τι μορφή έχει το διάγραμμα της φάσης των σημείων ενός στάσιμου κύματος σε συνάρτηση με τη θέση τους;", "Σκαλοπάτια με δύο μόνο τιμές, $\\omega t$ και $\\omega t + \\pi$. Η φάση αλλάζει κατά π σε κάθε δεσμό."],
+ ["Τι έχουν κοινό και σε τι διαφέρουν οι ταλαντώσεις των σημείων ενός στάσιμου κύματος;", "Κοινή είναι η συχνότητα, και όλα περνούν ταυτόχρονα από τη θέση ισορροπίας τους. Διαφέρουν στο πλάτος, άρα και στη μέγιστη ταχύτητα και στην ενέργεια."],
+ ["Πόση είναι η μέγιστη ταχύτητα και πόση η μέγιστη επιτάχυνση ενός σημείου του στάσιμου;", "$\\upsilon_{max} = \\omega A'$ και $\\alpha_{max} = \\omega^2A'$, αφού πρώτα βρούμε το πλάτος $A'$ του σημείου."],
+ ["Πώς βρίσκουμε την ταχύτητα ενός σημείου του στάσιμου όταν η απομάκρυνσή του είναι y;", "$\\lvert\\upsilon\\rvert = \\omega\\sqrt{A'^2 - y^2}$, όπως σε κάθε απλή αρμονική ταλάντωση, με το πλάτος $A'$ του συγκεκριμένου σημείου."],
+ ["Γιατί το στάσιμο κύμα δεν μεταφέρει ενέργεια;", "Γιατί υπάρχουν σημεία, οι δεσμοί, που μένουν συνεχώς ακίνητα. Η ενέργεια μένει εγκλωβισμένη ανάμεσά τους."],
+ ["Πότε η ενέργεια μιας χορδής με στάσιμο κύμα είναι όλη δυναμική και πότε όλη κινητική;", "Δυναμική όταν όλα τα σημεία είναι στη μέγιστη απομάκρυνσή τους. Κινητική μετά από $\\dfrac{T}{4}$, όταν η χορδή είναι ευθεία."],
+ ["Πώς συγκρίνονται οι ενέργειες ταλάντωσης δύο σημείων του στάσιμου με ίσες στοιχειώδεις μάζες;", "$E = \\tfrac12m\\omega^2A'^2$, με ίδιο ω, άρα όσο ο λόγος των τετραγώνων των πλατών. Η κοιλία έχει τετραπλάσια ενέργεια από σημείο με πλάτος A."],
+ ["Τι υπάρχει στο δεμένο και τι στο ελεύθερο άκρο μιας χορδής με στάσιμο κύμα;", "Στο δεμένο άκρο δεσμός, στο ελεύθερο κοιλία."],
+ ["Ποια συνθήκη ικανοποιεί το μήκος χορδής με δύο δεμένα άκρα, και ποιες συχνότητες επιτρέπονται;", "$L = N\\dfrac{\\lambda}{2}$, άρα $f = N\\dfrac{\\upsilon}{2L}$ με $N = 1, 2, 3, \\dots$: όλα τα ακέραια πολλαπλάσια της $f_1 = \\dfrac{\\upsilon}{2L}$."],
+ ["Ποια συνθήκη ικανοποιεί το μήκος χορδής με ένα δεμένο και ένα ελεύθερο άκρο, και ποιες συχνότητες επιτρέπονται;", "$L = (2N-1)\\dfrac{\\lambda}{4}$, άρα $f = (2N-1)\\dfrac{\\upsilon}{4L}$: μόνο τα περιττά πολλαπλάσια της $f_1 = \\dfrac{\\upsilon}{4L}$."],
+ ["Σε μια χορδή σχηματίζονται N κοιλίες. Πόσοι είναι οι δεσμοί, αν τα δύο άκρα είναι δεμένα και αν το ένα είναι ελεύθερο;", "Με δύο δεμένα άκρα: $N + 1$ δεσμοί. Με ένα ελεύθερο: N δεσμοί, όσες και οι κοιλίες."],
+ ["Πώς υπολογίζουμε το μήκος μιας χορδής από το πλήθος N των δεσμών της;", "$(N-1)\\dfrac{\\lambda}{2}$ για τα διαστήματα ανάμεσα στους δεσμούς, και $\\dfrac{\\lambda}{4}$ για κάθε ελεύθερο άκρο."],
+ ["Τι συμβαίνει σε χορδή ορισμένου μήκους αν η συχνότητα δεν είναι μία από τις επιτρεπτές;", "Δεν σχηματίζεται στάσιμο κύμα, γιατί δεν μπορούν να ικανοποιηθούν οι συνθήκες και στα δύο άκρα."],
+ ["Αυξάνουμε τη συχνότητα σε χορδή ορισμένου μήκους, με ίδια ταχύτητα διάδοσης. Τι παθαίνουν το μήκος κύματος και το πλήθος των δεσμών;", "Το μήκος κύματος μικραίνει και, στις επιτρεπτές συχνότητες, το πλήθος των δεσμών μεγαλώνει."],
+ ["Πώς ελέγχουμε αν ένα σημείο χορδής, σε απόσταση d από το δεμένο άκρο, είναι δεσμός, κοιλία ή ενδιάμεσο;", "Διαιρούμε το d με το $\\dfrac{\\lambda}{4}$. Άρτιος ακέραιος: δεσμός. Περιττός ακέραιος: κοιλία. Μη ακέραιος: ενδιάμεσο σημείο."]
+];
+/* Ερωτήσεις: [εκφώνηση, σωστή, λάθος…] */
+const questions=[
+ ["Στάσιμο κύμα σχηματίζεται όταν συμβάλλουν δύο αρμονικά κύματα που διαδίδονται στο ίδιο ελαστικό μέσο και έχουν:", "ίδια συχνότητα, ίδιο πλάτος και αντίθετες κατευθύνσεις", "ίδια συχνότητα, ίδιο πλάτος και ίδια κατεύθυνση", "διαφορετικές συχνότητες, ίδιο πλάτος και αντίθετες κατευθύνσεις", "διαφορετικές συχνότητες, διαφορετικά πλάτη και ίδια κατεύθυνση"],
+ ["Στο $x = 0$ υπάρχει κοιλία, που τη στιγμή $t = 0$ περνά από τη θέση ισορροπίας με θετική ταχύτητα. Η εξίσωση του στάσιμου κύματος είναι:", "$y = 2A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$", "$y = 2A\\,\\text{ημ}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$", "$y = A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$", "$y = 2A\\,\\text{ημ}2\\pi\\left(\\dfrac{t}{T} - \\dfrac{x}{\\lambda}\\right)$"],
+ ["Αν ως αρχή των αποστάσεων ($x = 0$) διαλέξουμε έναν δεσμό, η εξίσωση του στάσιμου κύματος μπορεί να έχει τη μορφή:", "$y = 2A\\,\\text{ημ}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$", "$y = 2A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}\\dfrac{2\\pi t}{T}$", "$y = 2A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{συν}\\dfrac{2\\pi t}{T}$", "$y = A\\,\\text{ημ}2\\pi\\left(\\dfrac{t}{T} + \\dfrac{x}{\\lambda}\\right)$"],
+ ["Ένα στάσιμο κύμα σχηματίζεται από δύο τρέχοντα κύματα. Αυτό που διαδίδεται προς την αρνητική φορά του άξονα x έχει εξίσωση:", "$y = A\\,\\text{ημ}\\left(2\\pi ft + \\dfrac{2\\pi x}{\\lambda}\\right)$", "$y = A\\,\\text{ημ}\\left(2\\pi ft - \\dfrac{2\\pi x}{\\lambda}\\right)$", "$y = 2A\\,\\text{ημ}\\left(2\\pi ft + \\dfrac{2\\pi x}{\\lambda}\\right)$", "$y = A\\,\\text{συν}\\dfrac{2\\pi x}{\\lambda}\\,\\text{ημ}(2\\pi ft)$"],
+ ["Σωστό ή λάθος: «Κάθε ένα από τα δύο κύματα που συμβάλλουν έχει πλάτος ίσο με το πλάτος της κοιλίας του στάσιμου.»", "Λάθος", "Σωστό"],
+ ["Τη στιγμή $t_1$ όλα τα σημεία μιας χορδής με στάσιμο κύμα βρίσκονται στη μέγιστη απομάκρυνσή τους. Τη στιγμή $t_1 + \\dfrac{T}{4}$ η χορδή:", "είναι ευθεία", "έχει την ίδια μορφή με πριν", "έχει τη συμμετρική μορφή ως προς τον άξονα x", "έχει την ίδια μορφή, μετατοπισμένη κατά $\\dfrac{\\lambda}{4}$"],
+ ["Τη στιγμή $t_1$ όλα τα σημεία μιας χορδής με στάσιμο κύμα βρίσκονται στη μέγιστη απομάκρυνσή τους. Τη στιγμή $t_1 + \\dfrac{T}{2}$ η χορδή:", "έχει τη συμμετρική μορφή ως προς τον άξονα x", "έχει την ίδια μορφή με πριν", "είναι ευθεία", "έχει την ίδια μορφή με το μισό πλάτος"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 0{,}4\\,\\text{συν}\\dfrac{\\pi x}{3}\\,\\text{ημ}\\pi t$ (S.I.). Η απόσταση δύο διαδοχικών δεσμών είναι:", "3 m", "6 m", "1,5 m", "1 m"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 0{,}4\\,\\text{συν}\\dfrac{\\pi x}{3}\\,\\text{ημ}\\pi t$ (S.I.). Η περίοδος ταλάντωσης μιας κοιλίας είναι:", "2 s", "1 s", "4 s", "π s"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 20\\,\\text{συν}\\dfrac{\\pi x}{3}\\,\\text{ημ}20\\pi t$ (x, y σε cm, t σε s). Η ταχύτητα διάδοσης των κυμάτων που συμβάλλουν είναι:", "60 cm/s", "30 cm/s", "120 cm/s", "20 cm/s"],
+ ["Στο $x = 0$ υπάρχει κοιλία με εξίσωση ταλάντωσης $y = 10\\,\\text{ημ}8\\pi t$ (y σε cm, t σε s). Δύο διαδοχικές κοιλίες απέχουν 40 cm. Η εξίσωση του στάσιμου κύματος (x, y σε cm) είναι:", "$y = 10\\,\\text{συν}\\dfrac{\\pi x}{40}\\,\\text{ημ}8\\pi t$", "$y = 10\\,\\text{συν}\\dfrac{\\pi x}{20}\\,\\text{ημ}8\\pi t$", "$y = 20\\,\\text{συν}\\dfrac{\\pi x}{40}\\,\\text{ημ}8\\pi t$", "$y = 5\\,\\text{συν}\\dfrac{\\pi x}{40}\\,\\text{ημ}8\\pi t$"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 8\\,\\text{συν}(0{,}1\\pi x)\\,\\text{ημ}(10\\pi t)$ (x, y σε cm, t σε s). Τα κύματα που συμβάλλουν έχουν εξισώσεις:", "$y = 4\\,\\text{ημ}2\\pi\\left(5t \\mp \\dfrac{x}{20}\\right)$", "$y = 8\\,\\text{ημ}2\\pi\\left(5t \\mp \\dfrac{x}{20}\\right)$", "$y = 4\\,\\text{ημ}2\\pi\\left(5t \\mp \\dfrac{x}{10}\\right)$", "$y = 4\\,\\text{ημ}2\\pi\\left(10t \\mp \\dfrac{x}{20}\\right)$"],
+ ["Το πλάτος ταλάντωσης ενός σημείου του ελαστικού μέσου στο οποίο έχει σχηματιστεί στάσιμο κύμα:", "εξαρτάται από τη θέση του σημείου", "είναι ίδιο για όλα τα σημεία", "εξαρτάται από τον χρόνο", "δεν εξαρτάται από το πλάτος των κυμάτων που συμβάλλουν"],
+ ["Η απόσταση δύο διαδοχικών δεσμών ενός στάσιμου κύματος είναι:", "$\\dfrac{\\lambda}{2}$", "$\\dfrac{\\lambda}{4}$", "$\\lambda$", "$\\dfrac{\\lambda}{3}$"],
+ ["Η απόσταση ενός δεσμού από την αμέσως επόμενη κοιλία είναι:", "$\\dfrac{\\lambda}{4}$", "$\\dfrac{\\lambda}{2}$", "$\\lambda$", "$\\dfrac{\\lambda}{8}$"],
+ ["Στο $x = 0$ υπάρχει κοιλία. Οι δεσμοί του στάσιμου κύματος βρίσκονται στις θέσεις ($\\kappa$ ακέραιος):", "$x = (2\\kappa+1)\\dfrac{\\lambda}{4}$", "$x = \\kappa\\dfrac{\\lambda}{2}$", "$x = (2\\kappa+1)\\dfrac{\\lambda}{2}$", "$x = \\kappa\\dfrac{\\lambda}{4}$"],
+ ["Σωστό ή λάθος: «Όλα τα σημεία ανάμεσα σε δύο διαδοχικούς δεσμούς ταλαντώνονται με πλάτος 2A.»", "Λάθος", "Σωστό"],
+ ["Δύο σημεία μιας χορδής με στάσιμο κύμα βρίσκονται αριστερά και δεξιά από μια κοιλία, σε απόσταση $\\dfrac{\\lambda}{4}$ από αυτή. Τα δύο σημεία:", "μένουν συνεχώς ακίνητα", "ταλαντώνονται με πλάτος 2A", "ταλαντώνονται με πλάτος A και διαφορά φάσης π", "ταλαντώνονται με πλάτος A και διαφορά φάσης μηδέν"],
+ ["Δύο σημεία μιας χορδής με στάσιμο κύμα είναι κοιλίες και απέχουν $1{,}5\\lambda$. Το πλήθος των δεσμών ανάμεσά τους είναι:", "3", "2", "4", "1"],
+ ["Δύο κύματα πλάτους A και μήκους κύματος λ σχηματίζουν στάσιμο. Ένα σημείο ταλαντώνεται με πλάτος A. Η απόστασή του από τον πλησιέστερο δεσμό είναι:", "$\\dfrac{\\lambda}{12}$", "$\\dfrac{\\lambda}{6}$", "$\\dfrac{\\lambda}{8}$", "$\\dfrac{\\lambda}{24}$"],
+ ["Δύο κύματα πλάτους A και μήκους κύματος λ σχηματίζουν στάσιμο. Τα σημεία Κ και Λ απέχουν από τον ίδιο δεσμό $\\dfrac{\\lambda}{3}$ και $\\dfrac{\\lambda}{6}$ αντίστοιχα. Το πλάτος ταλάντωσής τους είναι:", "$A\\sqrt3$ και για τα δύο", "$A$ και για τα δύο", "$2A$ για το Κ και $A$ για το Λ", "$\\dfrac{A\\sqrt3}{2}$ και για τα δύο"],
+ ["Ο 3ος και ο 6ος δεσμός ενός στάσιμου κύματος απέχουν 1 m. Αν η ταχύτητα διάδοσης των κυμάτων είναι 100 m/s, η συχνότητά τους είναι:", "150 Hz", "75 Hz", "300 Hz", "100 Hz"],
+ ["Στάσιμο κύμα με $\\lambda = 6\\ \\text{cm}$ έχει κοιλία στο $x = 0$. Ο πέμπτος δεσμός του θετικού ημιάξονα βρίσκεται στη θέση:", "13,5 cm", "16,5 cm", "15 cm", "7,5 cm"],
+ ["Στάσιμο κύμα με $\\lambda = 6\\ \\text{cm}$ έχει κοιλία στο $x = 0$. Το πλήθος των δεσμών ανάμεσα στις θέσεις $x_1 = 3\\ \\text{cm}$ και $x_2 = 12\\ \\text{cm}$ είναι:", "3", "2", "4", "6"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 8\\,\\text{συν}(0{,}1\\pi x)\\,\\text{ημ}(10\\pi t)$ (x, y σε cm, t σε s). Το πλήθος των κοιλιών ανάμεσα στις θέσεις $x = -25\\ \\text{cm}$ και $x = +25\\ \\text{cm}$ είναι:", "5", "4", "6", "3"],
+ ["Στάσιμο κύμα με $\\lambda = 40\\ \\text{cm}$ έχει στο $x = 0$ κοιλία πλάτους 30 cm. Το σημείο στη θέση $x = 85\\ \\text{cm}$ ταλαντώνεται με πλάτος:", "$15\\sqrt2\\ \\text{cm}$", "15 cm", "30 cm", "0 cm"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 0{,}6\\,\\text{συν}(2\\pi x)\\,\\text{ημ}(20\\pi t)$ (S.I.) και το σημείο Κ βρίσκεται στα 0,15 m. Στο διάστημα $0 \\le x \\le 1\\ \\text{m}$, πόσα σημεία, μαζί με το Κ, έχουν το ίδιο πλάτος με το Κ;", "4", "2", "3", "8"],
+ ["Όλα τα σημεία ανάμεσα σε δύο διαδοχικούς δεσμούς ενός στάσιμου κύματος έχουν:", "ίδια φάση", "ίδιο πλάτος", "ίδια ενέργεια", "διαφορετική συχνότητα"],
+ ["Δύο σημεία μιας χορδής με στάσιμο κύμα βρίσκονται αριστερά και δεξιά από έναν δεσμό, σε απόσταση $\\dfrac{\\lambda}{3}$ από αυτόν. Η διαφορά φάσης τους είναι:", "π", "0", "$\\dfrac{\\pi}{3}$", "$\\dfrac{4\\pi}{3}$"],
+ ["Δύο σημεία μιας χορδής με στάσιμο κύμα βρίσκονται αριστερά και δεξιά από μια κοιλία, σε απόσταση $\\dfrac{\\lambda}{6}$ από αυτή. Η διαφορά φάσης τους είναι:", "0", "π", "$\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$"],
+ ["Η διαφορά φάσης δύο σημείων ενός στάσιμου κύματος που ταλαντώνονται μπορεί να είναι:", "μόνο 0 ή π", "οποιαδήποτε, ανάλογα με την απόστασή τους", "μόνο 0", "μόνο 0 ή $\\dfrac{\\pi}{2}$"],
+ ["Σωστό ή λάθος: «Δύο σημεία ενός στάσιμου κύματος που ταλαντώνονται με το ίδιο πλάτος έχουν πάντα και την ίδια φάση.»", "Λάθος", "Σωστό"],
+ ["Δύο διαδοχικές κοιλίες ενός στάσιμου κύματος ταλαντώνονται με διαφορά φάσης:", "π", "0", "$\\dfrac{\\pi}{2}$", "που εξαρτάται από το μήκος κύματος"],
+ ["Δύο σημεία μιας χορδής με στάσιμο κύμα δεν είναι δεσμοί και απέχουν $\\dfrac{5\\lambda}{2}$. Η διαφορά φάσης τους είναι:", "π", "0", "$\\dfrac{\\pi}{2}$", "0 ή π, ανάλογα με τη θέση τους"],
+ ["Δύο σημεία Κ και Λ βρίσκονται προς την ίδια πλευρά ενός δεσμού Δ, με $(ΔΚ) = 0{,}5\\ \\text{m}$ και $(ΔΛ) = 1{,}1\\ \\text{m}$. Έχουν ίδιο πλάτος και διαφορά φάσης π, και είναι τα πλησιέστερα μεταξύ τους σημεία με αυτές τις ιδιότητες. Το μήκος κύματος είναι:", "1,6 m", "0,8 m", "1,2 m", "3,2 m"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 0{,}6\\,\\text{συν}(2\\pi x)\\,\\text{ημ}(20\\pi t)$ (S.I.). Η διαφορά φάσης των σημείων $x_K = \\dfrac58\\ \\text{m}$ και $x_\\Lambda = \\dfrac78\\ \\text{m}$ είναι:", "π", "0", "$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{4}$"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 8\\,\\text{συν}\\dfrac{\\pi x}{6}\\,\\text{ημ}8\\pi t$ (x, y σε cm, t σε s). Η διαφορά φάσης των σημείων $x_1 = 2\\ \\text{cm}$ και $x_2 = 10\\ \\text{cm}$ είναι:", "0", "π", "$\\dfrac{4\\pi}{3}$", "$\\dfrac{\\pi}{2}$"],
+ ["Σωστό ή λάθος: «Το στάσιμο κύμα δεν μεταφέρει ενέργεια από το ένα σημείο του ελαστικού μέσου στο άλλο.»", "Σωστό", "Λάθος"],
+ ["Τα σημεία μιας χορδής με στάσιμο κύμα, εκτός από τους δεσμούς, περνούν από τη θέση ισορροπίας τους:", "όλα ταυτόχρονα", "πρώτα οι κοιλίες και μετά τα υπόλοιπα", "πρώτα όσα είναι κοντά στους δεσμούς", "διαδοχικά, κατά τη φορά διάδοσης"],
+ ["Τη στιγμή που όλα τα σημεία μιας χορδής με στάσιμο κύμα είναι στιγμιαία ακίνητα, η ενέργεια ταλάντωσης της χορδής είναι:", "όλη δυναμική", "όλη κινητική", "μισή δυναμική και μισή κινητική", "μηδέν"],
+ ["Όλα τα σημεία ενός στάσιμου κύματος που ταλαντώνονται έχουν:", "ίδια συχνότητα", "ίδιο πλάτος", "ίδια φάση", "ίδια ενέργεια"],
+ ["Δύο στάσιμα κύματα έχουν εξισώσεις $y_1 = 0{,}5\\,\\text{συν}4\\pi x\\,\\text{ημ}10\\pi t$ και $y_2 = 0{,}2\\,\\text{συν}2\\pi x\\,\\text{ημ}20\\pi t$ (S.I.). Η μέγιστη ταχύτητα ταλάντωσης μιας κοιλίας είναι μεγαλύτερη:", "στο πρώτο", "στο δεύτερο", "σε κανένα, είναι ίσες", "στο δεύτερο, γιατί εκεί είναι μεγαλύτερη η ταχύτητα διάδοσης"],
+ ["Δύο στοιχειώδη τμήματα χορδής με ίσες μάζες βρίσκονται το ένα σε κοιλία (πλάτος 2A) και το άλλο σε σημείο με πλάτος A. Ο λόγος των ενεργειών ταλάντωσής τους είναι:", "4", "2", "1", "$\\sqrt2$"],
+ ["Μια κοιλία στάσιμου κύματος έχει μέγιστη ταχύτητα 2 m/s και μέγιστη επιτάχυνση 5 m/s². Το πλάτος καθενός από τα κύματα που συμβάλλουν είναι:", "0,4 m", "0,8 m", "0,2 m", "2,5 m"],
+ ["Μια κοιλία στάσιμου κύματος ταλαντώνεται με πλάτος 0,05 m και συχνότητα 5 Hz. Όταν η απομάκρυνσή της είναι 0,03 m, το μέτρο της ταχύτητάς της είναι:", "0,4π m/s", "0,5π m/s", "0,3π m/s", "0,2π m/s"],
+ ["Στάσιμο κύμα έχει εξίσωση $y = 0{,}4\\,\\text{συν}(\\pi x)\\,\\text{ημ}(10\\pi t)$ (S.I.). Αν $\\pi^2 = 10$, η μέγιστη επιτάχυνση του σημείου $x = 1\\ \\text{m}$ έχει μέτρο:", "400 m/s²", "200 m/s²", "40 m/s²", "0 m/s²"],
+ ["Χορδή μήκους L έχει και τα δύο άκρα της δεμένα. Όλα τα στάσιμα κύματα που μπορούν να σχηματιστούν σε αυτή ικανοποιούν τη σχέση ($N = 1, 2, 3, \\dots$):", "$L = N\\dfrac{\\lambda}{2}$", "$L = (2N-1)\\dfrac{\\lambda}{4}$", "$L = N\\lambda$", "$L = N\\dfrac{\\lambda}{4}$"],
+ ["Χορδή μήκους L έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Όλα τα στάσιμα κύματα που μπορούν να σχηματιστούν σε αυτή ικανοποιούν τη σχέση ($N = 1, 2, 3, \\dots$):", "$L = (2N-1)\\dfrac{\\lambda}{4}$", "$L = N\\dfrac{\\lambda}{2}$", "$L = N\\dfrac{\\lambda}{4}$", "$L = (2N-1)\\dfrac{\\lambda}{2}$"],
+ ["Χορδή έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Σωστό ή λάθος: «Στάσιμο κύμα σχηματίζεται για όλα τα ακέραια πολλαπλάσια της μικρότερης επιτρεπτής συχνότητας.»", "Λάθος", "Σωστό"],
+ ["Σε χορδή με ένα άκρο δεμένο και ένα ελεύθερο συμβάλλουν κύματα με $\\lambda = 2\\ \\text{m}$. Το ελάχιστο μήκος της χορδής για να σχηματιστεί στάσιμο κύμα είναι:", "0,5 m", "1 m", "2 m", "0,25 m"],
+ ["Σκοινί έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Στα 500 Hz σχηματίζεται στάσιμο κύμα με 3 δεσμούς συνολικά. Στα 1100 Hz οι δεσμοί είναι:", "6", "7", "5", "11"],
+ ["Κύματα διαδίδονται σε ελαστικό μέσο με ταχύτητα 1000 m/s και η συχνότητά τους παίρνει τιμές από 1200 Hz έως 1800 Hz. Αν δύο δεσμοί του στάσιμου κύματος απέχουν 1 m, η συχνότητα είναι:", "1500 Hz", "1400 Hz", "1600 Hz", "1200 Hz"],
+ ["Χορδή μήκους 2 m έχει και τα δύο άκρα δεμένα. Σε αυτή σχηματίζεται στάσιμο κύμα με $\\lambda = 0{,}5\\ \\text{m}$. Το πλήθος των δεσμών, μαζί με τα άκρα, είναι:", "9", "8", "5", "7"],
+ ["Χορδή μήκους $\\dfrac78\\ \\text{m}$ έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Σε αυτή σχηματίζεται στάσιμο κύμα με $\\lambda = 0{,}5\\ \\text{m}$. Το πλήθος των κοιλιών είναι:", "4", "3", "5", "7"],
+ ["Χορδή μήκους 8,5 m έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Σε αυτή σχηματίζεται στάσιμο κύμα με $\\lambda = 2\\ \\text{m}$. Το συνολικό πλήθος των δεσμών είναι:", "9", "8", "7", "17"],
+ ["Χορδή έχει το ένα άκρο ελεύθερο ($x = 0$) και το άλλο δεμένο. Η συχνότητα των κυμάτων είναι 100 Hz. Ο 2ος δεσμός και η 5η κοιλία, μετρώντας από το ελεύθερο άκρο, απέχουν 1 m. Η ταχύτητα διάδοσης είναι:", "80 m/s", "100 m/s", "60 m/s", "20 m/s"],
+ ["Χορδή μήκους 3 m έχει και τα δύο άκρα δεμένα. Σε αυτή σχηματίζονται συνολικά 4 δεσμοί, μαζί με τα άκρα. Αν η ταχύτητα διάδοσης είναι 0,4 m/s, η συχνότητα είναι:", "0,2 Hz", "0,4 Hz", "0,1 Hz", "0,5 Hz"],
+ ["Χορδή μήκους 0,4 m έχει και τα δύο άκρα δεμένα. Κύμα συχνότητας 100 Hz και το ανακλώμενό του σχηματίζουν σε αυτή στάσιμο κύμα με 10 κοιλίες. Η ταχύτητα διάδοσης είναι:", "8 m/s", "4 m/s", "16 m/s", "40 m/s"],
+ ["Χορδή μήκους 1,2 m έχει και τα δύο άκρα δεμένα και τα κύματα διαδίδονται σε αυτή με 60 m/s. Οι τρεις πρώτες συχνότητες για τις οποίες σχηματίζεται στάσιμο κύμα είναι:", "25, 50 και 75 Hz", "25, 75 και 125 Hz", "50, 100 και 150 Hz", "12,5, 37,5 και 62,5 Hz"],
+ ["Χορδή μήκους 0,8 m έχει το ένα άκρο δεμένο και το άλλο ελεύθερο και τα κύματα διαδίδονται σε αυτή με 64 m/s. Η δεύτερη μικρότερη συχνότητα για την οποία σχηματίζεται στάσιμο κύμα είναι:", "60 Hz", "40 Hz", "80 Hz", "20 Hz"],
+ ["Χορδή μήκους 1,25 m έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Τα κύματα διαδίδονται σε αυτή με 10 m/s και έχει σχηματιστεί στάσιμο κύμα με 3 κοιλίες. Η αμέσως μεγαλύτερη επιτρεπτή συχνότητα είναι:", "14 Hz", "12 Hz", "10 Hz", "15 Hz"],
+ ["Σχοινί έχει το ένα άκρο δεμένο και το άλλο ελεύθερο. Σε αυτό σχηματίζονται συνολικά 5 κοιλίες, και κάθε κοιλία απέχει 0,1 m από τον πλησιέστερο δεσμό. Το μήκος του σχοινιού είναι:", "0,9 m", "1 m", "0,8 m", "0,5 m"],
+ ["Σε σχοινί με ελεύθερα και τα δύο άκρα σχηματίζεται στάσιμο κύμα με $\\lambda = 6\\ \\text{cm}$ και συνολικά 10 δεσμούς. Το μήκος του σχοινιού είναι:", "30 cm", "27 cm", "28,5 cm", "33 cm"]
+];
+
+/* ---------- Βοηθητικά ---------- */
+const $=x=>document.getElementById(x), txt=(id,x)=>{const e=$(id);if(e)e.textContent=x};
+const fmt=(x,d=1)=>Number.isFinite(x)?(Math.abs(x)<.5*10**-d?0:x).toLocaleString('el-GR',{maximumFractionDigits:d,useGrouping:false}).replace('-','−'):'—';
+/* τιμή ρυθμιστικού: όσα δεκαδικά χρειάζεται (έως 3) */
+function dec(v){for(let d=0;d<3;d++)if(Math.abs(v*10**d-Math.round(v*10**d))<1e-6)return d;return 3}
+/* ένδειξη: ακριβής τιμή αν έχει έως 3 δεκαδικά· αλλιώς ένα δεκαδικό (κάτω από το 1: δύο σημαντικά ψηφία) */
+function nice(x){const a=Math.abs(x);if(!Number.isFinite(x))return '—';if(a<1e-9)return '0';if(Math.abs(x*1000-Math.round(x*1000))<1e-6)return fmt(x,3);return a<1?fmt(+x.toPrecision(2),5):fmt(x,1)}
+const C={bg:'#0b1628',muted:'#a8bad1',grid:'#233c55',frame:'#45607e',text:'#f3f7ff',w1:'#ffd477',w2:'#ffa24d',sum:'#62e4d3',node:'#ff6b6b',anti:'#c4b5fd',
+  K:'#6fa8ff',L:'#ff9ecf',kin:'#6ee7b7',pot:'#ffc46b',ghost:'#94a3b8',reg:'#13304a',body:'#2b405b'};
+const f1=x=>x.toFixed(1);
+/* ετικέτα με περίγραμμα στο χρώμα του φόντου, ώστε να διαβάζεται πάνω από γραμμές */
+const halo=(...a)=>label(...a).replace('<text ',`<text stroke="${C.bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke" `);
+const line=(x,y,X,Y,c=C.muted,w=2,ex='')=>`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(X)}" y2="${f1(Y)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const label=(x,y,t,c=C.muted,sz=15,an='middle',wt=650)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c}" font-size="${sz}" font-weight="${wt}" text-anchor="${an}" dominant-baseline="middle">${t}</text>`;
+function arrow(x,y,X,Y,c,w=3){const L=Math.hypot(X-x,Y-y);if(L<2)return '';const a=Math.atan2(Y-y,X-x),h=Math.min(12,L*.55),bx=X-h*Math.cos(a),by=Y-h*Math.sin(a),q=h*.45;
+  return line(x,y,bx,by,c,w)+`<polygon points="${f1(X)},${f1(Y)} ${f1(bx-q*Math.sin(a))},${f1(by+q*Math.cos(a))} ${f1(bx+q*Math.sin(a))},${f1(by-q*Math.cos(a))}" fill="${c}"/>`}
+const circ=(cx,cy,r,fill,stroke,w=2,ex='')=>`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${ex}/>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" fill="${fill}" ${ex}/>`;
+const poly=(pts,c,w=2.6,ex='')=>pts.length>1?`<polyline points="${pts.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`:'';
+/* μήκος ως διάσταση στο σχήμα */
+const dimH=(x,X,y,t,c=C.muted)=>arrow((x+X)/2,y,x,y,c,1.5)+arrow((x+X)/2,y,X,y,c,1.5)+label((x+X)/2,y+15,t,c,14);
+const curve=(f,a,b,n,X,Y)=>{const o=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;o.push([X(x),Y(f(x))])}return o};
+
+/* ---------- Παράμετροι ---------- */
+const U=()=>p.u==='m'?'m':'cm';
+const uq=(cm,m)=>p.u==='m'?m:cm;
+function defOf(k){const u=U();return {
+  A:[`Πλάτος A κάθε κύματος (${u})`,...uq([.5,20,.1],[.01,.5,.01])],
+  l:[`Μήκος κύματος λ (${u})`,...uq([2,60,.1],[.1,4,.01])],
+  f:mode==='l'?['Συχνότητα f (Hz)',...fRange()]:['Συχνότητα f (Hz)',1,60,1],
+  D:['Απόσταση των πηγών ΚΛ (cm)',8,80,1],
+  xm:[`Εύρος του άξονα x (${u})`,...uq([6,90,1],[.2,5,.01])],
+  xK:[`Θέση του Κ (${u})`,0,p.xm,uq(.1,.01)], xL:[`Θέση του Λ (${u})`,0,p.xm,uq(.1,.01)],
+  L:[`Μήκος χορδής L (${u})`,...uq([6,60,.5],[.2,3,.01])],
+  v:[`Ταχύτητα διάδοσης υ (${u}/s)`,...uq([10,200,1],[1,500,1])],
+  xs:[`Θέση του Σ από το αριστερό άκρο (${u})`,0,p.L,uq(.1,.01)]}[k]}
+const initial={
+  c:{u:'cm',A:2,l:4,f:2,D:16,st:'build',s1:1,s2:1,s:1,t0:0,sn:0},
+  k:{u:'cm',A:4,l:12,f:4,xm:36,xK:2,xL:4,or:'K',two:'2',mk:1,num:0,eq:0,lnA:0,lock:0,t0:.0625,sn:0},
+  l:{u:'m',ends:'dd',L:1.2,v:60,f:75,xs:.6,mk:1,t0:0,sn:0}
+};
+const PRE_M={u:'m',A:.3,l:1,f:10,xm:2.5,xK:.15,xL:.35,t0:.025}, PRE_LCM={u:'cm',ends:'ee',L:30,v:60,f:10,xs:15};
+let mode='c',p={},view={},sim={t:0,stops:[]},playing=false,hide=false,last=0,drag=null,dragV=null,snaps=[];
+const keys=()=>mode==='c'?['A','l','f','D']:mode==='k'?['A','l','f','xm','xK',...(p.two==='2'?['xL']:[])]:['L','v','f','xs'];
+/* επιλογές με κουμπιά: [κλειδί, τίτλος, [[τιμή, κείμενο]…]] */
+const OPTS={
+  c:[['st','Αρχή του χρόνου',[['build','Τα κύματα συναντιούνται στο Ο'],['full','Έχει ήδη σχηματιστεί']]]],
+  k:[['or','Αρχή x = 0',[['K','σε κοιλία'],['D','σε δεσμό']]],['two','Σημεία που παρακολουθούμε',[['1','μόνο το Κ'],['2','Κ και Λ']]],['u','Μονάδα μήκους',[['cm','cm'],['m','m']]]],
+  l:[['ends','Άκρα της χορδής',[['dd','Δεμένα και τα δύο'],['de','Ένα ελεύθερο'],['ee','Ελεύθερα και τα δύο']]],['u','Μονάδα μήκους',[['m','m'],['cm','cm']]]]
+};
+/* διακόπτες (αναμμένο/σβηστό) */
+const TOG={c:[['s1','y₁ (προς τα δεξιά)'],['s2','y₂ (προς τα αριστερά)'],['s','Άθροισμα y₁ + y₂']],
+  k:[['mk','Δεσμοί και κοιλίες'],['num','Αρίθμηση δεσμών'],['eq','Ίδιο πλάτος με το Κ'],['lnA','Γραμμή στο πλάτος A'],['lock','Κλειδωμένη απόσταση ΚΛ']],
+  l:[['mk','Δεσμοί και κοιλίες']]};
+const GOPTS={c:[['y0','y(t) στο x = 0'],['yq','y(t) στο x = λ/4']],k:[['yt','Απομάκρυνση y(t) των σημείων'],['ph','Φάση φ των σημείων και θέση x'],['am','Πλάτος A′ και θέση x'],['en','Ενέργεια του Κ: K(t) και U(t)']],l:[['fn','Επιτρεπτές συχνότητες'],['am','Πλάτος A′ και θέση x']]};
+
+/* ---------- Φυσική ---------- */
+const TAU=2*Math.PI, z0=x=>Math.abs(x)<1e-9?0:x;
+const T=()=>1/freq();
+const omt=()=>TAU*freq()*sim.t;
+const sinT=()=>z0(Math.sin(omt()));
+/* χωρικός παράγοντας του στάσιμου: κοιλία στο x = 0 → συν, δεσμός στο x = 0 → ημ */
+const sh=x=>z0(p.or==='D'?Math.sin(TAU*x/p.l):Math.cos(TAU*x/p.l));
+const amp=x=>2*p.A*Math.abs(sh(x));
+/* θέσεις δεσμών (n) ή κοιλιών (a) στο [a,b] */
+function spots(kind,a,b,l=p.l,node0=p.or==='D',open=false){const o=[],off=(kind==='n')===node0?0:l/4,e=l*1e-7;for(let k=Math.ceil((a-off)/(l/2)-1e-6);;k++){const x=off+k*l/2;if(x>b+e)break;if(open?(x>a+e&&x<b-e):x>=a-e)o.push(+x.toFixed(9))}return o}
+/* θέσεις με το ίδιο πλάτος με τη θέση x */
+function same(x,xm){const h=p.l/2,r=((x%h)+h)%h,o=new Set();for(let k=0;k*h<=xm+h;k++)for(const q of [k*h+r,k*h-r])if(q>-1e-7*h&&q<xm*(1+1e-7))o.add(+Math.max(0,q).toFixed(6));return [...o].sort((a,b)=>a-b)}
+/* χορδή ορισμένου μήκους */
+const f1L=()=>p.ends==='de'?p.v/(4*p.L):p.v/(2*p.L);
+function fRange(){const g=f1L(),m=Math.max(g*12,p.f),st=g<3?.1:g<8?.5:1;return [st,Math.ceil(m/10)*10,st]}
+const allowedN=n=>n>=1&&(p.ends!=='de'||n%2===1);
+/* η πλησιέστερη επιτρεπτή, αν απέχει λιγότερο από μισό βήμα του ρυθμιστικού */
+function stand(){const g=f1L(),n=Math.round(p.f/g),ok=allowedN(n)&&Math.abs(p.f-n*g)<=Math.min(.02*g,fRange()[2]*.51)+1e-9;
+  const f=ok?n*g:p.f,l=p.v/f,nodes=p.ends==='dd'?n+1:p.ends==='ee'?n:(n+1)/2,anti=p.ends==='dd'?n:p.ends==='ee'?n+1:(n+1)/2;return {ok,n,f,l,nodes,anti,g}}
+const freq=()=>mode==='l'?stand().f:p.f;
+const shL=(x,S=stand())=>z0(p.ends==='dd'?Math.sin(TAU*x/S.l):Math.cos(TAU*x/S.l));
+function stepAllowed(d){const g=f1L();let n=d>0?Math.floor(p.f/g+1e-4)+1:Math.ceil(p.f/g-1e-4)-1;while(n>=1&&!allowedN(n))n+=d;if(n<1)return null;return n*g}
+function role(S=stand()){const q=(p.ends==='dd'?0:1)+p.xs/(S.l/4),r=Math.round(q);return Math.abs(q-r)>2e-3?'ενδιάμεσο':r%2===0?'δεσμός':'κοιλία'}
+const spd=v=>p.u==='m'?nice(v)+' m/s':v>=1000?nice(v/100)+' m/s':nice(v)+' cm/s';
+const mps=v=>nice(p.u==='m'?v:v/100)+' m/s';
+const len=x=>nice(x)+' '+U();
+const secs=t=>Math.abs(t*1e4-Math.round(t*1e4))<1e-6?fmt(t,4)+' s':fmt(t,Math.max(1,Math.min(4,Math.ceil(-Math.log10(T()))+2)))+' s';
+
+/* ---------- Ρυθμός χρόνου: μένει ίδιος όταν αλλάζει η συχνότητα, ώστε να φαίνεται η διαφορά ---------- */
+function setTs(){const s=T()/(view.ts||1e9);if(!view.ts||s<.9||s>9)view.ts=T()/4}
+function pace(){const n=1/view.ts;if(n<1.3)return 'πραγματικός χρόνος';const e=10**Math.floor(Math.log10(n)),m=n/e;return 'χρόνος ÷ '+fmt((m<1.5?1:m<3.5?2:m<7.5?5:10)*e,0)}
+
+/* ---------- Κοινά στοιχεία σκηνής ---------- */
+const nodeMk=(x,y)=>circ(x,y,5.5,C.node,C.bg,1.5);
+const antiMk=(x,y)=>`<polygon points="${f1(x)},${f1(y-6.5)} ${f1(x+6)},${f1(y)} ${f1(x)},${f1(y+6.5)} ${f1(x-6)},${f1(y)}" fill="${C.anti}" stroke="${C.bg}" stroke-width="1.2"/>`;
+const legend=(x,y)=>nodeMk(x,y)+label(x+11,y+1,'δεσμός',C.node,13,'start')+antiMk(x+76,y)+label(x+87,y+1,'κοιλία',C.anti,13,'start');
+const niceStep=r=>{const t=r/5,e=10**Math.floor(Math.log10(t)),m=t/e;return (m<1.5?1:m<3?2:m<7?5:10)*e};
+function xAxis(X,a,b,y,u,yl){const st=niceStep(b-a);let s=line(X(a)-8,y,X(b)+16,y,C.frame,1.4);for(let x=Math.ceil(a/st-1e-9)*st;x<=b+st*1e-6;x+=st)s+=line(X(x),yl-4,X(x),yl+3,C.muted,1.2)+label(X(x),yl+14,fmt(Math.abs(x)<st*1e-6?0:x,3),C.muted,12);
+  return s+line(X(a),yl,X(b)+14,yl,C.muted,1.2)+label(X(b)+22,yl,'x',C.muted,14,'start')+label(X(b)+13,yl+15,'('+u+')',C.muted,11,'start')}
+const time=()=>label(14,16,'t = '+secs(sim.t)+(omt()>0?' = '+fmt(sim.t/T(),2)+' T':''),C.text,15,'start',700)+label(626,16,pace(),C.muted,12,'end');
+const ghosts=(f)=>snaps.map((t,i)=>poly(f(t),C.ghost,1.8,'stroke-dasharray="6 5"')).join('');
+
+/* ==========================================================================
+   Διάταξη 1 — Δημιουργία στάσιμου
+   ========================================================================== */
+const front=()=>p.st==='full'?Infinity:p.l*p.f*sim.t;          // πόσο πέρα από το Ο έχει φτάσει κάθε κύμα
+const y1At=(x,t)=>p.A*Math.sin(TAU*(p.f*t-x/p.l)), y2At=(x,t)=>p.A*Math.sin(TAU*(p.f*t+x/p.l));
+function geoC(){const H=p.D/2,k=540/p.D;return {H,k,X:x=>320+x*k,ky:view.kA}}
+function sceneC(){
+  const g=geoC(),{H,X}=g,fr=Math.min(H,front()),ka=g.ky,Yt=112,Yb=308,N=260;let s='';
+  // περιοχή όπου συνυπάρχουν τα δύο κύματα
+  if(fr>0)s+=rect(X(-fr),38,X(fr)-X(-fr),372,C.reg,'rx="4" opacity=".85"');
+  if(!hide&&fr>0&&fr<H)s+=line(X(-fr),38,X(-fr),410,C.sum,1.3,'stroke-dasharray="5 5"')+line(X(fr),38,X(fr),410,C.sum,1.3,'stroke-dasharray="5 5"');
+  s+=time()+label(14,44,'Τα δύο κύματα',C.muted,14,'start')+label(14,214,p.s?'Η χορδή: y = y₁ + y₂':'Η χορδή',C.muted,14,'start');
+  s+=line(X(-H)-8,Yt,X(H)+8,Yt,C.frame,1.3);
+  const cut=(f,a,b,Y,c,w,ex)=>b-a>1e-9?poly(curve(x=>f(x,sim.t),a,b,N,X,v=>Y-v*ka),c,w,ex):'';
+  if(p.s1)s+=cut(y1At,-H,Math.min(H,front()),Yt,C.w1,2.6)+label(X(-H)+8,Yt+68,'y₁',C.w1,16,'start',750)+arrow(X(-H)+32,Yt+68,X(-H)+72,Yt+68,C.w1,2.4);
+  if(p.s2)s+=cut(y2At,-Math.min(H,front()),H,Yt,C.w2,2.6,'stroke-dasharray="9 4"')+label(X(H)-8,Yt+68,'y₂',C.w2,16,'end',750)+arrow(X(H)-32,Yt+68,X(H)-72,Yt+68,C.w2,2.4);
+  if(p.s){
+    s+=xAxis(X,-H,H,Yb,'cm',418);
+    s+=ghosts(t=>curve(x=>y1At(x,t)+y2At(x,t),-fr,fr,N,X,v=>Yb-v*ka));
+    if(fr<H)s+=cut(y1At,-H,-fr,Yb,C.w1,2.2)+cut(y2At,fr,H,Yb,C.w2,2.2,'stroke-dasharray="9 4"');
+    if(fr>0){s+=cut((x,t)=>y1At(x,t)+y2At(x,t),-fr,fr,Yb,C.sum,4);
+      if(!hide){for(const x of spots('n',-fr,fr,p.l,false))s+=nodeMk(X(x),Yb);for(const x of spots('a',-fr,fr,p.l,false))s+=antiMk(X(x),Yb-2*p.A*sinT()*Math.cos(TAU*x/p.l)*ka);s+=legend(400,446)}}
+    s+=circ(X(0),418,3,C.text,C.text,1)+label(X(-H),446,'Κ',C.text,15)+label(X(H),446,'Λ',C.text,15)+label(X(0),446,'Ο',C.text,15);
+  }else s+=label(320,Yb,'Πρόβλεψε το άθροισμα και μετά άναψε «Άθροισμα y₁ + y₂»',C.muted,15);
+  return s}
+function metricsC(){const fr=front(),H=p.D/2;return [['Πλάτος κοιλίας 2A',len(2*p.A)],['Ταχύτητα διάδοσης υ = λf',spd(p.l*p.f)],['Περίοδος T',nice(T())+' s'],
+  ['Στάσιμο έχει σχηματιστεί',fr<=0?'πουθενά ακόμη':fr>=H?'σε όλο το ΚΛ':'από −'+nice(fr)+' έως +'+nice(fr)+' cm']]}
+
+/* ==========================================================================
+   Διάταξη 2 — Κίνηση των σημείων
+   ========================================================================== */
+const XK0=44,XKW=540,YK=150;
+const XX=x=>XK0+x/p.xm*XKW;
+function between(){const a=Math.min(p.xK,p.xL),b=Math.max(p.xK,p.xL);return spots('n',a,b,p.l,p.or==='D',true).length}
+/* διαφορά φάσης: null αν κάποιο σημείο είναι δεσμός */
+function dphi(){const a=sh(p.xK),b=sh(p.xL);if(!a||!b)return null;return a*b>0?0:1}
+function ptLabel(x,y,t,c,dx=0){return circ(x,y,7.5,c,C.bg,2)+halo(x+dx,y>YK+4?y+21:y-19,t,c,17,'middle',800)}
+function sceneK(){
+  const ka=view.kA,st=sinT(),Y=v=>YK-v*ka,n=300;let s=time();
+  const env=sg=>poly(curve(x=>sg*amp(x),0,p.xm,n,XX,Y),C.frame,1.6,'stroke-dasharray="4 5"');
+  s+=xAxis(XX,0,p.xm,YK,U(),266);
+  s+=env(1)+env(-1);
+  if(p.lnA)s+=line(XX(0),Y(p.A),XX(p.xm),Y(p.A),C.w1,1.6,'stroke-dasharray="8 5"')+line(XX(0),Y(-p.A),XX(p.xm),Y(-p.A),C.w1,1.6,'stroke-dasharray="8 5"')+label(XX(p.xm)+8,Y(p.A),'A',C.w1,15,'start',750);
+  s+=ghosts(t=>curve(x=>2*p.A*sh(x)*Math.sin(TAU*p.f*t),0,p.xm,n,XX,Y));
+  s+=poly(curve(x=>2*p.A*sh(x)*st,0,p.xm,n,XX,Y),C.sum,4);
+  if(p.mk){spots('n',0,p.xm).forEach((x,i)=>{s+=nodeMk(XX(x),YK);if(p.num)s+=halo(XX(x),YK+20,i+1+'ος',C.node,13,'middle',750)});for(const x of spots('a',0,p.xm))s+=antiMk(XX(x),Y(2*p.A*sh(x)*st))}
+  if(p.eq&&!hide){const a=amp(p.xK);s+=line(XX(0),Y(a),XX(p.xm),Y(a),C.K,1.3,'stroke-dasharray="3 5"')+line(XX(0),Y(-a),XX(p.xm),Y(-a),C.K,1.3,'stroke-dasharray="3 5"');
+    for(const x of same(p.xK,p.xm))s+=line(XX(x),Y(a),XX(x),Y(-a),C.K,1.3)+circ(XX(x),Y(2*p.A*sh(x)*st),6,'none',C.K,2.6)}
+  // τα σημεία και η κατακόρυφη διαδρομή τους
+  const two=p.two==='2',xk=XX(p.xK),xl=XX(p.xL),close=two&&Math.abs(xk-xl)<24,pt=(x,X,t,c,dx)=>{const a=amp(x);return line(X,Y(a),X,Y(-a),c,2)+ptLabel(X,Y(2*p.A*sh(x)*st),t,c,dx)};
+  if(two)s+=pt(p.xL,xl,'Λ',C.L,close?(xl>=xk?13:-13):0);
+  s+=pt(p.xK,xk,'Κ',C.K,close?(xk>xl?13:-13):0);
+  if(p.mk)s+=legend(430,40);
+  // κάτω: y(t) των σημείων και ενέργειες
+  const B=[44,440,290,318],per=T(),n2=2,t0=Math.floor(sim.t/per/n2+1e-9)*n2*per,tx=t=>B[0]+(t-t0)/(n2*per)*(B[2]-B[0]),ym=(B[1]+B[3])/2,k2=54/(2*p.A);
+  s+=line(B[0],ym,B[2]+8,ym,C.frame,1.3)+line(B[0],B[1],B[0],B[3]-4,C.frame,1.3)+label(B[0]+6,B[3]-12,'y(t)',C.muted,13,'start')+label(B[2]+12,ym,'t',C.muted,13,'start');
+  for(let i=1;i<=n2*2;i++)s+=line(tx(t0+i*per/2),ym-3,tx(t0+i*per/2),ym+3,C.muted,1.2);
+
+  const tr=(x,c,w,ex)=>poly(curve(t=>2*p.A*sh(x)*Math.sin(TAU*p.f*t),t0,t0+n2*per,120,tx,v=>ym-v*k2),c,w,ex);
+  if(!hide){if(two)s+=tr(p.xL,C.L,2.4,'stroke-dasharray="8 4"');s+=tr(p.xK,C.K,2.6)+line(tx(sim.t),B[3],tx(sim.t),B[1],C.muted,1.2)+circ(tx(sim.t),ym-2*p.A*sh(p.xK)*st*k2,4.5,C.K,C.bg,1);if(two)s+=circ(tx(sim.t),ym-2*p.A*sh(p.xL)*st*k2,4.5,C.L,C.bg,1)}
+  s+=halo(tx(t0+per),ym+13,'T',C.muted,12)+halo(tx(t0+2*per)-4,ym+13,'2T',C.muted,12);
+  // ράβδοι ενέργειας (κλίμακα: κοιλία = πλήρης ράβδος)
+  const H=100,yb=420,bar=(x,X,t,c)=>{const e=(amp(x)/(2*p.A))**2,u=e*st*st,k=e-u;return line(X-6,yb,X+66,yb,C.frame,1.3)+rect(X,yb-H*k,26,H*k,C.kin)+rect(X+34,yb-H*u,26,H*u,C.pot)+line(X-6,yb-H*e,X+66,yb-H*e,c,1.6,'stroke-dasharray="4 3"')+label(X+13,yb+12,'K',C.kin,13)+label(X+47,yb+12,'U',C.pot,13)+label(X+30,yb+28,t,c,14,'middle',750)};
+  if(!hide)s+=label(330,300,'Ενέργεια (ίσες στοιχειώδεις μάζες)',C.muted,12,'start')+bar(p.xK,344,'του Κ',C.K)+(two?bar(p.xL,452,'του Λ',C.L):'');
+  else s+=label(320,452,'Αποτελέσματα κρυμμένα',C.muted,13);
+  return s}
+function metricsK(){const w=TAU*p.f,two=p.two==='2',o=[['Πλάτος κοιλίας 2A',len(2*p.A)],['Ταχύτητα διάδοσης υ = λf',spd(p.l*p.f)],['Περίοδος T',nice(1/p.f)+' s'],['Πλάτος του Κ',len(amp(p.xK))],['Μέγιστη ταχύτητα του Κ',mps(w*amp(p.xK))]];
+  if(two){const d=dphi(),b=amp(p.xL),a=amp(p.xK);o.push(['Πλάτος του Λ',len(b)],['Μέγιστη ταχύτητα του Λ',mps(w*b)],['Δεσμοί ανάμεσα στα Κ και Λ',p.mk?String(between()):'κρυμμένοι'],['Διαφορά φάσης Κ, Λ',d===null?'— (δεσμός)':d?'π rad':'0'],['Λόγος ενεργειών Κ : Λ',b?nice((a/b)**2):a?'το Λ έχει 0':'—'])}
+  if(p.eq)o.push(['Σημεία με το πλάτος του Κ',String(same(p.xK,p.xm).length)]);return o}
+
+/* ==========================================================================
+   Διάταξη 3 — Χορδή ορισμένου μήκους
+   ========================================================================== */
+const XL0=80,XLW=480,YL=138,AL=70;
+const XS=x=>XL0+x/p.L*XLW;
+function endMark(x,fixed,left){if(fixed){let s=rect(left?x-14:x,YL-52,14,104,C.body,`stroke="${C.muted}" stroke-width="1.5"`);for(let i=0;i<6;i++)s+=line(left?x-14:x+14,YL-44+i*17,left?x-22:x+22,YL-34+i*17,C.muted,1.3);return s}
+  return line(x,YL-AL-12,x,YL+AL+12,C.muted,2.5)}
+function sceneL(){
+  const S=stand(),st=sinT(),Y=v=>YL-v*AL;let s=S.ok?time():label(14,16,'f = '+nice(p.f)+' Hz',C.text,15,'start',700);
+  const lf=p.ends==='dd',rf=p.ends!=='ee';
+  s+=endMark(XS(0),lf,true)+endMark(XS(p.L),rf,false)+(lf?label(XS(0)-28,YL-66,'δεμένο',C.muted,13,'start'):label(XS(0)-8,YL,'ελεύθερο',C.muted,13,'end'))+(rf?label(XS(p.L)+28,YL-66,'δεμένο',C.muted,13,'end'):label(XS(p.L)+8,YL,'ελεύθερο',C.muted,13,'start'));
+  s+=line(XS(0),YL,XS(p.L),YL,C.frame,1.3);
+  if(S.ok){
+    for(const sg of [1,-1])s+=poly(curve(x=>sg*Math.abs(shL(x,S)),0,p.L,400,XS,Y),C.frame,1.6,'stroke-dasharray="4 5"');
+    s+=ghosts(t=>curve(x=>shL(x,S)*Math.sin(TAU*S.f*t),0,p.L,400,XS,Y));
+    s+=poly(curve(x=>shL(x,S)*st,0,p.L,400,XS,Y),C.sum,4);
+    if(!lf)s+=circ(XS(0),Y(shL(0,S)*st),7,'none',C.muted,2.5);if(!rf)s+=circ(XS(p.L),Y(shL(p.L,S)*st),7,'none',C.muted,2.5);
+    if(p.mk&&!hide){for(const x of spots('n',0,p.L,S.l,lf))s+=nodeMk(XS(x),YL);for(const x of spots('a',0,p.L,S.l,lf))s+=antiMk(XS(x),Y(shL(x,S)*st))}
+    const xs=XS(p.xs),ys=Y(shL(p.xs,S)*st);s+=line(xs,Y(Math.abs(shL(p.xs,S))),xs,Y(-Math.abs(shL(p.xs,S))),C.K,2)+ptLabel(xs,ys,'Σ',C.K);
+  }else{s+=line(XS(0),YL,XS(p.L),YL,C.ghost,3,'stroke-dasharray="9 7"')+label(320,YL-34,'Με αυτή τη συχνότητα δεν σχηματίζεται στάσιμο κύμα',C.node,16,'middle',750)+circ(XS(p.xs),YL,7.5,C.K,C.bg,2)+label(XS(p.xs),YL+22,'Σ',C.K,17,'middle',800)}
+  // το μήκος σε μισά ή τέταρτα μήκους κύματος
+  const q=p.ends==='de'?S.l/4:S.l/2,un=p.ends==='de'?'λ/4':'λ/2',cnt=p.L/q,y=252;
+  if(!hide){const w=q/p.L*XLW;for(let i=0;i<cnt-1e-6;i++){const a=XS(0)+i*w,b=Math.min(XS(p.L),a+w),full=i+1<=cnt+1e-6;s+=rect(a+1,y-8,b-a-2,16,full?C.reg:C.node,`stroke="${full?C.sum:C.node}" stroke-width="1.4" rx="3" ${full?'':'opacity=".55"'}`);if(w>34&&full)s+=label((a+b)/2,y+1,un,C.sum,12)}
+    s+=label(320,y+24,'L = '+len(p.L)+' = '+nice(cnt)+' · '+un+(S.ok?'':p.ends==='de'&&Math.abs(cnt-Math.round(cnt))<2e-3?'  (χρειάζεται περιττό πλήθος)':'  (δεν είναι ακέραιο πλήθος)'),S.ok?C.text:C.node,15,'middle',700)}
+  else s+=dimH(XS(0),XS(p.L),y,'L = '+len(p.L));
+  // κλίμακα συχνοτήτων
+  const F=Math.max(S.g*7.6,p.f*1.12),xF=f=>60+f/F*520,yf=368;s+=label(14,302,'Επιτρεπτές συχνότητες',C.muted,14,'start')+line(60,yf,596,yf,C.muted,1.6)+label(604,yf,'f',C.muted,14,'start')+label(60,yf+17,'0',C.muted,12);
+  if(!hide){const gap=(p.ends==='de'?2:1)*S.g/F*520,ev=Math.max(1,Math.ceil(50/gap));let j=0;for(let n=1;n*S.g<F*1.001;n++)if(allowedN(n)){const x=xF(n*S.g),on=S.ok&&n===S.n;s+=line(x,yf-13,x,yf+7,on?C.sum:C.anti,on?5:2.6);if(j%ev===0||on)s+=label(x,yf+20,nice(n*S.g),on?C.sum:C.muted,12)+(gap*ev>=50?label(x,yf+36,n===1?'f₁':n+'f₁',on?C.sum:C.anti,12):'');j++}}
+  const xf=xF(p.f);s+=`<polygon points="${f1(xf)},${yf-16} ${f1(xf-8)},${yf-31} ${f1(xf+8)},${yf-31}" fill="${S.ok?C.sum:C.node}"/>`+label(Math.max(70,Math.min(570,xf)),yf-42,nice(p.f)+' Hz',S.ok?C.sum:C.node,14,'middle',750);
+  s+=(p.mk&&S.ok&&!hide?legend(250,442):'');return s}
+function metricsL(){const S=stand(),o=[['Μικρότερη επιτρεπτή f₁',nice(S.g)+' Hz'],['Μήκος κύματος λ = υ/f',len(S.l)]];
+  if(!S.ok)return [...o,['Στάσιμο κύμα','δεν σχηματίζεται'],['Επόμενη επιτρεπτή',nice(stepAllowed(1))+' Hz']];
+  return [...o,['Δεσμοί',String(S.nodes)],['Κοιλίες',String(S.anti)],['Συχνότητα',S.n===1?'f₁':S.n+'f₁'],['Το Σ είναι',role(S)],['Πλάτος του Σ',nice(+(2*Math.abs(shL(p.xs,S))).toFixed(6))+' · A']]}
+
+/* ---------- Γραφικές παραστάσεις ---------- */
+function axes(X0,Y0,X1,Y1,xm,ymin,ymax,xl,yl,fx=x=>fmt(x,3),fy=x=>fmt(x,3),x0=0,ys=null){let s='';const X=x=>X0+(X1-X0)*(x-x0)/(xm-x0),Y=y=>Y0-(Y0-Y1)*(y-ymin)/(ymax-ymin),z=Y(Math.max(ymin,Math.min(ymax,0)));
+  const xs=niceStep(xm-x0);ys=ys||niceStep(ymax-ymin);for(let x=Math.ceil(x0/xs-1e-9)*xs;x<xm-xs*.01;x+=xs)s+=(x>x0?line(X(x),Y0,X(x),Y1,C.grid,1):'')+label(X(x),Y0+12,fx(Math.abs(x)<xs*1e-6?0:x),C.muted,11);
+  for(let y=Math.ceil(ymin/ys-1e-9)*ys;y<=ymax+ys*1e-6;y+=ys)s+=line(X0,Y(y),X1,Y(y),C.grid,1)+label(X0-6,Y(y),fy(Math.abs(y)<ys*1e-6?0:y),C.muted,11,'end');
+  s+=line(X0,z,X1,z,C.frame,1.6)+line(X0,Y0,X0,Y1,C.frame,1.6)+label(X1,Y0+28,xl,C.muted,13,'end')+label(X0+6,Y1-10,yl,C.muted,13,'start');return {s,X,Y}}
+function graph(){
+  const g=$('graph');if(!g)return;const key=$('gx').value,B=[60,226,462,26];let s='';
+  if(hide){g.innerHTML=label(240,130,'Αποτελέσματα κρυμμένα',C.muted,16);return}
+  const per=T(),tw=2*per,t0=Math.floor(sim.t/tw+1e-9)*tw,ms=per<.05,tf=x=>fmt(ms?x*1000:x,3),tl=ms?'t (ms)':'t (s)',u=U();
+  if(mode==='c'){const x=key==='yq'?p.l/4:0,m=2*p.A*1.1,ar=p.st==='full'?-1:x/(p.l*p.f),A=axes(...B,t0+tw,-m,m,tl,'y (cm) στο x = '+(x?'λ/4 = '+nice(x)+' cm':'0'),tf,undefined,t0),n=200;
+    const a1=t=>t>=ar?y1At(x,t):0,a2=y2At;s=A.s;
+    if(p.s1)s+=poly(curve(t=>a1(t),t0,t0+tw,n,A.X,A.Y),C.w1,2);if(p.s2)s+=poly(curve(t=>a2(x,t),t0,t0+tw,n,A.X,A.Y),C.w2,2,'stroke-dasharray="8 4"');
+    if(p.s)s+=poly(curve(t=>a1(t)+a2(x,t),t0,t0+tw,n,A.X,A.Y),C.sum,3.4);s+=line(A.X(sim.t),B[1],A.X(sim.t),B[3],C.muted,1.4)}
+  else if(key==='yt'){const m=2*p.A*1.1,A=axes(...B,t0+tw,-m,m,tl,'y ('+u+')',tf,undefined,t0),c=(x,cc,ex)=>poly(curve(t=>2*p.A*sh(x)*Math.sin(TAU*p.f*t),t0,t0+tw,200,A.X,A.Y),cc,2.8,ex);s=A.s+(p.two==='2'?c(p.xL,C.L,'stroke-dasharray="8 4"'):'')+c(p.xK,C.K)+line(A.X(sim.t),B[1],A.X(sim.t),B[3],C.muted,1.4)+label(B[2]-4,B[3]-10,p.two==='2'?'Κ: συνεχής · Λ: διακεκομμένη':'Κ',C.muted,12,'end')}
+  else if(key==='ph'){const v=omt()/Math.PI,lo=Math.max(0,Math.floor(v)-2),hi=Math.max(3.5,Math.ceil(v)+1.5),A=axes(...B,p.xm,lo,hi,'x ('+u+')','φ (rad), τη στιγμή t = '+secs(sim.t),undefined,y=>y===0?'0':y===1?'π':fmt(y,1)+'π',0,hi-lo>5?1:.5),nd=[0,...spots('n',0,p.xm,p.l,p.or==='D',true),p.xm];s=A.s;
+    for(let i=0;i<nd.length-1;i++){const m=(nd[i]+nd[i+1])/2,y=v+(sh(m)>=0?0:1);s+=line(A.X(nd[i]),A.Y(y),A.X(nd[i+1]),A.Y(y),C.sum,4);if(i)s+=line(A.X(nd[i]),A.Y(v),A.X(nd[i]),A.Y(v+1),C.node,1.6,'stroke-dasharray="4 4"')+circ(A.X(nd[i]),B[1],3.5,C.node,C.node,1)}
+    s+=label(B[2]-4,B[3]-10,'● δεσμοί',C.node,12,'end')}
+  else if(key==='am'){const S=mode==='l'?stand():null,L=S?p.L:p.xm,f=S?x=>2*Math.abs(shL(x,S)):amp,m=S?2.2:2*p.A*1.1;if(S&&!S.ok){g.innerHTML=label(240,130,'Δεν σχηματίζεται στάσιμο κύμα',C.node,16);return}
+    const A=axes(...B,L,0,m,'x ('+u+')',S?'A′ (σε πλάτη A)':'A′ ('+u+')'),mk=(x,c,t)=>line(A.X(x),A.Y(0),A.X(x),A.Y(f(x)),c,1.4,'stroke-dasharray="4 4"')+circ(A.X(x),A.Y(f(x)),5,c,C.bg,1.5)+label(A.X(x)+9,A.Y(f(x))-9,t,c,14,'start',750);
+    s=A.s+poly(curve(f,0,L,400,A.X,A.Y),C.sum,3)+(S?mk(p.xs,C.K,'Σ'):(p.two==='2'?mk(p.xL,C.L,'Λ'):'')+mk(p.xK,C.K,'Κ'))}
+  else if(key==='en'){const e=(amp(p.xK)/(2*p.A))**2,A=axes(...B,t0+tw,0,1.1,tl,'Ενέργεια του Κ (κοιλία = 1)',tf,undefined,t0),si=t=>Math.sin(TAU*p.f*t)**2;s=A.s+poly(curve(t=>e*(1-si(t)),t0,t0+tw,240,A.X,A.Y),C.kin,2.8)+poly(curve(t=>e*si(t),t0,t0+tw,240,A.X,A.Y),C.pot,2.8,'stroke-dasharray="8 4"')+line(A.X(t0),A.Y(e),A.X(t0+tw),A.Y(e),C.K,1.8)+line(A.X(sim.t),B[1],A.X(sim.t),B[3],C.muted,1.4)+label(B[2]-4,B[3]-10,'K: συνεχής · U: διακεκομμένη',C.muted,12,'end')}
+  else{const S=stand(),ns=[];for(let n=1;ns.length<6;n++)if(allowedN(n))ns.push(n);const m=Math.max(ns[5]*S.g,p.f)*1.1,A=axes(...B,6.6,0,m,'','f (Hz)',x=>x?'':'',undefined,0);s=A.s;ns.forEach((n,i)=>{const on=S.ok&&n===S.n,x=A.X(i+1);s+=rect(x-17,A.Y(n*S.g),34,A.Y(0)-A.Y(n*S.g),on?C.sum:C.body,`stroke="${C.anti}" stroke-width="1.5"`)+label(x,A.Y(n*S.g)-9,nice(n*S.g),on?C.sum:C.muted,12)+label(x,B[1]+13,n===1?'f₁':n+'f₁',C.anti,12)});
+    s+=line(B[0],A.Y(p.f),B[2],A.Y(p.f),S.ok?C.sum:C.node,1.8,'stroke-dasharray="7 5"')}
+  g.innerHTML=s}
+
+/* ---------- Κίνηση ---------- */
+function takeSnap(){if(!snaps.some(t=>Math.abs(t-sim.t)<1e-9))snaps.push(sim.t);if(snaps.length>4)snaps.shift()}
+function playText(){const can=canPlay();$('play').disabled=!can;txt('play',playing?'❚❚ Παύση':can&&Math.abs(sim.t-(p.t0||0))>1e-12?'▶ Συνέχεια':'▶ Έναρξη')}
+const canPlay=()=>mode!=='l'||stand().ok;
+function resetSim(){playing=false;snaps=[];sim={t:p.t0||0,stops:[...(p.stops||[])],last:null};if(p.sn)takeSnap()}
+function advance(dt){sim.t+=dt*view.ts;const q=sim.stops[0];if(q!==undefined&&sim.t>=q-1e-12){sim.t=q;sim.stops.shift();playing=false;sim.last='stop';if(p.sn)takeSnap()}}
+function anim(t){const dt=Math.min(50,t-last)/1000;last=t;if(playing){advance(dt);update()}requestAnimationFrame(anim)}
+requestAnimationFrame(t=>{last=t;anim(t)});
+function play(){if(!canPlay())return;playing=!playing;sim.last=null;update()}
+/* κίνηση για ένα τέταρτο της περιόδου */
+function quarter(){if(!canPlay())return;const h=T()/4,k=Math.round(sim.t/h*1e6)/1e6;sim.stops=[(Math.abs(k-Math.round(k))<1e-4?Math.round(k)+1:Math.floor(k)+1)*h];playing=true;sim.last=null;update()}
+function toPhase(q){playing=false;sim.stops=[];sim.last=null;const n=mode==='c'&&p.st==='build'?Math.ceil(p.D/2/p.l):0;sim.t=(n+q)*T();update()}
+
+/* ---------- Σύρσιμο στη σκηνή (χρησιμοποιείται και από τον πίνακα διδασκαλίας) ---------- */
+function svgPt(e){const sv=$('scene'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());return [q.x,q.y]}
+function hitDrag(x,y){
+  if(mode==='k'&&y>28&&y<285){const a=Math.abs(x-XX(p.xK)),b=p.two==='2'?Math.abs(x-XX(p.xL)):1e9;const yk=YK-2*p.A*sh(p.xK)*sinT()*view.kA,yl=YK-2*p.A*sh(p.xL)*sinT()*view.kA;const da=Math.hypot(a,Math.min(Math.abs(y-yk),Math.abs(y-YK))),db=Math.hypot(b,Math.min(Math.abs(y-yl),Math.abs(y-YK)));if(Math.min(da,db)>20)return null;return da<=db?'xK':'xL'}
+  if(mode==='l'&&Math.abs(x-XS(p.xs))<18&&Math.abs(y-YL)<AL+16)return 'xs';
+  return null}
+const rs=(x,s)=>+(Math.round(x/s)*s).toFixed(4), clampK=(k,x)=>{const d=defOf(k);return Math.max(d[1],Math.min(d[2],x))};
+/* μικρή έλξη προς δεσμούς και κοιλίες, για εύκολη τοποθέτηση */
+function magnet(x,L,l,w){for(const q of [...spots('n',0,L,l,w),...spots('a',0,L,l,w)])if(Math.abs(x-q)<L*.008)return q;return x}
+function dragAt(x){if(drag==='xs'){const S=stand();setPos('xs',magnet((x-XL0)/XLW*p.L,p.L,S.l,p.ends==='dd'));return}
+  setPos(drag,magnet((x-XK0)/XKW*p.xm,p.xm,p.l,p.or==='D'))}
+function setPos(k,v){const st=defOf(k)[3],o=p[k];let n=clampK(k,v);const near=rs(n,st);if(Math.abs(near-n)<=st*.5&&!spotted(n))n=near;
+  if(p.lock&&mode==='k'&&p.two==='2'){const q=k==='xK'?'xL':'xK',d=p[q]-o;n=Math.max(Math.max(0,-d),Math.min(p.xm,p.xm-d,n));p[q]=+(n+d).toFixed(6)}
+  p[k]=+n.toFixed(6);update()}
+const spotted=x=>mode==='l'?role0(x):sh(x)===0||Math.abs(Math.abs(sh(x))-1)<1e-9;
+function role0(x){const v=Math.abs(shL(x));return v===0||Math.abs(v-1)<1e-9}
+function onDown(e){const [x,y]=svgPt(e);drag=hitDrag(x,y);dragV=null;if(drag){$('scene').setPointerCapture(e.pointerId);e.preventDefault()}}
+function onMove(e){if(!drag)return;const [x]=svgPt(e);dragAt(x)}
+function onUp(){drag=null;dragV=null}
+
+/* ---------- Ρυθμίσεις και ενημέρωση ---------- */
+function rescale(){view={};fixView()}
+function fixView(){if(mode==='l'){setTs();return}const m=mode==='c'?80:96,h=2*p.A*(view.kA||0);if(!view.kA||h>m*1.12||h<14)view.kA=m/(2*p.A);setTs()}
+function extraButtons(){return [...(mode==='l'?[['fPrev','◀ Προηγούμενη επιτρεπτή'],['fNext','Επόμενη επιτρεπτή ▶'],['xEnds','Ίδιο πλήθος δεσμών, άλλα άκρα']]:[]),['q4','+ T/4'],['tMax','Μέγιστη απομάκρυνση'],['tZero','Θέση ισορροπίας'],['snap','Κράτα στιγμιότυπο'],['unsnap','Σβήσε στιγμιότυπα'],...TOG[mode].map(([k,t])=>['tg_'+k,t])]}
+function graphOpts(want){const cur=want||$('gx').value,o=GOPTS[mode];$('gx').innerHTML=o.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('gx').value=o.some(x=>x[0]===cur)?cur:o[0][0]}
+function setMode(m,reset=true){
+  mode=m;if(reset){p={...initial[m]};rescale()}
+  document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  const opt=OPTS[m].map(([k,t,list])=>`<div class="control opt"><label>${t}</label><div class="buttons optrow" data-k="${k}">${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+  const sl=keys().map(k=>{const d=defOf(k);return `<div class="control"><label><span id="lb${k}">${d[0]}</span><output id="out${k}"></output></label><input type="range" id="in${k}" min="${d[1]}" max="${d[2]}" step="${d[3]}" value="${p[k]}"></div>`}).join('');
+  const tip=m==='k'?'Σύρε τα σημεία Κ και Λ πάνω στη χορδή.':m==='l'?'Σύρε το σημείο Σ πάνω στη χορδή.':'';
+  $('controls').innerHTML=opt+sl+`<div class="buttons xbtns" style="margin-top:8px">${extraButtons().map(([id,t])=>`<button type="button" id="${id}">${t}</button>`).join('')}</div>`+(tip?`<p class="small">${tip}</p>`:'');
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k,v=b.dataset.v;if(String(p[k])===v)return;
+    if(k==='u'){const keep=mode==='k'?{or:p.or,two:p.two,mk:p.mk,num:p.num,eq:p.eq,lnA:p.lnA}:{};p={...initial[mode],...(v==='m'?mode==='k'?PRE_M:{}:mode==='l'?PRE_LCM:{}),...keep};rescale();setMode(mode,false);return}
+    p[k]=v;if(k==='two'){setMode(mode,false);return}
+    if(k==='st'){p.t0=0;resetSim()}
+    if(k==='ends'){playing=false;fixView()}
+    update()});
+  const on=(id,f)=>{if($(id))$(id).onclick=f};
+  on('q4',quarter);on('tMax',()=>toPhase(.25));on('tZero',()=>toPhase(mode==='c'&&p.st==='build'?.5:0));on('snap',()=>{takeSnap();update()});on('unsnap',()=>{snaps=[];update()});
+  const go=d=>{const f=stepAllowed(d);if(f){const r=sim.t*freq();p.f=f;sim.t=r/freq();fixView();update()}};on('fPrev',()=>go(-1));on('fNext',()=>go(1));
+  on('xEnds',()=>{const S=stand();if(!S.ok)return;const e={dd:'de',de:'ee',ee:'dd'}[p.ends],n=Math.max(2,S.nodes);p.ends=e;p.L=+((n-1)*S.l/2+(e==='ee'?2:e==='de'?1:0)*S.l/4).toFixed(6);p.L=clampK('L',p.L);p.f=S.f;p.xs=Math.min(p.xs,p.L);snaps=[];fixView();update()});
+  TOG[m].forEach(([k])=>on('tg_'+k,()=>{p[k]=p[k]?0:1;update()}));
+  keys().forEach(k=>$('in'+k).oninput=()=>changed(k,+$('in'+k).value));
+  resetSim();graphOpts(p.gx);update();
+}
+function changed(k,v){
+  if(['xK','xL','xs'].includes(k)){setPos(k,v);return}
+  const r=sim.t*freq();p[k]=v;
+  if(k==='xm'){p.xK=Math.min(p.xK,p.xm);p.xL=Math.min(p.xL,p.xm)}
+  if(k==='L')p.xs=Math.min(p.xs,p.L);
+  if(k==='f'||k==='v'||k==='L')sim.t=r/freq();                 // η χορδή μένει στην ίδια φάση της ταλάντωσης
+  sim.stops=[];snaps=[];
+  if(mode==='c'&&p.st==='build'&&['f','l','D'].includes(k)){p.t0=0;resetSim()}
+  if(mode==='l'&&!stand().ok)playing=false;
+  fixView();update()}
+function metrics(){return mode==='c'?metricsC():mode==='k'?metricsK():metricsL()}
+function formula(){
+  if(mode==='c')return 'y₁ = A ημ2π(t/T − x/λ) · y₂ = A ημ2π(t/T + x/λ) · y₁ + y₂ = 2A συν(2πx/λ) ημ(2πt/T)';
+  if(mode==='k')return p.or==='K'?'y = 2A συν(2πx/λ) ημ(2πt/T) · A′ = 2A|συν(2πx/λ)| · δεσμοί: x = (2κ+1)λ/4 · κοιλίες: x = κλ/2':'y = 2A ημ(2πx/λ) ημ(2πt/T) · A′ = 2A|ημ(2πx/λ)| · δεσμοί: x = κλ/2 · κοιλίες: x = (2κ+1)λ/4';
+  return p.ends==='de'?'L = (2N − 1)λ/4 · f = (2N − 1)υ/(4L), N = 1, 2, 3, …':'L = Nλ/2 · f = Nυ/(2L), N = 1, 2, 3, …'}
+function update(){
+  keys().forEach(k=>{const d=defOf(k),v=p[k],i=$('in'+k);if(!i)return;txt('out'+k,nice(v));txt('lb'+k,d[0]);i.min=d[1];i.max=d[2];i.step=k==='f'?d[3]:'any';i.value=v});
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.classList.toggle('active',String(p[b.parentNode.dataset.k])===b.dataset.v));
+  TOG[mode].forEach(([k])=>$('tg_'+k)&&$('tg_'+k).classList.toggle('active',!!p[k]));
+  $('metrics').innerHTML=metrics().map(([k,v])=>`<div class="metric"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  txt('formula',formula());
+  $('metrics').style.visibility=hide?'hidden':'visible';$('formula').style.visibility=hide?'hidden':'visible';
+  txt('status',status());playText();scene();graph()}
+const phaseQ=()=>{const q=((sim.t/T())%1+1)%1,n=x=>Math.abs(q-x)<1e-4||Math.abs(q-x-1)<1e-4;return n(.25)||n(.75)?'max':n(0)||n(.5)?'zero':''};
+function status(){
+  if(hide)return 'Αποτελέσματα κρυμμένα. Κάνε πρώτα την πρόβλεψή σου.';const q=phaseQ();
+  if(mode==='c'){const fr=front(),H=p.D/2;if(!p.s)return 'Σε κάθε σημείο της χορδής οι απομακρύνσεις y₁ και y₂ προστίθενται.';
+    if(fr<=0)return 'Τα δύο κύματα μόλις συναντήθηκαν στο Ο. Πάτησε «Έναρξη».';
+    if(fr<H-1e-9)return 'Το στάσιμο υπάρχει μόνο εκεί όπου έχουν φτάσει και τα δύο κύματα, στη σκιασμένη περιοχή. Έξω από αυτή υπάρχει ένα μόνο τρέχον κύμα.';
+    return q==='max'?'Τα δύο κύματα συμπίπτουν: οι κοιλίες είναι στη μέγιστη απομάκρυνση 2A.':q==='zero'?'Τα δύο κύματα είναι αντίθετα σε κάθε σημείο: η χορδή είναι ευθεία, αλλά κινείται.':'Το στάσιμο έχει σχηματιστεί σε όλο το ΚΛ.'}
+  if(mode==='k'){const tail=p.two==='2'?'':amp(p.xK)===0?' Το Κ είναι δεσμός.':Math.abs(amp(p.xK)-2*p.A)<1e-9*p.A?' Το Κ είναι κοιλία.':'';
+    return (q==='max'?'Μέγιστη απομάκρυνση: όλα τα σημεία είναι στιγμιαία ακίνητα, η ενέργεια είναι δυναμική.':q==='zero'?'Όλα τα σημεία περνούν μαζί από τη θέση ισορροπίας, η ενέργεια είναι κινητική.':'Όλα τα σημεία έχουν την ίδια συχνότητα, το καθένα με το δικό του πλάτος.')+tail}
+  const S=stand();if(!S.ok)return 'Οι συνθήκες δεν ικανοποιούνται και στα δύο άκρα. Πάτησε «Επόμενη επιτρεπτή».';
+  return (p.ends==='dd'?'Δεσμοί και στα δύο άκρα':p.ends==='de'?'Κοιλία στο ελεύθερο άκρο, δεσμός στο δεμένο':'Κοιλίες και στα δύο άκρα')+': '+(S.nodes===1?'1 δεσμός':S.nodes+' δεσμοί')+' και '+(S.anti===1?'1 κοιλία':S.anti+' κοιλίες')+'.'}
+function scene(){$('drawing').innerHTML=mode==='c'?sceneC():mode==='k'?sceneK():sceneL()}
+document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('hide').onclick=()=>{hide=!hide;txt('hide',hide?'Εμφάνιση αποτελεσμάτων':'Απόκρυψη αποτελεσμάτων');update()};
+$('reset').onclick=()=>setMode(mode);
+$('play').onclick=play;
+$('gx').onchange=graph;
+$('scene').addEventListener('pointerdown',onDown);$('scene').addEventListener('pointermove',onMove);$('scene').addEventListener('pointerup',onUp);$('scene').addEventListener('pointercancel',onUp);
+
+/* ---------- Δράσεις «Πρόβλεψε» ---------- */
+$('acts').innerHTML=activities.map((a,i)=>`<option value="${i}">${i+1}. ${a[0]}</option>`).join('');
+function activity(){const i=+$('acts').value,a=activities[i];txt('task',a[0]);txt('explain',a[4]);$('answer').open=false;$('prev').disabled=i===0;$('nextAct').disabled=i===activities.length-1}
+/* Η κλίμακα του σχήματος ορίζεται από τις αρχικές ρυθμίσεις, ώστε η μεταβολή να φαίνεται και στο σχήμα */
+function apply(which){
+  const a=activities[+$('acts').value];
+  playing=false;mode=a[1];p={...initial[a[1]],...a[2]};rescale();
+  if(which===3){const c={...a[3]},run=!!c.run;delete c.run;p.stops=[];Object.assign(p,c);fixView();setMode(a[1],false);if(run)play()}
+  else setMode(a[1],false);
+  $('answer').open=false;
+}
+$('acts').onchange=activity;$('setup').onclick=()=>apply(2);$('change').onclick=()=>apply(3);
+$('prev').onclick=()=>{$('acts').selectedIndex--;activity()};$('nextAct').onclick=()=>{$('acts').selectedIndex++;activity()};
+
+/* ---------- Flashcards και εξάσκηση ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],fi=0,flipped=false,missed=[],known=0;
+function flashStart(a=cards){deck=shuffle(a);fi=0;missed=[];known=0;flipped=false;flashShow()}
+function flashShow(){txt('fp',`${Math.min(fi+1,deck.length)}/${deck.length} · Γνωρίζω ${known} · Επανάληψη ${missed.length}`);txt('ft',fi>=deck.length?'Ολοκλήρωσες τις κάρτες!':deck[fi][flipped?1:0]);$('known').disabled=$('miss').disabled=!flipped||fi>=deck.length;$('retry').disabled=!missed.length}
+$('face').onclick=()=>{if(fi<deck.length){flipped=!flipped;flashShow()}};
+function rate(ok){if(!flipped||fi>=deck.length)return;if(ok)known++;else missed.push(deck[fi]);fi++;flipped=false;flashShow()}
+$('known').onclick=()=>rate(true);$('miss').onclick=()=>rate(false);$('all').onclick=()=>flashStart();$('retry').onclick=()=>flashStart(missed);
+const TF=['Σωστό','Λάθος'];
+let quiz=[],qi=0,score=0,answered=false;
+function quizStart(){quiz=shuffle(questions);qi=0;score=0;quizShow()}
+function quizShow(){answered=false;$('nextQ').disabled=true;txt('qp',`${Math.min(qi+1,quiz.length)}/${quiz.length} · Σκορ ${score}`);$('options').innerHTML='';txt('feedback','');if(qi===quiz.length){txt('question',`Τελική βαθμολογία: ${score}/${quiz.length}`);return}const q=quiz[qi];txt('question',q[0]);
+  const opts=q.length===3&&TF.includes(q[1])&&TF.includes(q[2])?TF:shuffle(q.slice(1));
+  opts.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.onclick=()=>{if(answered)return;answered=true;if(a===q[1])score++;Array.from($('options').children).forEach(c=>{c.disabled=true;if(c.dataset.a===q[1])c.classList.add('correct')});if(a!==q[1])b.classList.add('wrong');const f=(a===q[1]?'Σωστά! ':'Σωστή απάντηση: ')+q[1];$('feedback').dataset.raw=f;txt('feedback',f);$('nextQ').disabled=false};$('options').append(b)})}
+$('nextQ').onclick=()=>{qi++;quizShow()};$('restart').onclick=quizStart;
+function tab(id){['experiment','flash','quiz'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('toquiz').onclick=()=>tab('quiz');
+setMode('c');activity();flashStart();quizStart();
+
+</script></body></html>
