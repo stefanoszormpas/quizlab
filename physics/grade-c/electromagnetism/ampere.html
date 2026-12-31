@@ -110,7 +110,7 @@ html.sl-dark .sl-bar .sl-logo{background:#fff;border-radius:8px;padding:2px 6px}
 .sl-teacher>header{display:none!important}
 .sl-teacher .teacher-main{display:block;position:relative;flex:1;min-height:0;overflow:clip}
 .sl-teacher .teacher-visual{position:absolute;inset:0;display:flex;flex-direction:column;gap:0}
-.sl-teacher .teacher-tools{flex:none;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:4px 6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sl-teacher .teacher-tools{flex:none;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:4px 6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
 .sl-teacher .teacher-tools button{min-height:38px;padding:4px 8px;font-size:13.5px;border-radius:8px;white-space:nowrap}
 .sl-teacher .sl-grp{display:flex;align-items:center;gap:3px;padding-right:6px;margin-right:2px;border-right:1px solid var(--line)}
 .sl-teacher .sl-grp:empty{display:none}
@@ -1023,12 +1023,14 @@ function teacherEraseAt(p){for(let i=teacherMarks.length-1;i>=0;i--){const pts=t
 function teacherSavePNG(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(SLB.file||'STEMLab')+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function teacherPNG(){
   const $b=id=>document.getElementById(id);
-  const copy=teacherSvg.cloneNode(true),w=Math.ceil(teacherW*4),h=1260;copy.setAttribute('width',w);copy.setAttribute('height',h);
+  const copy=teacherSvg.cloneNode(true),w=Math.ceil(teacherW*4),h=1260;copy.setAttribute('width',w);copy.setAttribute('height',h);copy.setAttribute('font-family',getComputedStyle(teacherSvg).fontFamily);
   if($b('teacherTransparent').checked){
     copy.querySelector('#teacherBg').remove();
     // διαφανές PNG για χαρτί: τα χρώματα του λευκού θέματος, μαύρο αντί για λευκό μελάνι
-    const map=Object.assign({},(window.SL&&SL.LIGHT)||{},{'#ffffff':'#111111','white':'#111111'});
-    copy.querySelectorAll('*').forEach(el=>{for(const a of ['fill','stroke','color']){const c=el.getAttribute(a);if(c&&map[c.toLowerCase()])el.setAttribute(a,map[c.toLowerCase()])}});
+    const map=Object.assign({},(window.SL&&SL.LIGHT)||{},{'#ffffff':'#111111','white':'#111111'}),light=document.documentElement.classList.contains('sl-light');
+    // 31/12/2026: στο λευκό θέμα το λευκό της σκηνής (περίγραμμα ετικετών) μένει λευκό· μαύρο γίνεται μόνο το λευκό μελάνι
+    const keep=(el,c)=>light&&(c==='#ffffff'||c==='white')&&!el.closest('#teacherInk');
+    copy.querySelectorAll('*').forEach(el=>{for(const a of ['fill','stroke','color']){const c=el.getAttribute(a);if(c&&map[c.toLowerCase()]&&!keep(el,c.toLowerCase()))el.setAttribute(a,map[c.toLowerCase()])}});
   }
   if(!$b('teacherNotes').checked)copy.querySelector('#teacherInk').remove();
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}));

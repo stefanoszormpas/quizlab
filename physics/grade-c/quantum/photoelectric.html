@@ -571,12 +571,14 @@ function teacherEraseAt(p){for(let i=teacherMarks.length-1;i>=0;i--){const pts=t
 function teacherSavePNG(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(SLB.file||'STEMLab')+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function teacherPNG(){
   const $b=id=>document.getElementById(id);
-  const copy=teacherSvg.cloneNode(true),w=Math.ceil(teacherW*4),h=1260;copy.setAttribute('width',w);copy.setAttribute('height',h);
+  const copy=teacherSvg.cloneNode(true),w=Math.ceil(teacherW*4),h=1260;copy.setAttribute('width',w);copy.setAttribute('height',h);copy.setAttribute('font-family',getComputedStyle(teacherSvg).fontFamily);
   if($b('teacherTransparent').checked){
     copy.querySelector('#teacherBg').remove();
     // διαφανές PNG για χαρτί: τα χρώματα του λευκού θέματος, μαύρο αντί για λευκό μελάνι
-    const map=Object.assign({},(window.SL&&SL.LIGHT)||{},{'#ffffff':'#111111','white':'#111111'});
-    copy.querySelectorAll('*').forEach(el=>{for(const a of ['fill','stroke','color']){const c=el.getAttribute(a);if(c&&map[c.toLowerCase()])el.setAttribute(a,map[c.toLowerCase()])}});
+    const map=Object.assign({},(window.SL&&SL.LIGHT)||{},{'#ffffff':'#111111','white':'#111111'}),light=document.documentElement.classList.contains('sl-light');
+    // 31/12/2026: στο λευκό θέμα το λευκό της σκηνής (περίγραμμα ετικετών) μένει λευκό· μαύρο γίνεται μόνο το λευκό μελάνι
+    const keep=(el,c)=>light&&(c==='#ffffff'||c==='white')&&!el.closest('#teacherInk');
+    copy.querySelectorAll('*').forEach(el=>{for(const a of ['fill','stroke','color']){const c=el.getAttribute(a);if(c&&map[c.toLowerCase()]&&!keep(el,c.toLowerCase()))el.setAttribute(a,map[c.toLowerCase()])}});
   }
   if(!$b('teacherNotes').checked)copy.querySelector('#teacherInk').remove();
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}));
