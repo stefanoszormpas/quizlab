@@ -2,6 +2,7 @@
 
 | Εργαστήριο | Κατάσταση |
 |---|---|
+| ΤαλάντωσηLab 03 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 26 δράσεις, 42 κάρτες, 105 ερωτήσεις. [Κρούσεις με ταλαντωτή](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/collisions.html). Εκκρεμούν δοκιμή με γραφίδα Wacom και σύγκριση με seilias.gr. |
 | ΤαλάντωσηLab 02 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 31 δράσεις, 42 κάρτες, 109 ερωτήσεις. [Ταλαντωτής μάζα–ελατήριο](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/spring.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΤαλάντωσηLab 01 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 30 δράσεις, 44 κάρτες, 114 ερωτήσεις. [Απλή αρμονική ταλάντωση](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/shm.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΚεντρομόλοςLab 01 | Εγκρίθηκε 30/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 56 ερωτήσεις. [Κεντρομόλος δύναμη](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/centripetal-force.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
