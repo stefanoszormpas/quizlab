@@ -22,6 +22,7 @@
   python3 shell/build.py moving                        # → preview/moving-conductors.html
   python3 shell/build.py selfind                       # → preview/self-induction.html
   python3 shell/build.py compton                       # → preview/compton.html
+  python3 shell/build.py blackbody                     # → preview/blackbody.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
   python3 shell/build.py momentum | collisions | explosions   # → preview/<lab>.html
@@ -409,6 +410,23 @@ LABS = {
         'actions_format': 'global',
         # Ρόλοι χρώματος: άξονας x μπλε, άξονας y πορτοκαλί, ταχύτητα μωβ, σώμα (Α) σκούρο μπλε, σώμα Β πετρόλ,
         # κινητική ενέργεια και στόχος πράσινο, επιτάχυνση g και ανιχνευτής κόκκινο.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
+            '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#8fa3b8', '#f3f7ff': '#18263a',
+        },
+        'patches': [],
+    },
+    'blackbody': {
+        'src': 'shell/src/blackbody.html',
+        'out': 'preview/blackbody.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (31/12/2026), στο πρότυπο του QuantumLab 02: QuantumLab 03, Μέλαν σώμα (Τεύχος Β, Κβαντική ενότητα 1).
+        'css': ['teacher-board.css', 'ext-blackbody.css'],
+        'js': ['meta-blackbody.js', 'ext-blackbody.js', 'teacher-board.js', 'math-blackbody.js', 'math-render.js'],
+        'actions': 'actions-blackbody.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: καμπύλη και σώμα 1 πορτοκαλί, σώμα 2 μπλε, λmax σκούρο μπλε, δείκτης πράσινο, κλασική πρόβλεψη κόκκινη.
         'palette': {
             '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
             '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',

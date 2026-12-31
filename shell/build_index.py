@@ -72,6 +72,7 @@ ROOMS = [
                 L('Αυτεπαγωγή', 'FaradayLab 03', 'Συντελεστής L, κλείσιμο και άνοιγμα κυκλώματος, ενέργεια πηνίου, παράλληλοι κλάδοι, πηνίο σε ράγες.', (26, 36, 88), PC + 'electromagnetism/self-induction.html', 'FaradayLab03'),
             ]),
             ('Κβαντική φυσική', [
+                L('Μέλαν σώμα', 'QuantumLab 03', 'Καμπύλη I(λ), νόμος του Wien, ολική ένταση, κλασική πρόβλεψη και κβάντα του Planck.', (23, 36, 78), PC + 'quantum/blackbody.html', 'BlackbodyLab'),
                 L('Φωτοηλεκτρικό φαινόμενο', 'QuantumLab 01', 'Εικονικό φωτοκύτταρο, τάση αποκοπής και γραφικές παραστάσεις.', (13, 33, 39), PC + 'quantum/photoelectric.html', 'QuantumLab01-photoelectric'),
                 L('Φαινόμενο Compton', 'QuantumLab 02', 'Σκέδαση φωτονίου από ηλεκτρόνιο, μήκος κύματος, ενέργειες, ορμές.', (22, 34, 72), PC + 'quantum/compton.html', 'ComptonLab'),
             ]),
