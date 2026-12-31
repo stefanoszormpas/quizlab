@@ -68,7 +68,7 @@ ROOMS = [
                 L('Φασματογράφος μάζας', 'MassSpecLab', 'Επιλογέας ταχυτήτων, επιτάχυνση σωματιδίων και διαχωρισμός ισοτόπων.', (17, 23, 23), PC + 'electromagnetism/mass-spectrometer.html', 'MassSpecLab'),
                 L('Δύναμη Laplace', 'LaplaceLab', 'Ρευματοφόροι αγωγοί, παράλληλοι αγωγοί, πλαίσια και ισορροπία.', (27, 28, 28), PC + 'electromagnetism/laplace.html', 'LaplaceLab'),
                 L('Ηλεκτρομαγνητική επαγωγή', 'FaradayLab', 'Μαγνητική ροή, νόμος Faraday, κανόνας Lenz, μαγνήτης και πηνίο.', (19, 34, 44), PC + 'electromagnetism/faraday.html', 'FaradayLab'),
-                S('Επαγωγή σε κινούμενους αγωγούς'),
+                L('Επαγωγή σε κινούμενους αγωγούς', 'FaradayLab 02', 'Ράγες, οριακή ταχύτητα, κινούμενο πλαίσιο, στρεφόμενος αγωγός, δίσκος Faraday.', (32, 40, 87), PC + 'electromagnetism/moving-conductors.html', 'FaradayLab02'),
                 S('Αυτεπαγωγή'),
             ]),
             ('Κβαντική φυσική', [

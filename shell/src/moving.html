@@ -1,0 +1,667 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FaradayLab 02 · Επαγωγή σε κινούμενους αγωγούς</title><style>
+:root{color-scheme:dark;--bg:#0c1424;--panel:#142238;--line:#2b405b;--muted:#a8bad1;--cyan:#62e4d3;--gold:#ffd477;--white:#f3f7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.brand{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.brandmark img{display:block;width:min(180px,30vw);height:auto;opacity:.96}h1{font-size:clamp(24px,4vw,37px);line-height:1.16;margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0;color:var(--muted)}.tabs,.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:var(--white);background:#243853;border:1px solid #45607e;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{background:#345274}button.active,button.primary{background:var(--cyan);color:#092620;border-color:var(--cyan);font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stage{background:#0a1323;border:1px solid var(--line);border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,Arial,sans-serif}.status{font-weight:750;color:var(--cyan);margin-top:12px}.control{padding:10px 0;border-bottom:1px solid var(--line)}.control label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.angle-fine{display:flex;gap:8px;justify-content:space-between;margin:8px 0 2px}.angle-fine button{min-height:44px;min-width:76px;font-weight:650;touch-action:manipulation}.angle-fine button:disabled{opacity:.42;cursor:default}input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px;cursor:pointer}.small{font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:clamp(18px,2.5vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums}.bars{margin:10px 0}.bar{display:flex;height:25px;border-radius:5px;overflow:hidden;background:#283950}.bar div{transition:width .15s}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.formula{font-size:20px;color:var(--white);margin:9px 0}.graphhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.quiz{max-width:780px;margin:auto}.answers{display:grid;gap:10px;margin:18px 0}.answers button{text-align:left;padding:14px}.answers .correct{background:#16483e;border-color:var(--cyan)}.answers .wrong{background:#592d3d;border-color:#ff9cae}.feedback{padding:12px;background:#0c1729;border-radius:9px;min-height:55px}.hidden{display:none!important}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}.hideData .reveal{visibility:hidden}.hideData .graphdata{visibility:hidden}@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:13px}button{padding:8px 10px}.control label{font-size:15px}.header-right{width:100%;justify-content:space-between}.brandmark img{width:min(150px,46vw)}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+select{width:100%;margin-top:10px;padding:9px;background:#0c1729;color:var(--white);border:1px solid #45607e;border-radius:8px;font:inherit}.toggle{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--muted)}input[type=checkbox]{accent-color:var(--cyan)}.metric:last-child{border-color:#62e4d3}.activity{border-top:1px solid var(--line);padding-top:16px}.act-meta{font-size:12px;color:var(--cyan);margin-top:12px;font-weight:650}.act-task{margin-top:8px;white-space:pre-line;line-height:1.55}.activity details{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#0c1729}.activity summary{cursor:pointer;color:var(--gold);font-weight:650}.activity button:disabled{opacity:.45;cursor:default}.flashface{width:100%;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:#0c1729;border:1px solid #45607e;border-radius:15px;padding:28px;margin:16px 0}.flashface.flipped{background:#123b37;border-color:var(--cyan)}.flashface strong{font-size:clamp(20px,3vw,30px);line-height:1.4}.flashhint{font-size:13px;color:var(--muted)}.flashstats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.flashbar{height:8px;background:#243853;border-radius:8px;overflow:hidden;margin-top:12px}.flashbar div{height:100%;background:var(--cyan);transition:width .2s}.flashactions button{flex:1}.flashactions button:disabled{opacity:.4;cursor:default}.appbrand{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.schoolmark{display:inline-flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid var(--line);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0}.schoolmark img{width:29px;height:29px;object-fit:contain;border-radius:5px;display:block}.metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modebar{margin-bottom:12px}.stage svg{min-height:220px}.act-task{color:var(--white)}.symbols{margin:8px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#scene.orbitable{touch-action:none;cursor:grab}#scene.orbitable.dragging{cursor:grabbing}.viewtools{margin:10px 0 3px;gap:6px}.viewtools button{font-size:13px;padding:6px 9px}.viewtools label{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted)}.viewtools input{accent-color:var(--cyan)}.flashface strong{overflow-wrap:anywhere;max-width:100%}.math-inline{display:inline-block;vertical-align:middle;max-width:100%}.math-inline svg{max-width:100%;height:auto;overflow:visible}.math-inline mjx-container{display:inline-block;margin:0!important}.flashface strong mjx-container svg{max-width:100%}#question,#feedback,.answers button{overflow-wrap:anywhere}
+.large-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}.large-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.large-stage{flex:1 1 200px;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.large-stage svg{width:100%;height:100%;max-height:58vh;touch-action:none}.large-controls{flex:none}.large-angle label{display:flex;justify-content:space-between;font-weight:700}.large-angle output{color:var(--gold)}.large-range{display:flex;align-items:center;gap:8px}.large-range input{flex:1;min-width:0;margin:8px 0}.large-range button,.large-head button,.large-controls button{min-height:44px;touch-action:manipulation}.large-range button:disabled{opacity:.42}.large-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.large-metrics div{background:var(--panel);padding:5px 8px;border-radius:6px;font-size:13px}.large-metrics strong{color:var(--cyan);display:block;font-size:16px}.large-controls label{align-self:center}.large-open{overflow:hidden}@media(orientation:landscape) and (max-height:520px){.large-overlay{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.large-head{grid-column:1/-1}.large-stage{min-height:0}.large-stage svg{max-height:100%}.large-controls{overflow:auto;min-height:0}.large-controls button{min-height:36px}}.teacher-panel{position:fixed;inset:0;z-index:11000;background:var(--bg);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto;font-size:clamp(16px,1.35vw,23px)}.teacher-panel header{margin:0;flex:none;gap:8px}.teacher-panel header strong{color:var(--cyan)}.teacher-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(270px,3fr);gap:14px;flex:1;min-height:0}.teacher-visual{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}.teacher-tools{flex:none}.teacher-tools button,.teacher-side button,.teacher-panel header button{min-height:44px;font-weight:650}.teacher-tools select{width:auto}.teacher-tools input[type=color]{height:44px;width:48px}.teacher-stage{flex:1;min-height:180px;background:#0b1628;border:1px solid var(--line);border-radius:12px;overflow:hidden}.teacher-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden}.teacher-side{background:var(--panel);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}.teacher-side>label:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:750}.teacher-side output{font-size:clamp(26px,3vw,48px);color:var(--gold)}.teacher-pair{display:flex;gap:6px}.teacher-pair button{flex:1}.teacher-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-metrics div{background:#0b1628;padding:8px;border-radius:8px;font-size:.8em}.teacher-metrics strong{display:block;color:var(--cyan);font-size:1.35em}.teacher-side input[type=range]{margin:8px 0}.teacher-panel p{font-size:.75em;margin:0}.teacher-open{overflow:hidden}@media(max-width:850px){.teacher-main{grid-template-columns:1fr;min-height:auto}.teacher-stage{height:50vh;flex:auto}.teacher-side{overflow:visible}}.teacher-tools{gap:5px}.teacher-tools button{min-height:36px;padding:5px 9px;font-size:clamp(12px,1vw,17px)}.teacher-tools input[type=color]{height:36px}.teacher-colors{display:flex;gap:3px;align-items:center}.teacher-colors button{padding:3px 6px;font-size:21px;border-radius:6px}.teacher-side{gap:5px;padding:10px}.teacher-side button{min-height:34px;padding:4px 8px;font-size:clamp(13px,1vw,19px)}.teacher-side output{font-size:clamp(25px,2.5vw,42px)}.teacher-metrics div{padding:5px 8px}.teacher-side input[type=range]{margin:4px 0}.teacher-light{--bg:#f4f6fa;--panel:#e5eaf1;--white:#182332;--cyan:#006e63;--gold:#915800;--muted:#415269;--line:#b6c3d1;color:var(--white)}.teacher-light .teacher-stage,.teacher-light .teacher-metrics div{background:#fff}.teacher-light button:not(.active):not(.primary){background:#e8edf4;color:#182332;border-color:#a1b0c1}.teacher-light select{background:#fff;color:#182332}.teacher-light .teacher-colors button{background:#64748b;border-color:#64748b}.export-option{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.teacher-side details{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.8em}.teacher-side summary{cursor:pointer;font-weight:650}#teacherParams label{display:flex;justify-content:space-between;gap:4px;margin-top:6px}#teacherParams output{font-size:1em}#teacherParams input{margin:2px 0}.teacher-side{gap:4px}.teacher-side button{min-height:32px}.teacher-side>label select{font-size:.85em;padding:3px}.teacher-light .teacher-side .primary,.teacher-light .teacher-tools .active{color:#fff}.vector-directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:4px 0 8px}.vector-directions button{padding:4px 2px;min-width:0}#vectorControls{font-size:.85em}#vectorControls label{display:block;margin:4px 0}#vectorResult{color:var(--cyan);font-weight:700;padding:5px 0}#teacherAngleControls>label{display:flex;justify-content:space-between;align-items:center;font-weight:750}#teacherAngleControls .teacher-pair{margin:4px 0}
+#scene{touch-action:none}.teacher .layout{grid-template-columns:7fr 3fr}.teacher #lower,.teacher #tabs{display:none}.teacher main{max-width:none}.teacher #scene{max-height:70vh}.teacher #tools{display:flex!important}.light .stage{background:white}.light #scene text{fill:#243853}.light #scene .field{stroke:#8090a0} @media(max-width:800px){.teacher .layout{grid-template-columns:1fr}} 
+.optrow button{flex:1 1 auto;padding:7px 10px;font-size:14px}.opt label{margin-bottom:6px}
+#task{white-space:pre-line}.status{min-height:1.5em}
+.optrow button:disabled{opacity:.45}
+.angq{gap:5px;margin-top:4px}.angq button{padding:5px 9px;font-size:13px;min-height:34px}#play:disabled{opacity:.4}</style></head><body><main><header><div><div class="brand appbrand">STEM LAB / FARADAYLAB 02 <span class="schoolmark"><img src="data:image/png;base64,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" alt=""/><span>νεο επικεντρο</span></span></div><h1>Επαγωγή σε κινούμενους αγωγούς</h1><p>Φυσική Γ΄ Λυκείου · Τεύχος Β, §7.4–7.6 · Ράγες, οριακή ταχύτητα, πλαίσιο, περιστροφή</p></div><div class="tabs" id="tabs"><button data-tab="experiment" class="active">Πείραμα</button><button data-tab="flash">Flashcards</button><button data-tab="quiz">Εξάσκηση</button></div><button id="teacher">Λειτουργία διδασκαλίας</button></header>
+<section id="experiment"><div class="buttons modebar"><button data-mode="a">Αγωγός στο πεδίο</button><button data-mode="r">Οριζόντιες ράγες</button><button data-mode="y">Κατακόρυφες ράγες</button><button data-mode="f">Πλαίσιο</button><button data-mode="w">Περιστροφή</button></div>
+<div class="layout"><article class="card"><div class="stage"><svg id="scene" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg"><g id="drawing"/></svg></div><p id="status" class="status"></p><div class="buttons"><button id="play" class="primary">Έναρξη</button><button id="hide">Απόκρυψη αποτελεσμάτων</button><button id="reset">Επαναφορά πειράματος</button></div><p class="small">Ιδεατή διάταξη: οι ράγες και τα σύρματα δεν έχουν αντίσταση, g = 10 m/s². Ο ρυθμός προβολής γράφεται πάνω δεξιά, οι ενδείξεις δίνουν τον πραγματικό χρόνο.</p></article>
+<article class="card"><h2>Ρύθμισε το πείραμα</h2><div id="controls"></div><div id="metrics" class="metrics reveal"></div></article></div>
+<div id="lower" class="layout" style="margin-top:16px"><article class="card"><h2>Γραφική παράσταση</h2><select id="gx"></select><div class="stage"><svg id="graph" viewBox="0 0 480 270"></svg></div><p id="formula" class="formula reveal"></p></article>
+<article class="card"><h2>Πρόβλεψε πριν δοκιμάσεις</h2><select id="acts"></select><p id="task"></p><div class="buttons"><button id="setup">1. Αρχικές ρυθμίσεις</button><button id="change">2. Δοκίμασε τη μεταβολή</button></div><details id="answer"><summary>3. Έλεγχος πρόβλεψης</summary><p id="explain"></p></details><div class="buttons"><button id="prev">Προηγούμενη</button><button id="nextAct">Επόμενη</button></div></article></div></section>
+<section id="flash" class="hidden"><article class="card quiz"><p id="fp"></p><button id="face" class="flashface"><strong id="ft"></strong><span>Πάτησε για αναστροφή</span></button><div class="buttons"><button id="known">Το γνωρίζω</button><button id="miss">Θέλει επανάληψη</button><button id="all">Όλες οι κάρτες</button><button id="retry">Επανάληψη δύσκολων</button><button id="toquiz">Στην εξάσκηση</button></div></article></section>
+<section id="quiz" class="hidden"><article class="card quiz"><p id="qp"></p><h2 id="question"></h2><div id="options" class="answers"></div><p id="feedback"></p><div class="buttons"><button id="nextQ">Επόμενη</button><button id="restart">Νέα προσπάθεια</button></div></article></section></main><script>
+/* FaradayLab 02 — Επαγωγή σε κινούμενους αγωγούς (Φυσική Γ΄ Λυκείου, Τεύχος Β, §7.4–7.6) · πηγή εργαστηρίου για το κοινό κέλυφος */
+/* Δράσεις: [τίτλος, διάταξη, αρχικές ρυθμίσεις, μεταβολή ή βήματα, ερμηνεία]. Τα κείμενα έρχονται από το actions-moving.json. */
+const activities=[
+ ["Πού μαζεύονται τα ηλεκτρόνια;", "a", {"B": 1, "l": 1, "v": 4, "dr": "p", "hq": "V pol"}, [{"run": 1}, {"bd": -1, "run": 1}, {"vd": -1, "run": 1}], ""],
+ ["Κίνηση χωρίς ΗΕΔ", "a", {"B": 1, "l": 1, "v": 4, "dr": "b", "hq": "V pol"}, [{}, {"dr": "l", "run": 1}], ""],
+ ["Σταθερή ταχύτητα: ρεύμα και δύναμη", "r", {"kd": "v", "B": 1, "l": 1, "r": 2, "R1": 2, "R2": 2, "two": "2", "sw": 1, "v": 3, "d": 30, "hq": "I FL F V P E pol en", "gx": "F"}, {"run": 1}, ""],
+ ["Ο αγωγός είναι η πηγή", "r", {"kd": "v", "B": 1, "l": 1, "r": 2, "R1": 2, "v": 4, "d": 20, "hq": "V", "gx": "I"}, [{"run": 1}, {"r": 0, "run": 1}], ""],
+ ["Διπλάσια ταχύτητα, ίδια διαδρομή", "r", {"kd": "v", "B": 1, "l": 1, "r": 2, "R1": 2, "R2": 2, "two": "2", "sw": 1, "v": 3, "d": 30, "gx": "I"}, [{"run": 1}, {"v": 6, "run": 1, "gh": 1}], ""],
+ ["Πού πηγαίνει η ισχύς όταν υπάρχει τριβή;", "r", {"kd": "v", "B": 2, "l": 1, "r": 10, "R1": 90, "v": 5, "T": 0.8, "d": 20, "hq": "P F en", "gx": "F"}, [{"run": 1}, {"T": 0, "run": 1}], ""],
+ ["Κλείνει ο διακόπτης", "r", {"kd": "v", "B": 2, "l": 0.5, "r": 2, "R1": 3, "R2": 6, "two": "2", "sw": 0, "v": 20, "T": 6, "d": 40, "gx": "F"}, {"sw": 1, "run": 1, "gh": 1}, ""],
+ ["Εκτόξευση: τι κίνηση κάνει;", "r", {"kd": "u", "B": 2, "l": 1, "m": 0.2, "r": 2, "R1": 2, "v0": 10, "hq": "a FL", "gx": "v"}, {"run": 1, "tv": 5}, ""],
+ ["Πόσο μακριά θα φτάσει;", "r", {"kd": "u", "B": 2, "l": 1, "m": 0.2, "r": 2, "R1": 2, "v0": 10, "mkx": 2, "gx": "x"}, {"v0": 20, "run": 1, "gh": 1}, ""],
+ ["Πού πήγε η κινητική ενέργεια;", "r", {"kd": "u", "B": 2, "l": 1, "m": 0.2, "r": 2, "R1": 2, "v0": 10, "hq": "en", "gx": "v"}, [{"run": 1}, {"R1": 6, "run": 1}], ""],
+ ["Σταθερή δύναμη από την ηρεμία", "r", {"kd": "F", "B": 2, "l": 1, "m": 0.5, "r": 0.6, "R1": 1, "F": 10, "v0": 0, "hq": "vt a FL", "gx": "v"}, [{"run": 1, "tv": 2}, {"cont": 1}], ""],
+ ["Τι αλλάζει την οριακή ταχύτητα;", "r", {"kd": "F", "B": 2, "l": 1, "m": 0.5, "r": 0.6, "R1": 1, "F": 10, "v0": 0, "gx": "v"}, [{"R1": 2.6, "run": 1, "gh": 1}, {"base": 1, "m": 1, "run": 1, "gh": 1}], ""],
+ ["Καταργούμε τη δύναμη", "r", {"kd": "F", "B": 2, "l": 1, "m": 0.5, "r": 0.6, "R1": 1, "F": 10, "v0": 4, "sk": 1, "gx": "v"}, {"F": 0, "run": 1}, ""],
+ ["Σταθερή επιτάχυνση", "r", {"kd": "c", "B": 1, "l": 1, "m": 0.5, "r": 0.6, "R1": 0.4, "v0": 4, "al": 2, "hq": "F FL a", "gx": "F"}, {"run": 1, "to": 3}, ""],
+ ["Η δύναμη σταθεροποιείται", "r", {"kd": "c", "B": 1, "l": 1, "m": 0.5, "r": 0.6, "R1": 0.4, "v0": 4, "al": 2, "t": 4, "gx": "v"}, {"ev": {"t": 4, "k": "hold"}, "t": 4, "cont": 1}, ""],
+ ["Ράβδος που πέφτει", "y", {"B": 2, "l": 0.5, "m": 0.3, "r": 0.6, "R1": 0.4, "v0": 0, "T": 0, "hq": "vt a FL", "gx": "v"}, [{"run": 1, "tv": 1.5}, {"cont": 1}], ""],
+ ["Ενέργεια στην πτώση", "y", {"B": 2, "l": 0.5, "m": 0.3, "r": 0.6, "R1": 0.4, "v0": 0, "T": 0, "hq": "en", "gx": "v"}, {"run": 1, "tx": 3.6}, ""],
+ ["Εκτόξευση προς τα πάνω", "y", {"B": 2, "l": 0.5, "m": 0.3, "r": 0.6, "R1": 0.4, "v0": -3, "T": 0, "hq": "FL a I V", "gx": "F"}, [{}, {"run": 1, "top": 1}], ""],
+ ["Πιο γρήγορα από την οριακή", "y", {"B": 2, "l": 0.5, "m": 0.5, "r": 0.1, "R1": 0.4, "T": 2, "v0": 2, "hq": "vt a", "gx": "v"}, [{"run": 1}, {"v0": 1, "run": 1, "gh": 1}], ""],
+ ["Είσοδος, παραμονή, έξοδος", "f", {"fk": "x", "l": 2, "b": 2, "Rp": 2, "v": 1, "B": 4, "d": 6, "hq": "I pol V F en q", "gx": "I"}, {"run": 1}, ""],
+ ["Η τάση στην πλευρά ΚΛ", "f", {"fk": "x", "l": 2, "b": 2, "Rp": 2, "v": 1, "B": 4, "d": 6, "hq": "V", "gx": "V"}, {"run": 1}, ""],
+ ["Φορτίο από μια διατομή", "f", {"fk": "x", "l": 2, "b": 2, "Rp": 2, "v": 1, "B": 4, "d": 6, "hq": "q", "gx": "I"}, [{"run": 1}, {"v": 2, "run": 1, "gh": 1}], ""],
+ ["Η δύναμη σε κάθε φάση", "f", {"fk": "x", "l": 1, "b": 2, "Rp": 1.6, "v": 0.4, "B": 2, "d": 4, "T": 2, "hq": "F en", "gx": "F"}, {"run": 1}, ""],
+ ["Πλαίσιο που πέφτει από το όριο", "f", {"fk": "y", "l": 2, "b": 5, "m": 0.4, "Rp": 10, "B": 2, "h0": 0, "hq": "vt a FL", "gx": "v"}, {"run": 1}, ""],
+ ["Το ίδιο πλαίσιο από ψηλά", "f", {"fk": "y", "l": 2, "b": 5, "m": 0.4, "Rp": 10, "B": 2, "h0": 0, "gx": "v"}, {"h0": 0.8, "run": 1, "gh": 1}, ""],
+ ["ΗΕΔ και μήκος", "w", {"wk": "e", "B": 0.5, "len": 1, "c": 1, "rm": 3, "R": 2, "sw": 0, "w": 100, "gx": "El"}, [{"len": 2, "c": 2, "run": 1}, {"base": 1, "w": 200, "run": 1, "gx": "Ew"}], ""],
+ ["Κέντρο ή περιφέρεια θετική;", "w", {"wk": "e", "B": 0.5, "len": 1, "c": 1, "rm": 3, "R": 2, "sw": 1, "w": 100, "hq": "pol"}, [{"run": 1}, {"bd": -1, "run": 1}, {"dir": -1, "run": 1}], ""],
+ ["Πόση δύναμη στο άκρο;", "w", {"wk": "e", "B": 0.5, "len": 1, "c": 1, "rm": 3, "R": 2, "sw": 1, "w": 100, "hq": "F"}, [{"run": 1}, {"fp": "m", "run": 1}], ""],
+ ["Επαφή σε ενδιάμεσο σημείο", "w", {"wk": "e", "B": 2, "len": 1.6, "c": 1, "rm": 0.4, "R": 0.1, "sw": 1, "w": 1, "hq": "E I V F"}, [{"run": 1}, {"len": 2, "run": 1}], ""],
+ ["Τάση σε τμήμα χωρίς ρεύμα", "w", {"wk": "e", "B": 0.2, "len": 2, "c": 1, "rm": 2, "R": 3, "sw": 1, "w": 100, "hq": "E I V F"}, [{"run": 1}, {"sw": 0, "run": 1}], ""],
+ ["Άξονας σε ενδιάμεσο σημείο", "w", {"wk": "m", "B": 1, "len": 3, "ax": 1, "w": 10, "hq": "E V"}, [{"run": 1}, {"ax": 1.5, "run": 1}], ""],
+ ["Δίσκος Faraday", "w", {"wk": "d", "B": 2, "a": 0.2, "R": 0.1, "w": 10, "hq": "E I P"}, [{"run": 1}, {"w": 2.5, "run": 1, "gx": "Ew"}], ""]
+];
+/* Flashcards: [μπροστά, πίσω] — LaTeX ανάμεσα σε $…$ (MathJax κατά το build) */
+const cards=[
+ ["Πόση ΗΕΔ εμφανίζεται στα άκρα αγωγού μήκους $\\ell$ που κινείται με ταχύτητα $\\upsilon$ μέσα σε ομογενές πεδίο B, και πότε ισχύει η σχέση;", "$E_{επ} = B\\upsilon\\ell$. Ισχύει όταν ο αγωγός, η ταχύτητα και το B είναι κάθετα ανά δύο."],
+ ["Σε ποιες περιπτώσεις ένας αγωγός κινείται μέσα σε ομογενές πεδίο χωρίς να εμφανίζεται ΗΕΔ στα άκρα του;", "Όταν δεν «κόβει» δυναμικές γραμμές: η ταχύτητα είναι παράλληλη στο B ή παράλληλη στον ίδιο τον αγωγό."],
+ ["Γιατί ένας αγωγός που κινείται κάθετα σε μαγνητικό πεδίο γίνεται πηγή;", "Τα ελεύθερα ηλεκτρόνια κινούνται μαζί του και δέχονται μαγνητική δύναμη. Μαζεύονται στο ένα άκρο, που γίνεται αρνητικό, και το άλλο άκρο μένει θετικό."],
+ ["Αγωγός κινείται μέσα σε πεδίο χωρίς να συνδέεται σε κύκλωμα. Έχει ΗΕΔ; Διαρρέεται από ρεύμα;", "Έχει ΗΕΔ $B\\upsilon\\ell$ στα άκρα του. Με σταθερή ταχύτητα δεν διαρρέεται από ρεύμα, γιατί δεν υπάρχει κλειστό κύκλωμα."],
+ ["Τι αλλάζει στην πολικότητα του αγωγού αν αντιστραφεί μόνο το B, και τι αν αντιστραφούν μαζί το B και η ταχύτητα;", "Με μία αντιστροφή αλλάζει η πολικότητα. Με δύο μένει ίδια."],
+ ["Πώς βρίσκουμε το ρεύμα όταν ένας αγωγός κινείται σε ράγες που κλείνουν με αντιστάτη;", "$I = \\dfrac{B\\upsilon\\ell}{R_{ολ}}$, όπου η $R_{ολ}$ περιλαμβάνει και την αντίσταση r του αγωγού."],
+ ["Ποιον ρόλο έχει ο κινούμενος αγωγός στο κύκλωμα και ποιον η αντίστασή του;", "Είναι η πηγή του κυκλώματος και η αντίστασή του r είναι η εσωτερική αντίσταση της πηγής."],
+ ["Πόση είναι η τάση στα άκρα του κινούμενου αγωγού ΚΛ όταν διαρρέεται από ρεύμα I και θετικός πόλος είναι το Κ;", "$V_{ΚΛ} = E_{επ} - Ir$, η πολική τάση. Είναι ίση με την ΗΕΔ μόνο αν $r = 0$ ή $I = 0$."],
+ ["Πόση είναι η δύναμη Laplace στον κινούμενο αγωγό και ποια φορά έχει;", "$F_L = BI\\ell = \\dfrac{B^2\\ell^2\\upsilon}{R_{ολ}}$, πάντα αντίρροπη της ταχύτητας. Είναι ανάλογη της $\\upsilon$, όχι του $\\upsilon^2$."],
+ ["Γιατί χρειάζεται εξωτερική δύναμη για να κινείται ο αγωγός με σταθερή ταχύτητα, ακόμη και χωρίς τριβές;", "Για να εξουδετερώνει τη δύναμη Laplace: $F = F_L$. Αν υπάρχει τριβή, $F = F_L + T$."],
+ ["Πού πηγαίνει η ισχύς της εξωτερικής δύναμης όταν ο αγωγός κινείται με σταθερή ταχύτητα;", "Σε θερμότητα Joule και, αν υπάρχει τριβή, σε θερμότητα τριβής: $F\\upsilon = I^2R_{ολ} + T\\upsilon$."],
+ ["Πόσο φορτίο περνά από μια διατομή όταν ο αγωγός μετατοπίζεται κατά $\\Delta x$; Εξαρτάται από την ταχύτητα;", "$q = \\dfrac{B\\ell\\,\\Delta x}{R_{ολ}}$. Δεν εξαρτάται από την ταχύτητα."],
+ ["Τι γίνεται με τη δύναμη που χρειάζεται για σταθερή ταχύτητα, αν συνδέσουμε παράλληλα στον R και δεύτερο αντιστάτη;", "Μεγαλώνει: η $R_{ολ}$ μικραίνει, το ρεύμα μεγαλώνει, άρα μεγαλώνει και η $F_L$."],
+ ["Ένας αγωγός εκτοξεύεται σε λείες οριζόντιες ράγες χωρίς εξωτερική δύναμη. Τι κίνηση κάνει;", "Επιβραδυνόμενη με μειούμενη επιβράδυνση. Η υ, το I και η $F_L$ τείνουν μαζί στο μηδέν."],
+ ["Αγωγός εκτοξεύεται σε λείες ράγες και σταματά. Πόση θερμότητα παράγεται και πώς μοιράζεται στις R και r;", "Συνολικά $\\tfrac12 m\\upsilon_0^2$, ανάλογα με τις αντιστάσεις: $Q_R = \\dfrac{R}{R+r}Q$."],
+ ["Γιατί δεν χρησιμοποιούμε τον τύπο $Q = I^2Rt$ όταν ο αγωγός επιβραδύνεται;", "Γιατί το ρεύμα δεν είναι σταθερό. Χρησιμοποιούμε τη διατήρηση της ενέργειας."],
+ ["Πώς βρίσκουμε τη μετατόπιση ενός αγωγού που εκτοξεύεται, αφού η κίνηση δεν είναι ομαλά επιβραδυνόμενη;", "Από το φορτίο: $\\Delta x = \\dfrac{qR_{ολ}}{B\\ell}$. Μέχρι να σταματήσει $q = \\dfrac{m\\upsilon_0}{B\\ell}$."],
+ ["Σε ακίνητο αγωγό πάνω σε λείες ράγες ασκούμε σταθερή δύναμη F. Τι κίνηση κάνει;", "Επιταχυνόμενη με μειούμενη επιτάχυνση, γιατί η $F_L$ μεγαλώνει με την ταχύτητα. Πλησιάζει την οριακή ταχύτητα."],
+ ["Πόση είναι η οριακή ταχύτητα αγωγού με σταθερή δύναμη F σε λείες ράγες; Εξαρτάται από τη μάζα;", "$\\upsilon_{ορ} = \\dfrac{FR_{ολ}}{B^2\\ell^2}$, από τη συνθήκη $F = F_L$. Δεν εξαρτάται από τη μάζα."],
+ ["Πώς μεταβάλλεται με τον χρόνο η δύναμη που χρειάζεται για να κινείται ο αγωγός σε λείες ράγες με σταθερή επιτάχυνση;", "Αυξάνεται γραμμικά: $F = m\\alpha + \\dfrac{B^2\\ell^2(\\upsilon_0 + \\alpha t)}{R_{ολ}}$."],
+ ["Ο αγωγός κινείται με οριακή ταχύτητα σε λείες ράγες και καταργούμε τη δύναμη F. Τι συμβαίνει;", "Η $F_L$ μένει μόνη της και τον επιβραδύνει μέχρι να σταματήσει. Όλη η κινητική του ενέργεια γίνεται θερμότητα Joule."],
+ ["Ένας αγωγός αφήνεται να πέσει σε κατακόρυφες ράγες μέσα σε οριζόντιο πεδίο. Τι κίνηση κάνει;", "Ξεκινά με επιτάχυνση g, που μειώνεται συνεχώς, και πλησιάζει την οριακή ταχύτητα."],
+ ["Πόσο είναι το ρεύμα και πόση η ταχύτητα στην οριακή κίνηση αγωγού που πέφτει χωρίς τριβές;", "Από $mg = BI\\ell$: $I = \\dfrac{mg}{B\\ell}$ και $\\upsilon_{ορ} = \\dfrac{mgR_{ολ}}{B^2\\ell^2}$."],
+ ["Ο αγωγός πέφτει με την οριακή ταχύτητα, χωρίς τριβές. Σε τι μετατρέπεται η δυναμική του ενέργεια;", "Όλη σε θερμότητα Joule, με ρυθμό $mg\\upsilon_{ορ} = I^2R_{ολ}$. Η κινητική ενέργεια μένει σταθερή."],
+ ["Αγωγός εκτοξεύεται προς τα πάνω σε κατακόρυφες ράγες. Γιατί στην άνοδο η επιτάχυνσή του είναι μεγαλύτερη από g;", "Γιατί η $F_L$ είναι αντίρροπη της ταχύτητας, άρα έχει φορά προς τα κάτω, όπως και το βάρος."],
+ ["Τι κάνει ένας αγωγός που εκτοξεύεται προς τα κάτω με ταχύτητα μεγαλύτερη από την οριακή;", "Επιβραδύνεται και πλησιάζει την ίδια οριακή ταχύτητα. Αυτή δεν εξαρτάται από την αρχική."],
+ ["Ένα πλαίσιο περνά μέσα από ζώνη ομογενούς πεδίου. Πότε διαρρέεται από ρεύμα;", "Μόνο στην είσοδο και στην έξοδο, όσο αλλάζει η ροή. Τα δύο ρεύματα έχουν αντίθετη φορά."],
+ ["Πλαίσιο κινείται ολόκληρο μέσα στο πεδίο. Γιατί δεν διαρρέεται από ρεύμα, αφού οι πλευρές του κόβουν γραμμές;", "Οι δύο απέναντι πλευρές έχουν ίσες ΗΕΔ $B\\upsilon\\ell$, που αλληλοαναιρούνται. Αλλιώς: η ροή δεν αλλάζει."],
+ ["Πώς βρίσκουμε την τάση στα άκρα μιας πλευράς του πλαισίου;", "Αν η πλευρά είναι η πηγή, $E_{επ} - IR_{πλευράς}$. Αν δεν κόβει γραμμές, $IR_{πλευράς}$. Αν $I = 0$, όση είναι η ΗΕΔ της."],
+ ["Πόσο φορτίο περνά από μια διατομή του πλαισίου στην είσοδο και πόσο αλγεβρικά σε όλη τη διέλευση;", "Στην είσοδο $\\dfrac{BA}{R_{πλ}}$, με A το εμβαδόν του. Σε όλη τη διέλευση μηδέν."],
+ ["Πόση δύναμη χρειάζεται για να περάσει το πλαίσιο με σταθερή ταχύτητα από το πεδίο, χωρίς τριβές;", "Στην είσοδο και στην έξοδο $\\dfrac{B^2\\ell^2\\upsilon}{R_{πλ}}$, με την ίδια φορά. Όσο είναι ολόκληρο μέσα, μηδέν."],
+ ["Ένα πλαίσιο πέφτει και μπαίνει σε οριζόντιο πεδίο. Πότε επιταχύνεται και πότε επιβραδύνεται στην είσοδο;", "Επιταχύνεται αν μπαίνει με ταχύτητα μικρότερη από την $\\upsilon_{ορ} = \\dfrac{mgR_{πλ}}{B^2\\ell^2}$. Επιβραδύνεται αν μπαίνει με μεγαλύτερη."],
+ ["Τι επιτάχυνση έχει το πλαίσιο που πέφτει όταν βρίσκεται ολόκληρο μέσα στο ομογενές πεδίο;", "g, γιατί δεν υπάρχουν ρεύμα και δύναμη Laplace."],
+ ["Πόση ΗΕΔ εμφανίζεται σε αγωγό που στρέφεται γύρω από το ένα άκρο του, κάθετα στο πεδίο;", "$E_{επ} = \\tfrac12 B\\omega\\ell^2$, γιατί η μέση ταχύτητα των σημείων του είναι $\\dfrac{\\omega\\ell}{2}$."],
+ ["Τι γίνεται με την ΗΕΔ στρεφόμενου αγωγού αν διπλασιαστεί το μήκος του και τι αν διπλασιαστεί η γωνιακή ταχύτητα;", "Με διπλάσιο μήκος τετραπλασιάζεται. Με διπλάσια ω διπλασιάζεται."],
+ ["Από τι εξαρτάται αν το κέντρο στρεφόμενου αγωγού είναι ο θετικός ή ο αρνητικός πόλος;", "Από τη φορά περιστροφής και από τη φορά του B. Αν αλλάξει μία από τις δύο, αντιστρέφεται."],
+ ["Στρεφόμενος αγωγός ακουμπά στον κυκλικό αγωγό με ενδιάμεσο σημείο του. Ποιο μήκος και ποια αντίσταση μετράνε στο κύκλωμα;", "Μόνο του τμήματος από τον άξονα έως το σημείο επαφής. Το υπόλοιπο έχει ΗΕΔ, αλλά δεν διαρρέεται από ρεύμα."],
+ ["Πόση δύναμη πρέπει να ασκούμε στο άκρο στρεφόμενου αγωγού για σταθερή ω, όταν διαρρέεται όλος από ρεύμα;", "$F = \\dfrac{F_L}{2}$. Η $F_L$ ασκείται στο μέσο του αγωγού και οι ροπές πρέπει να είναι αντίθετες."],
+ ["Ένας αγωγός στρέφεται γύρω από σημείο που τον χωρίζει σε τμήματα $\\ell_1$ και $\\ell_2$. Πόση είναι η τάση στα άκρα του;", "$\\tfrac12 B\\omega\\left\\lvert\\ell_1^2 - \\ell_2^2\\right\\rvert$, γιατί οι δύο ΗΕΔ αφαιρούνται. Αν ο άξονας είναι στο μέσο, μηδέν."],
+ ["Πόση ΗΕΔ δίνει ένας δίσκος Faraday ακτίνας a και ανάμεσα σε ποια σημεία;", "$\\tfrac12 B\\omega a^2$, ανάμεσα στο κέντρο και σε κάθε σημείο της περιφέρειας. Είναι σαν πολλές ακτίνες συνδεδεμένες παράλληλα."]
+];
+/* Ερωτήσεις: [εκφώνηση, σωστή, λάθος…] */
+const questions=[
+ ["Ευθύγραμμος αγωγός μήκους $\\ell$ κινείται με ταχύτητα $\\upsilon$ μέσα σε ομογενές πεδίο B. Ο αγωγός, η ταχύτητα και το B είναι κάθετα ανά δύο. Η ΗΕΔ στα άκρα του είναι:", "$B\\upsilon\\ell$", "$\\tfrac12 B\\upsilon\\ell$", "$B\\upsilon\\ell^2$", "0"],
+ ["Ένας αγωγός μήκους $\\ell$ κινείται με ταχύτητα $\\upsilon$ παράλληλη στις δυναμικές γραμμές ομογενούς πεδίου B. Η ΗΕΔ στα άκρα του είναι:", "0", "$B\\upsilon\\ell$", "$\\tfrac12 B\\upsilon\\ell$", "$2B\\upsilon\\ell$"],
+ ["Ένας αγωγός μήκους $\\ell$ κινείται κάθετα στις δυναμικές γραμμές ομογενούς πεδίου B, με ταχύτητα $\\upsilon$ παράλληλη στο μήκος του. Η ΗΕΔ στα άκρα του είναι:", "0", "$B\\upsilon\\ell$", "$\\tfrac12 B\\upsilon\\ell$", "$2B\\upsilon\\ell$"],
+ ["Ένας αγωγός που δεν συνδέεται σε κύκλωμα κινείται με σταθερή ταχύτητα κάθετα σε ομογενές πεδίο. Ο αγωγός:", "έχει ΗΕΔ στα άκρα του, αλλά δεν διαρρέεται από ρεύμα", "έχει ΗΕΔ στα άκρα του και διαρρέεται από σταθερό ρεύμα", "δεν έχει ΗΕΔ, γιατί δεν υπάρχει κλειστό κύκλωμα", "δεν έχει ούτε ΗΕΔ ούτε ελεύθερα ηλεκτρόνια στα άκρα του"],
+ ["Κατακόρυφος αγωγός κινείται προς τα δεξιά μέσα σε ομογενές πεδίο με φορά προς τη σελίδα. Θετικό φορτίο εμφανίζεται:", "στο πάνω άκρο του", "στο κάτω άκρο του", "στο μέσο του", "σε κανένα σημείο του"],
+ ["Ένας αγωγός κινείται κάθετα σε ομογενές πεδίο και το άκρο του Κ είναι θετικό. Αν αντιστρέψουμε ταυτόχρονα τη φορά του πεδίου και τη φορά της ταχύτητας:", "το Κ μένει θετικό", "το Κ γίνεται αρνητικό", "η ΗΕΔ μηδενίζεται", "η ΗΕΔ διπλασιάζεται"],
+ ["Οριζόντιος αγωγός, που δεν συνδέεται σε κύκλωμα, αφήνεται να πέσει ελεύθερα μέσα σε οριζόντιο ομογενές πεδίο κάθετο σε αυτόν. Η ΗΕΔ στα άκρα του:", "αυξάνεται ανάλογα με τον χρόνο", "είναι σταθερή", "αυξάνεται ανάλογα με το τετράγωνο του χρόνου", "αυξάνεται και σταθεροποιείται σε μια οριακή τιμή"],
+ ["Μεταλλική ράβδος απομακρύνεται με σταθερή ταχύτητα από ευθύγραμμο ρευματοφόρο αγωγό μεγάλου μήκους, μένοντας παράλληλη σε αυτόν. Η ΗΕΔ στα άκρα της:", "μειώνεται συνεχώς", "είναι σταθερή", "αυξάνεται συνεχώς", "είναι συνεχώς μηδέν"],
+ ["Μια μεταλλική ράβδος και ένας λαμπτήρας, συνδεδεμένος στα άκρα της με σύρματα, κινούνται όλα μαζί με σταθερή ταχύτητα μέσα σε ομογενές πεδίο. Ο λαμπτήρας:", "δεν φωτοβολεί", "φωτοβολεί σταθερά", "φωτοβολεί με μεταβαλλόμενη ένταση", "φωτοβολεί μόνο αν η ταχύτητα είναι μεγάλη"],
+ ["Αγωγός μήκους 0,5 m κινείται με 15 m/s κάθετα σε ομογενές πεδίο $B = 0{,}2\\ \\text{T}$. Αγωγός, ταχύτητα και πεδίο είναι κάθετα ανά δύο. Η ΗΕΔ στα άκρα του είναι:", "1,5 V", "0,75 V", "3 V", "6 V"],
+ ["Αγωγός μήκους $\\ell$ κινείται με ταχύτητα $\\upsilon$ πάνω σε ράγες, κάθετα σε πεδίο B. Η συνολική αντίσταση του κυκλώματος είναι $R_{ολ}$. Η ένταση του ρεύματος είναι:", "$\\dfrac{B\\upsilon\\ell}{R_{ολ}}$", "$\\dfrac{B\\upsilon\\ell}{2R_{ολ}}$", "$\\dfrac{B^2\\upsilon\\ell^2}{R_{ολ}}$", "$B\\upsilon\\ell R_{ολ}$"],
+ ["Αγωγός με αντίσταση r κινείται σε ράγες που κλείνουν με αντιστάτη R. Στο κύκλωμα ο αγωγός είναι:", "η πηγή, και η r είναι η εσωτερική της αντίσταση", "η πηγή, και η r δεν επηρεάζει το ρεύμα", "ένας απλός αντιστάτης σε σειρά με τον R", "ένας απλός αντιστάτης παράλληλος στον R"],
+ ["Αγωγός κινείται σε λείες οριζόντιες ράγες που σχηματίζουν κλειστό κύκλωμα, κάθετα σε ομογενές πεδίο. Για να μένει σταθερή η ταχύτητά του, η εξωτερική δύναμη πρέπει να είναι:", "ίση κατά μέτρο με τη δύναμη Laplace", "μηδέν, γιατί δεν υπάρχουν τριβές", "μεγαλύτερη από τη δύναμη Laplace", "ίση με το βάρος του αγωγού"],
+ ["Αγωγός κινείται σε ράγες που σχηματίζουν κλειστό κύκλωμα μέσα σε ομογενές πεδίο. Η δύναμη Laplace στον αγωγό είναι:", "αντίρροπη της ταχύτητάς του", "ομόρροπη της ταχύτητάς του", "παράλληλη στις δυναμικές γραμμές", "παράλληλη στον αγωγό"],
+ ["Σωστό ή λάθος: «Η δύναμη Laplace στον αγωγό που κινείται σε ράγες είναι ανάλογη του τετραγώνου της ταχύτητάς του.»", "Λάθος", "Σωστό"],
+ ["Αγωγός χωρίς αντίσταση κινείται με σταθερή ταχύτητα $\\upsilon$ σε λείες ράγες που κλείνουν με αντιστάτη R. Η ισχύς της εξωτερικής δύναμης είναι:", "$\\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$\\dfrac{B^2\\upsilon\\ell^2}{R}$", "$\\dfrac{B^2\\upsilon^2\\ell^2}{2R}$", "$\\dfrac{B\\upsilon\\ell}{R}$"],
+ ["Αγωγός μήκους $\\ell$ κινείται σε ράγες κάθετα σε πεδίο B, με συνολική αντίσταση R. Όταν μετατοπιστεί κατά d, από μια διατομή του περνά φορτίο:", "$\\dfrac{B\\ell d}{R}$", "$\\dfrac{2B\\ell d}{R}$", "$\\dfrac{B\\ell d}{R^2}$", "$\\dfrac{B\\ell d}{2R}$"],
+ ["Αγωγός μήκους $\\ell$ και αντίστασης R κινείται με σταθερή ταχύτητα $\\upsilon$ σε ράγες που κλείνουν με αντιστάτη επίσης R, κάθετα σε πεδίο B. Η τάση στα άκρα του αγωγού έχει μέτρο:", "$\\tfrac12 B\\upsilon\\ell$", "$B\\upsilon\\ell$", "$\\tfrac14 B\\upsilon\\ell$", "$2B\\upsilon\\ell$"],
+ ["Αγωγός ΚΛ χωρίς αντίσταση κινείται σε ράγες που κλείνουν με αντιστάτη, κάθετα σε πεδίο B. Θετικός πόλος είναι το Κ. Η διαφορά δυναμικού $V_{ΛΚ}$ είναι:", "$-B\\upsilon\\ell$", "$B\\upsilon\\ell$", "$-\\tfrac12 B\\upsilon\\ell$", "0"],
+ ["Αγωγός μήκους $\\ell$ και αντίστασης R κινείται σε λείες ράγες κάθετα σε πεδίο B και τροφοδοτεί λαμπτήρα αντίστασης R και ισχύος κανονικής λειτουργίας P. Ο λαμπτήρας λειτουργεί κανονικά όταν η ταχύτητα είναι:", "$\\dfrac{2}{B\\ell}\\sqrt{PR}$", "$\\dfrac{1}{B\\ell}\\sqrt{PR}$", "$\\dfrac{3}{B\\ell}\\sqrt{PR}$", "$\\dfrac{1}{2B\\ell}\\sqrt{PR}$"],
+ ["Αγωγός ΑΓ μήκους $3\\ell$ και αντίστασης $3R$ κινείται με ταχύτητα $\\upsilon$ πάνω σε ράγες που απέχουν $\\ell$ και κλείνουν με αντιστάτη R, κάθετα σε πεδίο B. Η τάση στα άκρα Α και Γ έχει μέτρο:", "$2{,}5B\\upsilon\\ell$", "$3B\\upsilon\\ell$", "$2B\\upsilon\\ell$", "$0{,}5B\\upsilon\\ell$"],
+ ["Αγωγός ΚΛ με αντίσταση 2 Ω κινείται σε ράγες με ΗΕΔ 12 V. Το κύκλωμα κλείνει με αντιστάτες 3 Ω και 6 Ω συνδεδεμένους παράλληλα. Το ρεύμα στον αγωγό και η τάση στα άκρα του είναι:", "3 A και 6 V", "3 A και 12 V", "1 A και 12 V", "6 A και 12 V"],
+ ["Αγωγός με $\\ell = 1\\ \\text{m}$ και $r = 10\\ \\Omega$ κινείται με 5 m/s σε ράγες που κλείνουν με αντιστάτη 90 Ω. Η τάση στα άκρα του αντιστάτη είναι 9 V. Η ένταση του πεδίου B είναι:", "2 T", "1,8 T", "0,2 T", "18 T"],
+ ["Αγωγός μήκους 1 m κινείται με σταθερή ταχύτητα σε ράγες, κάθετα σε πεδίο 2 T, διαρρέεται από 0,1 A και δέχεται τριβή 0,8 N. Η εξωτερική δύναμη είναι:", "1 N", "0,2 N", "0,6 N", "0,8 N"],
+ ["Αγωγός με $\\ell = 1\\ \\text{m}$ και $r = 10\\ \\Omega$ κινείται με σταθερή ταχύτητα 20 m/s σε λείες ράγες, κάθετα σε πεδίο 1 T. Το κύκλωμα κλείνει με αντιστάτη 10 Ω. Η ισχύς της εξωτερικής δύναμης είναι:", "20 W", "10 W", "40 W", "1 W"],
+ ["Ράβδος μάζας 6 kg κινείται με σταθερή ταχύτητα σε οριζόντιες ράγες με δύναμη $F = 10\\ \\text{N}$, κάθετα σε πεδίο με $B\\ell = 1\\ \\text{T}\\cdot\\text{m}$. Σε 5 s περνά από μια διατομή της φορτίο 20 C. Με $g = 10\\ \\text{m/s}^2$, ο συντελεστής τριβής ολίσθησης είναι:", "0,1", "0,17", "0,07", "0,2"],
+ ["Ομογενής ράβδος ΚΛ μήκους 1 m και αντίστασης 20 Ω κινείται σε ράγες που απέχουν 0,5 m. Η ΗΕΔ σε όλη τη ράβδο είναι 16 V και το τμήμα ανάμεσα στις ράγες διαρρέεται από 0,5 A. Η τάση στα άκρα της ράβδου είναι:", "11 V", "6 V", "16 V", "3 V"],
+ ["Αγωγός εκτοξεύεται σε λείες οριζόντιες ράγες που κλείνουν με αντιστάτη, κάθετα σε ομογενές πεδίο, χωρίς εξωτερική δύναμη. Η κίνησή του είναι:", "επιβραδυνόμενη με μειούμενη επιβράδυνση", "ομαλά επιβραδυνόμενη", "επιβραδυνόμενη με αυξανόμενη επιβράδυνση", "ευθύγραμμη ομαλή"],
+ ["Αγωγός μάζας m, χωρίς αντίσταση, εκτοξεύεται με $\\upsilon_0$ σε λείες οριζόντιες ράγες που κλείνουν με αντιστάτη R. Μέχρι να σταματήσει, στον R παράγεται θερμότητα:", "$\\tfrac12 m\\upsilon_0^2$", "$m\\upsilon_0^2$", "$\\tfrac14 m\\upsilon_0^2$", "$2m\\upsilon_0^2$"],
+ ["Αγωγός μάζας m εκτοξεύεται με $\\upsilon_0$ σε λείες οριζόντιες ράγες μέσα σε ομογενές πεδίο. Το έργο της δύναμης Laplace μέχρι να σταματήσει είναι:", "$-\\tfrac12 m\\upsilon_0^2$", "$\\tfrac12 m\\upsilon_0^2$", "$-m\\upsilon_0^2$", "0"],
+ ["Αγωγός εκτοξεύεται σε ράγες και επιβραδύνεται λόγω της δύναμης Laplace. Δεν υπολογίζουμε τη θερμότητα με τον τύπο $Q = I_0^2Rt$, όπου $I_0$ το αρχικό ρεύμα, γιατί:", "το ρεύμα δεν είναι σταθερό", "ο νόμος του Joule δεν ισχύει για επαγωγικά ρεύματα", "ο αγωγός δεν έχει αντίσταση", "η θερμότητα παράγεται μόνο στις ράγες"],
+ ["Σε ακίνητο αγωγό πάνω σε λείες οριζόντιες ράγες, μέσα σε ομογενές πεδίο, ασκείται σταθερή δύναμη F. Μέχρι να αποκτήσει πρακτικά την οριακή του ταχύτητα, ο αγωγός κάνει κίνηση:", "επιταχυνόμενη με μειούμενη επιτάχυνση", "ομαλά επιταχυνόμενη", "επιταχυνόμενη με αυξανόμενη επιτάχυνση", "ευθύγραμμη ομαλή"],
+ ["Αγωγός κινείται με την οριακή του ταχύτητα σε λείες οριζόντιες ράγες, με σταθερή δύναμη F. Η ισχύς της F μετατρέπεται:", "όλη σε θερμότητα Joule", "όλη σε κινητική ενέργεια", "η μισή σε κινητική ενέργεια και η μισή σε θερμότητα Joule", "σε τίποτα, γιατί η ισχύς της είναι μηδέν"],
+ ["Αγωγός κινείται σε λείες οριζόντιες ράγες με σταθερή επιτάχυνση α, ομόρροπη της ταχύτητας, μέσα σε ομογενές πεδίο. Η εξωτερική δύναμη F:", "αυξάνεται γραμμικά με τον χρόνο", "είναι σταθερή", "μειώνεται γραμμικά με τον χρόνο", "αυξάνεται ανάλογα με το τετράγωνο του χρόνου"],
+ ["Αγωγός μήκους $\\ell$ ξεκινά από την ηρεμία σε λείες οριζόντιες ράγες με σταθερή δύναμη F, κάθετα σε πεδίο B, με συνολική αντίσταση R. Η οριακή του ταχύτητα είναι:", "$\\dfrac{FR}{B^2\\ell^2}$", "$\\dfrac{FR}{B\\ell}$", "$\\dfrac{F^2R}{B^2\\ell^2}$", "$\\dfrac{F}{B^2\\ell^2R}$"],
+ ["Αγωγός μάζας m και αντίστασης R εκτοξεύεται σε λείες οριζόντιες ράγες που κλείνουν με αντιστάτη επίσης R, κάθετα σε πεδίο B. Όταν έχει ταχύτητα $\\upsilon$, ο ρυθμός μεταβολής της ταχύτητάς του είναι:", "$-\\dfrac{B^2\\upsilon\\ell^2}{2mR}$", "$-\\dfrac{B^2\\upsilon\\ell^2}{mR}$", "$-\\dfrac{B^2\\upsilon^2\\ell^2}{2mR}$", "$\\dfrac{B^2\\upsilon\\ell^2}{2mR}$"],
+ ["Αγωγός εκτοξεύεται σε λείες οριζόντιες ράγες, κάθετα σε πεδίο B, με συνολική αντίσταση R. Όταν έχει ταχύτητα $\\upsilon$, ο ρυθμός μεταβολής της κινητικής του ενέργειας είναι:", "$-\\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$\\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$-\\dfrac{B^2\\upsilon\\ell^2}{R}$", "0"],
+ ["Αγωγός κινείται σε λείες οριζόντιες ράγες με σταθερή δύναμη F και αποκτά οριακή ταχύτητα $\\upsilon_{ορ}$. Με αγωγό διπλάσιας μάζας, ίδιου μήκους και ίδιας αντίστασης, η οριακή ταχύτητα είναι:", "$\\upsilon_{ορ}$", "$\\dfrac{\\upsilon_{ορ}}{2}$", "$2\\upsilon_{ορ}$", "$\\dfrac{\\upsilon_{ορ}}{4}$"],
+ ["Αγωγός μήκους 1 m επιβραδύνεται σε λείες ράγες, κάθετα σε πεδίο 2 T, με συνολική αντίσταση 4 Ω. Τη στιγμή που το ρεύμα είναι 2,5 A, η ταχύτητά του είναι:", "5 m/s", "10 m/s", "2,5 m/s", "1,25 m/s"],
+ ["Αγωγός μάζας 0,2 kg και αντίστασης 2 Ω εκτοξεύεται με 10 m/s σε λείες οριζόντιες ράγες που κλείνουν με αντιστάτη 2 Ω. Μέχρι να σταματήσει, στον αντιστάτη παράγεται θερμότητα:", "5 J", "10 J", "20 J", "2,5 J"],
+ ["Αγωγός με $m = 0{,}2\\ \\text{kg}$ και $\\ell = 1\\ \\text{m}$ εκτοξεύεται με 10 m/s σε λείες οριζόντιες ράγες, κάθετα σε πεδίο 2 T, με συνολική αντίσταση 4 Ω. Μέχρι να σταματήσει μετατοπίζεται κατά:", "2 m", "1 m", "4 m", "0,5 m"],
+ ["Αγωγός μήκους 1 m ξεκινά από την ηρεμία σε λείες οριζόντιες ράγες με σταθερή δύναμη 10 N, κάθετα σε πεδίο 2 T, με συνολική αντίσταση 1,6 Ω. Η οριακή του ταχύτητα είναι:", "4 m/s", "8 m/s", "2,5 m/s", "16 m/s"],
+ ["Αγωγός μάζας 0,2 kg ξεκινά από την ηρεμία σε λείες οριζόντιες ράγες με σταθερή επιτάχυνση 10 m/s². Είναι $B\\ell = 0{,}5\\ \\text{T}\\cdot\\text{m}$ και $R_{ολ} = 10\\ \\Omega$. Η εξωτερική δύναμη είναι (S.I.):", "$F = 2 + 0{,}25t$", "$F = 2$", "$F = 2 + 0{,}25t^2$", "$F = 2 + 0{,}5t$"],
+ ["Αγωγός που κινείται σε ράγες με σταθερή επιτάχυνση διαρρέεται από ρεύμα $I = 4 + 2t$ (S.I.). Από τη στιγμή 0 έως τη στιγμή 3 s περνά από μια διατομή του φορτίο:", "21 C", "30 C", "12 C", "18 C"],
+ ["Αγωγός μάζας 0,2 kg και αντίστασης 0,3 Ω ξεκινά από την ηρεμία σε λείες οριζόντιες ράγες και αποκτά ταχύτητα 2 m/s, ενώ η εξωτερική δύναμη έχει δώσει έργο 3,2 J. Οι ράγες κλείνουν με συσκευή αντίστασης 0,2 Ω. Η θερμότητα που εκλύθηκε από τη συσκευή είναι:", "1,12 J", "1,68 J", "2,8 J", "1,28 J"],
+ ["Αγωγός αφήνεται να πέσει σε κατακόρυφες ράγες χωρίς τριβές που κλείνουν με αντιστάτη, κάθετα σε οριζόντιο πεδίο. Μέχρι να αποκτήσει πρακτικά την οριακή του ταχύτητα, κάνει κίνηση:", "επιταχυνόμενη με μειούμενη επιτάχυνση", "ελεύθερη πτώση", "επιταχυνόμενη με αυξανόμενη επιτάχυνση", "επιβραδυνόμενη"],
+ ["Αγωγός πέφτει με την οριακή του ταχύτητα σε κατακόρυφες ράγες χωρίς τριβές. Η δυναμική ενέργεια που χάνει μετατρέπεται:", "σε θερμότητα Joule", "σε κινητική ενέργεια του αγωγού", "κατά το μισό σε κινητική ενέργεια και κατά το μισό σε θερμότητα Joule", "σε ενέργεια του μαγνητικού πεδίου"],
+ ["Αγωγός μάζας m και μήκους $\\ell$ πέφτει σε κατακόρυφες ράγες χωρίς τριβές, κάθετα σε οριζόντιο πεδίο B. Όταν έχει την οριακή του ταχύτητα, διαρρέεται από ρεύμα:", "$\\dfrac{mg}{B\\ell}$", "$\\dfrac{mg}{B^2\\ell^2}$", "$\\dfrac{B\\ell}{mg}$", "0"],
+ ["Αγωγός μάζας m, μήκους L και αντίστασης r πέφτει σε κατακόρυφες ράγες χωρίς τριβές που κλείνουν με αντιστάτη R, κάθετα σε πεδίο B. Η οριακή του ταχύτητα είναι:", "$\\dfrac{mg(R + r)}{B^2L^2}$", "$\\dfrac{mg(R + r)}{B^2L}$", "$\\dfrac{mgR}{B^2L^2}$", "$\\dfrac{mg(R + r)}{BL}$"],
+ ["Αγωγός ανεβαίνει σε κατακόρυφες ράγες χωρίς τριβές, κάθετα σε πεδίο B, με συνολική αντίσταση R. Δέχεται μόνο το βάρος του και τη δύναμη Laplace. Όταν έχει ταχύτητα $\\upsilon$, ο ρυθμός μεταβολής της κινητικής του ενέργειας είναι:", "$-mg\\upsilon - \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$-mg\\upsilon + \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$mg\\upsilon - \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$-mg\\upsilon - \\dfrac{B^2\\upsilon\\ell^2}{R}$"],
+ ["Αγωγός κατεβαίνει σε κατακόρυφες ράγες χωρίς τριβές, κάθετα σε πεδίο B, με συνολική αντίσταση R. Όταν έχει ταχύτητα $\\upsilon$, ο ρυθμός μεταβολής της κινητικής του ενέργειας είναι:", "$mg\\upsilon - \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$mg\\upsilon + \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$-mg\\upsilon - \\dfrac{B^2\\upsilon^2\\ell^2}{R}$", "$mg\\upsilon - \\dfrac{B^2\\upsilon\\ell^2}{R}$"],
+ ["Αγωγός εκτοξεύεται προς τα κάτω σε κατακόρυφες ράγες μέσα σε οριζόντιο πεδίο, με ταχύτητα μεγαλύτερη από την οριακή. Στη συνέχεια:", "επιβραδύνεται και πλησιάζει την οριακή ταχύτητα", "επιβραδύνεται μέχρι να σταματήσει", "επιταχύνεται συνεχώς", "συνεχίζει με σταθερή την αρχική ταχύτητα"],
+ ["Αγωγός μήκους 0,5 m πέφτει σε κατακόρυφες ράγες χωρίς τριβές, κάθετα σε πεδίο 2 T, με συνολική αντίσταση 1 Ω. Η οριακή του ταχύτητα είναι 3 m/s. Με $g = 10\\ \\text{m/s}^2$, η μάζα του είναι:", "0,3 kg", "3 kg", "0,6 kg", "0,15 kg"],
+ ["Αγωγός μήκους 0,5 m και αντίστασης 0,6 Ω πέφτει σε κατακόρυφες ράγες που κλείνουν με αντιστάτη 0,4 Ω, κάθετα σε πεδίο 2 T. Όταν η δύναμη Laplace είναι 2 N, η τάση στα άκρα του αγωγού είναι:", "0,8 V", "1,2 V", "2 V", "0,4 V"],
+ ["Αγωγός με $m = 0{,}3\\ \\text{kg}$ και $\\ell = 0{,}5\\ \\text{m}$ αφήνεται σε κατακόρυφες ράγες χωρίς τριβές, κάθετα σε πεδίο 2 T, με $R_{ολ} = 1\\ \\Omega$. Μέχρι να αποκτήσει ταχύτητα 3 m/s πέρασε από μια διατομή του φορτίο 3,6 C. Με $g = 10\\ \\text{m/s}^2$, η θερμότητα Joule είναι:", "9,45 J", "10,8 J", "1,35 J", "12,15 J"],
+ ["Ορθογώνιο πλαίσιο μπαίνει σε ομογενές πεδίο κάθετο στο επίπεδό του. Κατά την είσοδο, πηγή του κυκλώματος είναι:", "η μπροστινή πλευρά, που κόβει δυναμικές γραμμές μέσα στο πεδίο", "η πίσω πλευρά, που είναι ακόμη έξω από το πεδίο", "οι δύο πλευρές που είναι παράλληλες στην ταχύτητα", "και οι τέσσερις πλευρές εξίσου"],
+ ["Τετράγωνο πλαίσιο πλευράς $\\ell$ κινείται με σταθερή ταχύτητα $\\upsilon$ ολόκληρο μέσα σε ομογενές πεδίο B, κάθετο στο επίπεδό του. Στο πλαίσιο:", "επάγονται δύο ίσες ΗΕΔ, που αλληλοαναιρούνται", "δεν εμφανίζεται ΗΕΔ σε καμία πλευρά", "η συνολική ΗΕΔ είναι $2B\\upsilon\\ell$", "κυκλοφορεί σταθερό ρεύμα"],
+ ["Πλαίσιο κινείται χωρίς τριβές με σταθερή ταχύτητα, ολόκληρο μέσα σε ομογενές πεδίο κάθετο στο επίπεδό του. Η εξωτερική δύναμη που χρειάζεται είναι:", "0", "$\\dfrac{B^2\\ell^2\\upsilon}{R}$", "$\\dfrac{2B^2\\ell^2\\upsilon}{R}$", "$B\\upsilon\\ell$"],
+ ["Πλαίσιο περνά με σταθερή ταχύτητα μέσα από ζώνη ομογενούς πεδίου. Σε σχέση με το ρεύμα της εισόδου, το ρεύμα της εξόδου έχει:", "ίδια ένταση και αντίθετη φορά", "ίδια ένταση και ίδια φορά", "διπλάσια ένταση και αντίθετη φορά", "μικρότερη ένταση και ίδια φορά"],
+ ["Τραβάμε ένα συρμάτινο πλαίσιο για να βγει με σταθερή ταχύτητα από ομογενές μαγνητικό πεδίο. Η δύναμη Laplace που αντιστέκεται στην κίνηση είναι:", "μεγαλύτερη όταν το βγάζουμε πιο γρήγορα", "μεγαλύτερη όταν το βγάζουμε πιο αργά", "ανεξάρτητη από την ταχύτητα", "πάντα μηδέν"],
+ ["Πλαίσιο αφήνεται από την ηρεμία με την κάτω πλευρά του στο όριο οριζόντιου ομογενούς πεδίου που εκτείνεται προς τα κάτω. Όσο μπαίνει στο πεδίο:", "η ταχύτητα αυξάνεται και η επιτάχυνση μειώνεται", "η ταχύτητα και η επιτάχυνση αυξάνονται", "η ταχύτητα μειώνεται και η επιτάχυνση αυξάνεται", "η ταχύτητα και η επιτάχυνση μένουν σταθερές"],
+ ["Πλαίσιο πέφτει κατακόρυφα και βρίσκεται ολόκληρο μέσα σε οριζόντιο ομογενές πεδίο, κάθετο στο επίπεδό του. Η κίνησή του γίνεται:", "με επιτάχυνση g", "με σταθερή ταχύτητα", "με επιτάχυνση μικρότερη από g", "επιβραδυνόμενη"],
+ ["Πλαίσιο μπαίνει σε ζώνη ομογενούς πεδίου και βγαίνει τελείως από την άλλη πλευρά. Το αλγεβρικό άθροισμα του φορτίου που πέρασε από μια διατομή του σύρματος είναι:", "0", "$\\dfrac{BA}{R}$", "$\\dfrac{2BA}{R}$", "$\\dfrac{BA}{2R}$"],
+ ["Τετράγωνο πλαίσιο πλευράς $\\ell$, με ίδια αντίσταση σε κάθε πλευρά, μπαίνει με ταχύτητα $\\upsilon$ σε ομογενές πεδίο B κάθετο στο επίπεδό του. Η τάση στα άκρα της μπροστινής πλευράς έχει μέτρο:", "$\\tfrac34 B\\upsilon\\ell$", "$\\tfrac14 B\\upsilon\\ell$", "$B\\upsilon\\ell$", "$\\tfrac12 B\\upsilon\\ell$"],
+ ["Τετράγωνο πλαίσιο πλευράς $\\ell$ κινείται με ταχύτητα $\\upsilon$ ολόκληρο μέσα σε ομογενές πεδίο B, κάθετο στο επίπεδό του. Η τάση στα άκρα της μπροστινής πλευράς έχει μέτρο:", "$B\\upsilon\\ell$", "0", "$\\tfrac34 B\\upsilon\\ell$", "$\\tfrac14 B\\upsilon\\ell$"],
+ ["Πλαίσιο μάζας m κινείται σε λείο οριζόντιο επίπεδο και μπαίνει με ταχύτητα $\\upsilon_0$ σε ομογενές πεδίο, χωρίς άλλη οριζόντια δύναμη. Όταν ολοκληρώνεται η είσοδος, το ρεύμα έχει πέσει στο μισό του αρχικού. Το έργο της δύναμης Laplace είναι:", "$-\\tfrac38 m\\upsilon_0^2$", "$-\\tfrac34 m\\upsilon_0^2$", "$-\\tfrac14 m\\upsilon_0^2$", "$-\\tfrac18 m\\upsilon_0^2$"],
+ ["Τετράγωνο πλαίσιο πλευράς 2 m και αντίστασης 2 Ω περνά χωρίς τριβές με σταθερή ταχύτητα 1 m/s μέσα από ζώνη πεδίου 4 T, πλατύτερη από το πλαίσιο. Η ενέργεια που δαπανάμε για όλη τη διέλευση είναι:", "128 J", "64 J", "32 J", "256 J"],
+ ["Πλαίσιο μήκους 2 m σύρεται με σταθερή ταχύτητα μέσα από ζώνη πεδίου πλάτους 4 m. Δέχεται τριβή 2 N σε όλη τη διαδρομή και δύναμη Laplace 1 N στην είσοδο και στην έξοδο. Από την αρχή της εισόδου έως το τέλος της εξόδου, ο λόγος της θερμότητας τριβής προς τη θερμότητα Joule είναι:", "3", "2", "6", "$\\tfrac13$"],
+ ["Πλαίσιο μάζας 0,4 kg, αντίστασης 10 Ω και οριζόντιας πλευράς 2 m πέφτει και μπαίνει σε οριζόντιο πεδίο 2 T, κάθετο στο επίπεδό του. Με $g = 10\\ \\text{m/s}^2$, η οριακή του ταχύτητα κατά την είσοδο είναι:", "2,5 m/s", "10 m/s", "5 m/s", "0,25 m/s"],
+ ["Πλαίσιο μάζας 0,4 kg και ύψους 5 m αφήνεται από την ηρεμία με την κάτω πλευρά του στο όριο οριζόντιου πεδίου. Όταν μπαίνει ολόκληρο, έχει ταχύτητα 2,5 m/s. Με $g = 10\\ \\text{m/s}^2$, η θερμότητα Joule είναι:", "18,75 J", "20 J", "1,25 J", "21,25 J"],
+ ["Πλαίσιο αντίστασης 6 Ω βγαίνει με σταθερή ταχύτητα από πεδίο 2 T, χωρίς τριβές, με δύναμη 2 N. Η πλευρά του που είναι κάθετη στην ταχύτητα έχει μήκος 1 m. Η ταχύτητά του είναι:", "3 m/s", "6 m/s", "1,5 m/s", "12 m/s"],
+ ["Αγωγός μήκους $\\ell$ στρέφεται με γωνιακή ταχύτητα ω γύρω από το ένα άκρο του, κάθετα σε ομογενές πεδίο B. Η ΗΕΔ στα άκρα του είναι:", "$\\tfrac12 B\\omega\\ell^2$", "$B\\omega\\ell^2$", "$\\tfrac12 B\\omega^2\\ell$", "$B\\omega\\ell$"],
+ ["Αγωγός στρέφεται γύρω από το ένα άκρο του, κάθετα σε ομογενές πεδίο. Αν διπλασιαστεί η περίοδος περιστροφής, η ΗΕΔ στα άκρα του:", "υποδιπλασιάζεται", "διπλασιάζεται", "υποτετραπλασιάζεται", "μένει ίδια"],
+ ["Αγωγός στρέφεται γύρω από το ένα άκρο του, κάθετα σε ομογενές πεδίο. Το ποιο άκρο του είναι θετικό εξαρτάται:", "από τη φορά περιστροφής και από τη φορά του B", "μόνο από τη φορά του B", "μόνο από τη φορά περιστροφής", "από τίποτα: θετικό είναι πάντα το άκρο της περιφέρειας"],
+ ["Δίσκος Faraday ακτίνας a στρέφεται με γωνιακή ταχύτητα ω, κάθετα σε ομογενές πεδίο B. Η ΗΕΔ ανάμεσα στο κέντρο και στην περιφέρειά του είναι:", "$\\tfrac12 B\\omega a^2$", "$B\\omega a^2$", "$\\tfrac12 B\\omega^2a$", "$\\pi B\\omega a^2$"],
+ ["Μεταλλικός δίσκος στρέφεται γύρω από τον άξονά του μέσα σε ομογενές πεδίο παράλληλο στο επίπεδό του. Η ΗΕΔ ανάμεσα στο κέντρο και στην περιφέρεια είναι:", "0", "$\\tfrac12 B\\omega a^2$", "$B\\omega a^2$", "μεταβαλλόμενη με τον χρόνο"],
+ ["Αγωγός στρέφεται γύρω από το ένα άκρο του, κάθετα σε ομογενές πεδίο, και διαρρέεται όλος από ρεύμα. Το σημείο εφαρμογής της δύναμης Laplace είναι:", "το μέσο του αγωγού", "το άκρο που ακουμπά στον κυκλικό αγωγό", "το άκρο από όπου περνά ο άξονας", "σε απόσταση $\\tfrac23\\ell$ από τον άξονα"],
+ ["Δύο αγωγοί με μήκη $\\ell$ και $3\\ell$ στρέφονται με την ίδια γωνιακή ταχύτητα γύρω από το ένα άκρο τους, κάθετα στο ίδιο ομογενές πεδίο. Ο λόγος $\\dfrac{E_1}{E_2}$ των ΗΕΔ είναι:", "$\\tfrac19$", "$\\tfrac13$", "$\\tfrac16$", "9"],
+ ["Αγωγός ΑΓ μήκους $\\ell$ στρέφεται γύρω από το μέσο του, κάθετα σε ομογενές πεδίο B. Η διαφορά δυναμικού $V_{ΑΓ}$ είναι:", "0", "$\\tfrac12 B\\omega\\ell^2$", "$\\tfrac14 B\\omega\\ell^2$", "$\\tfrac18 B\\omega\\ell^2$"],
+ ["Αγωγός ΟΚ μήκους $\\ell$ στρέφεται γύρω από το Ο, κάθετα σε ομογενές πεδίο B, χωρίς κύκλωμα. Σημείο Λ του αγωγού απέχει $\\dfrac{\\ell}{3}$ από το άκρο Κ. Η τάση ανάμεσα στα Κ και Λ έχει μέτρο:", "$\\tfrac{5}{18}B\\omega\\ell^2$", "$\\tfrac{1}{18}B\\omega\\ell^2$", "$\\tfrac29 B\\omega\\ell^2$", "$\\tfrac16 B\\omega\\ell^2$"],
+ ["Αγωγός στρέφεται χωρίς τριβές με σταθερή γωνιακή ταχύτητα και έχει ΗΕΔ 25 V. Η συνολική αντίσταση του κυκλώματος είναι 5 Ω. Για να μένει σταθερή η ω πρέπει να του δίνουμε ισχύ:", "125 W", "5 W", "25 W", "62,5 W"],
+ ["Αγωγός μήκους 1 m στρέφεται χωρίς τριβές γύρω από το ένα άκρο του με 100 rad/s, κάθετα σε πεδίο 0,5 T, και διαρρέεται όλος από 5 A. Για σταθερή ω, η δύναμη που ασκούμε στο άλλο άκρο του, κάθετα στον αγωγό, είναι:", "1,25 N", "2,5 N", "5 N", "0,625 N"],
+ ["Αγωγός με αντίσταση 0,4 Ω ανά μέτρο στρέφεται γύρω από το Ο, κάθετα σε πεδίο 2 T, και εφάπτεται σε κυκλικό αγωγό σε απόσταση 1 m από το Ο. Το κύκλωμα κλείνει με αντιστάτη 0,1 Ω, που έχει τάση 0,2 V. Η γωνιακή ταχύτητα είναι:", "1 rad/s", "0,2 rad/s", "0,5 rad/s", "2 rad/s"],
+ ["Δίσκος Faraday ακτίνας 0,2 m και αμελητέας αντίστασης στρέφεται κάθετα σε πεδίο 2 T και τροφοδοτεί αντιστάτη 0,1 Ω. Για να καταναλώνει ο αντιστάτης 0,1 W, η γωνιακή ταχύτητα πρέπει να είναι:", "2,5 rad/s", "1,25 rad/s", "25 rad/s", "10 rad/s"],
+ ["Ράβδος ΑΓ μήκους 3 m στρέφεται με 10 rad/s γύρω από σημείο της Ο, με $ΟΓ = 1\\ \\text{m}$, κάθετα σε πεδίο 1 T. Η τάση ανάμεσα στα Α και Γ έχει μέτρο:", "15 V", "25 V", "45 V", "5 V"],
+ ["Αγωγός μήκους 1 m και αμελητέας αντίστασης στρέφεται με 100 rad/s γύρω από το ένα άκρο του. Κάθετο πεδίο 0,8 T υπάρχει μόνο στην περιοχή όπου κινείται το εξωτερικό μισό του. Το κύκλωμα κλείνει με αντιστάτη 10 Ω. Το ρεύμα είναι:", "3 A", "4 A", "1 A", "2 A"],
+ ["Ράβδος μήκους 2 m στρέφεται με 10 rad/s γύρω από το ένα άκρο της, κάθετα σε πεδίο 2 T. Το εσωτερικό 1 m είναι πλαστικό και το εξωτερικό 1 m μεταλλικό. Η ΗΕΔ στο μεταλλικό τμήμα είναι:", "30 V", "10 V", "40 V", "20 V"]
+];
+
+/* ---------- Βοηθητικά ---------- */
+const $=x=>document.getElementById(x), txt=(id,x)=>{const e=$(id);if(e)e.textContent=x};
+const fmt=(x,d=1)=>Number.isFinite(x)?(Math.abs(x)<.5*10**-d?0:x).toLocaleString('el-GR',{maximumFractionDigits:d,useGrouping:false}).replace('-','−'):'—';
+/* τιμή ρυθμιστικού: όσα δεκαδικά χρειάζεται (έως 3) */
+function dec(v){for(let d=0;d<3;d++)if(Math.abs(v*10**d-Math.round(v*10**d))<1e-6)return d;return 3}
+/* ένδειξη: ακριβής τιμή αν έχει έως 3 δεκαδικά· αλλιώς ένα δεκαδικό (κάτω από το 1: δύο) */
+function nice(x){const a=Math.abs(x);if(!Number.isFinite(x))return '—';if(a<1e-9)return '0';if(Math.abs(x*1000-Math.round(x*1000))<1e-6)return fmt(x,3);return a<.005?'≈ 0':a<1?fmt(x,2):fmt(x,1)}
+const C={bg:'#0b1628',muted:'#a8bad1',grid:'#233c55',frame:'#45607e',text:'#f3f7ff',B:'#c4b5fd',cu:'#e9b65d',wire:'#94a3b8',res:'#ffa24d',r:'#ff9ecf',cur:'#ffd477',
+  v:'#6fa8ff',F:'#6ee7b7',FL:'#ff6b6b',w:'#8fa3bd',T:'#ffc46b',U:'#62e4d3',plus:'#ff8a80',minus:'#8fb8ff',ghost:'#7a8ba6',reg:'#1b1f3d',src:'#ff8a3d'};
+const f1=x=>x.toFixed(1);
+/* ετικέτα με περίγραμμα στο χρώμα του φόντου, ώστε να διαβάζεται πάνω από γραμμές */
+const halo=(...a)=>label(...a).replace('<text ',`<text stroke="${C.bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke" `);
+const line=(x,y,X,Y,c=C.muted,w=2,ex='')=>`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(X)}" y2="${f1(Y)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const label=(x,y,t,c=C.muted,sz=15,an='middle',wt=650)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c}" font-size="${sz}" font-weight="${wt}" text-anchor="${an}" dominant-baseline="middle">${t}</text>`;
+function arrow(x,y,X,Y,c,w=3){const L=Math.hypot(X-x,Y-y);if(L<2)return '';const a=Math.atan2(Y-y,X-x),h=Math.min(12,L*.55),bx=X-h*Math.cos(a),by=Y-h*Math.sin(a),q=h*.45;
+  return line(x,y,bx,by,c,w)+`<polygon points="${f1(X)},${f1(Y)} ${f1(bx-q*Math.sin(a))},${f1(by+q*Math.cos(a))} ${f1(bx+q*Math.sin(a))},${f1(by-q*Math.cos(a))}" fill="${c}"/>`}
+const circ=(cx,cy,r,fill,stroke,w=2,ex='')=>`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${ex}/>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" fill="${fill}" ${ex}/>`;
+const poly=(pts,c,w=2.6,ex='')=>pts.length>1?`<polyline points="${pts.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`:'';
+const dimH=(x,X,y,t,c=C.muted,dy=15)=>arrow((x+X)/2,y,x,y,c,1.5)+arrow((x+X)/2,y,X,y,c,1.5)+halo((x+X)/2,y+dy,t,c,14);
+const dimV=(x,y,Y,t,c=C.muted,dx=-8)=>arrow(x,(y+Y)/2,x,y,c,1.5)+arrow(x,(y+Y)/2,x,Y,c,1.5)+halo(x+dx,(y+Y)/2,t,c,14,dx<0?'end':'start');
+const curve=(f,a,b,n,X,Y)=>{const o=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;o.push([X(x),Y(f(x))])}return o};
+const niceStep=r=>{if(!(r>0&&r<Infinity))return 1;const t=r/5,e=10**Math.floor(Math.log10(t)),m=t/e;return (m<1.5?1:m<3?2:m<7?5:10)*e};
+
+/* ---------- Παράμετροι ---------- */
+const rR=v=>v>10?[1,100,1]:[.1,10,.1];
+function defOf(k){return {
+  B:['Μαγνητικό πεδίο B (T)',.1,5,.1], l:[mode==='f'?(p.fk==='y'?'Οριζόντια πλευρά ℓ (m)':'Πλευρά ℓ, κάθετη στην υ (m)'):'Μήκος αγωγού ℓ (m)',.1,3,.1],
+  v:['Ταχύτητα υ (m/s)',.1,20,.1], v0:[mode==='y'?'Αρχική ταχύτητα υ₀, θετική προς τα κάτω (m/s)':'Αρχική ταχύτητα υ₀ (m/s)',mode==='y'?-10:0,20,.1],
+  F:['Εξωτερική δύναμη F (N)',0,20,.1], al:['Επιτάχυνση α (m/s²)',.1,10,.1], m:['Μάζα m (kg)',.1,3,.1],
+  r:['Αντίσταση αγωγού r (Ω)',0,10,.1], R1:[p.two==='2'?'Αντιστάτης R₁ (Ω)':'Αντιστάτης R (Ω)',...rR(p.R1)], R2:['Αντιστάτης R₂ (Ω)',...rR(p.R2)],
+  T:['Τριβή T (N)',0,10,.1], d:[mode==='f'?'Πλάτος της ζώνης του πεδίου (m)':'Μετατόπιση Δx (m)',1,mode==='f'?10:40,.5],
+  b:[p.fk==='y'?'Ύψος του πλαισίου (m)':'Μήκος του πλαισίου κατά την κίνηση (m)',.5,6,.1], Rp:['Αντίσταση πλαισίου Rπλ (Ω)',.1,20,.1], h0:['Ύψος πάνω από το όριο (m)',0,3,.1],
+  len:['Μήκος αγωγού (m)',.2,3,.1], c:['Απόσταση επαφής από το Ο (m)',.1,p.len,.1], ax:['Απόσταση του Ο από το άκρο Γ (m)',0,p.len,.1], ri:['Μονωμένο εσωτερικό τμήμα (m)',.1,Math.max(.1,p.len-.1),.1],
+  rm:['Αντίσταση αγωγού ανά μέτρο (Ω/m)',0,10,.1], R:['Αντιστάτης R (Ω)',...rR(p.R)], w:['Γωνιακή ταχύτητα ω (rad/s)',.5,200,.5], a:['Ακτίνα του δίσκου a (m)',.05,.5,.01]}[k]}
+const initial={
+  a:{B:1,bd:1,l:1,v:4,vd:1,dr:'p'},
+  r:{kd:'v',B:1,bd:1,l:1,m:.5,r:2,R1:2,R2:2,two:'1',sw:1,v:3,v0:10,F:10,al:2,T:0,d:10},
+  y:{B:2,bd:1,l:.5,m:.3,r:.6,R1:.4,v0:0,T:0},
+  f:{fk:'x',B:4,bd:1,l:2,b:2,Rp:2,v:1,d:6,T:0,m:.4,h0:0},
+  w:{wk:'e',B:.5,bd:1,dir:1,len:1,c:1,rm:3,R:2,sw:1,w:100,fp:'A',ax:1,ri:1,a:.2}
+};
+/* αρχικές τιμές όταν αλλάζει το είδος μέσα στην ίδια διάταξη */
+const SUB={x:{fk:'x',B:4,l:2,b:2,Rp:2,v:1,d:6,T:0},y:{fk:'y',B:2,l:2,b:5,Rp:10,m:.4,h0:0},
+  e:{wk:'e',B:.5,len:1,c:1,rm:3,R:2,sw:1,w:100},m:{wk:'m',B:1,len:3,ax:1,w:10},p:{wk:'p',B:2,len:2,ri:1,rm:1,R:4,sw:1,w:10,fp:'A'},d:{wk:'d',B:2,a:.2,R:.1,sw:1,w:10},
+  v:{kd:'v',B:1,m:.5,r:2,R1:2,v:3},u:{kd:'u',B:2,m:.2,r:2,R1:2,v0:10},F:{kd:'F',B:2,m:.5,r:.6,R1:1,F:10,v0:0},c:{kd:'c',B:1,m:.5,r:.6,R1:.4,v0:4,al:2}};
+let mode='a',p={},view={},sim={t:0,stop:null},playing=false,hide=false,last=0,drag=null,dragV=null,ghosts=[],chg=0,note='';
+function keys(){if(mode==='a')return ['B','l','v'];
+  if(mode==='r')return ['B','l',...({v:['v','d'],u:['v0','m'],F:['F','v0','m'],c:['al','v0','m']}[p.kd]),'r','R1',...(p.two==='2'?['R2']:[]),'T'];
+  if(mode==='y')return ['B','l','m','v0','r','R1','T'];
+  if(mode==='f')return p.fk==='x'?['B','l','b','v','d','Rp','T']:['B','l','b','m','Rp','h0'];
+  return p.wk==='d'?['B','a','w','R']:p.wk==='m'?['B','len','ax','w']:['B','len',p.wk==='p'?'ri':'c','w','rm','R']}
+const OPTS={
+  a:[['dr','Κατεύθυνση της ταχύτητας',[['p','κάθετη στον αγωγό και στο B'],['b','παράλληλη στο B'],['l','παράλληλη στον αγωγό']]]],
+  r:[['kd','Κίνηση',[['v','Σταθερή ταχύτητα'],['u','Εκτόξευση'],['F','Σταθερή δύναμη F'],['c','Σταθερή επιτάχυνση']]],['two','Αντιστάτες',[['1','ένας'],['2','δύο παράλληλα']]]],
+  y:[],
+  f:[['fk','Κίνηση του πλαισίου',[['x','Οριζόντια, σταθερή υ'],['y','Κατακόρυφη πτώση']]]],
+  w:[['wk','Τι στρέφεται',[['e','Αγωγός, άξονας στο άκρο'],['m','Άξονας σε ενδιάμεσο σημείο'],['p','Με μονωμένο τμήμα'],['d','Δίσκος Faraday']]]]
+};
+const GOPTS={a:[['Ev','ΗΕΔ και ταχύτητα'],['El','ΗΕΔ και μήκος αγωγού']],r:[['v','Ταχύτητα υ(t)'],['I','Ρεύμα I(t)'],['F','Δυνάμεις και χρόνος'],['x','Μετατόπιση x(t)']],y:[['v','Ταχύτητα υ(t)'],['I','Ρεύμα I(t)'],['F','Δυνάμεις και χρόνος']],
+  fx:[['Ph','Μαγνητική ροή Φ(t)'],['E','ΗΕΔ E(t)'],['I','Ρεύμα I(t)'],['F','Εξωτερική δύναμη F(t)'],['V','Τάση στα άκρα Κ και Λ']],fy:[['v','Ταχύτητα υ(t)'],['I','Ρεύμα I(t)'],['F','Δυνάμεις και χρόνος']],w:[['Ew','ΗΕΔ και γωνιακή ταχύτητα'],['El','ΗΕΔ και μήκος']]};
+const gOpts=()=>GOPTS[mode==='f'?'f'+p.fk:mode];
+
+/* ---------- Φυσική ---------- */
+const TAU=2*Math.PI,G=10;
+const Rext=q=>q.two==='2'&&q.sw?q.R1*q.R2/(q.R1+q.R2):q.R1;
+/* m·dυ/dt = A − kυ : ακριβείς τύποι για υ, μετατόπιση και θερμότητα Joule */
+function lin(A,k,m,v0){if(k<1e-12)return {v:t=>v0+A/m*t,x:t=>v0*t+A/m*t*t/2,Q:()=>0};
+  const vi=A/k,tau=m/k,d=v0-vi,e=t=>Math.exp(-t/tau);return {v:t=>vi+d*e(t),x:t=>vi*t+d*tau*(1-e(t)),Q:t=>k*(vi*vi*t+2*vi*d*tau*(1-e(t))+d*d*tau/2*(1-e(t)**2))}}
+const acc=(a,k,v0)=>({v:t=>v0+a*t,x:t=>v0*t+a*t*t/2,Q:t=>k*(v0*v0*t+v0*a*t*t+a*a*t**3/3)});
+/* χρόνος μέχρι να μηδενιστεί η ταχύτητα (∞ αν τείνει απλώς στο μηδέν) */
+const tZero=(A,k,m,v0)=>{if(!v0||v0*A>=0)return Infinity;if(k<1e-12)return -v0*m/A;return m/k*Math.log(1-v0*k/A)};
+/* φάσεις της κίνησης: {t0, x0, s0, v0, Q0, f, F(υ), Tf} — θετική φορά: δεξιά ή κάτω */
+let memo={k:'',v:null};
+function phases(q,md=mode){
+  const key=md+JSON.stringify(q);if(memo.k===key)return memo.v;
+  const o=[],add=(t0,f,ex)=>{const u=o[o.length-1],d=u?t0-u.t0:0,dx=u?u.f.x(d):0;o.push({t0,x0:u?u.x0+dx:0,s0:u?u.s0+Math.abs(dx):0,Q0:u?u.Q0+u.f.Q(d):0,f,...ex})};
+  if(md==='r'){
+    const k=(q.B*q.l)**2/(Rext(q)+q.r),T=q.T;
+    const run=(t0,v0,F)=>{if(v0<=1e-9&&F<=T){add(t0,acc(0,0,0),{F:()=>F,rest:1,Tf:F});return}
+      add(t0,lin(F-T,k,q.m,v0),{F:()=>F,Tf:T});const tz=tZero(F-T,k,q.m,v0);if(tz<Infinity)add(t0+tz,acc(0,0,0),{F:()=>F,rest:1,Tf:F})};
+    if(q.kd==='v'||q.kd==='c'){const v0=q.kd==='v'?q.v:q.v0,a=q.kd==='v'?0:q.al,F=v=>q.m*a+T+k*v;add(0,acc(a,k,v0),{F,Tf:T});if(q.ev)run(q.ev.t,v0+a*q.ev.t,q.ev.k==='hold'?F(v0+a*q.ev.t):0)}
+    else{run(0,q.v0,q.kd==='F'?q.F:0);if(q.ev&&q.kd==='F'){const u=o.filter(z=>z.t0<=q.ev.t).pop(),v=u.f.v(q.ev.t-u.t0);o.length=o.indexOf(u)+1;run(q.ev.t,v,0)}}
+  }else if(md==='y'){
+    const k=(q.B*q.l)**2/(q.R1+q.r),w=q.m*G;
+    const down=(t0,v0)=>{if(v0<=1e-9&&w<=q.T){add(t0,acc(0,0,0),{rest:1,Tf:w});return}add(t0,lin(w-q.T,k,q.m,v0),{Tf:q.T});const tz=tZero(w-q.T,k,q.m,v0);if(tz<Infinity)add(t0+tz,acc(0,0,0),{rest:1,Tf:w})};
+    if(q.v0<0){add(0,lin(w+q.T,k,q.m,q.v0),{Tf:-q.T});down(tZero(w+q.T,k,q.m,q.v0),0)}else down(0,q.v0)
+  }else if(md==='f'&&q.fk==='y'){
+    const k=(q.B*q.l)**2/q.Rp,w=q.m*G,t1=Math.sqrt(2*q.h0/G);if(q.h0>0)add(0,lin(w,0,q.m,0),{Tf:0});
+    const f=lin(w,k,q.m,G*t1);add(t1,f,{Tf:0,in:1});let a=0,b=1;while(f.x(b)<q.b)b*=2;for(let i=0;i<60;i++){const c=(a+b)/2;f.x(c)<q.b?a=c:b=c}
+    add(t1+b,lin(w,0,q.m,f.v(b)),{Tf:0})
+  }
+  memo={k:key,v:o};return o}
+const Req=q=>mode==='r'?Rext(q)+q.r:mode==='y'?q.R1+q.r:q.Rp;
+/* κατάσταση τη στιγμή t */
+function S(t,q=p){
+  if(mode==='f'&&q.fk==='x')return SF(t,q);
+  const P=phases(q);let u=P[0];for(const z of P)if(z.t0<=t+1e-12)u=z;const d=Math.max(0,t-u.t0),v=u.f.v(d),x=u.x0+(mode==='f'?-q.h0:0)+u.f.x(d),s=u.s0+Math.abs(u.f.x(d)),R=Req(q);
+  const on=mode!=='f'||!!u.in,E=on?q.B*q.l*v:0,I=E/R,FL=-q.B*q.l*I,Q=u.Q0+u.f.Q(d),F=u.F?u.F(v):0,w=mode==='r'?0:q.m*G,Tf=u.Tf;
+  const v00=P[0].f.v(0),K=.5*q.m*v*v,K0=.5*q.m*v00*v00,QT=(q.T&&mode!=='f'?q.T:0)*s,a=u.rest?0:(F+w+FL-Tf)/q.m;
+  const xm=mode==='f'?x+q.h0:x;
+  return {t,v,x,s,E,I,FL,F,w,Tf,Q,K,K0,QT,a,WF:mode==='r'?K-K0+Q+QT:0,U:w*xm,q:mode==='f'?q.B*q.l*Math.max(0,Math.min(q.b,x))/R:q.B*q.l*x/R,rest:!!u.rest,in:on,ph:P.indexOf(u)}}
+/* πλαίσιο με σταθερή ταχύτητα μέσα από ζώνη πεδίου· I > 0: αντιωρολογιακά όταν το B είναι προς τη σελίδα */
+function SF(t,q){const x=q.v*t,e=1e-9,fr=x>=-e&&x<q.d-e,bk=x-q.b>=-e&&x-q.b<q.d-e,E1=q.B*q.v*q.l,E=E1*((fr?1:0)-(bk?1:0)),I=E/q.Rp,rs=q.Rp*q.l/(2*(q.l+q.b)),FL=q.B*Math.abs(I)*q.l;
+  const ov=Math.max(0,Math.min(x,q.d)-Math.max(x-q.b,0)),cut=Math.min(q.b,q.d),s1=Math.min(x,cut),s2=Math.max(0,x-Math.max(q.b,q.d)),k=(q.B*q.l)**2*q.v/q.Rp,Q=k*(s1+s2);
+  return {t,x,v:q.v,Phi:q.B*q.l*ov,E,I,V:q.bd*((fr?E1:0)-I*rs),FL,F:q.T+FL,Q,QT:q.T*x,WF:Q+q.T*x,q:q.B*q.l*ov/q.Rp,qa:q.B*q.l*(s1+s2)/q.Rp,fr,bk,ph:x>=q.d+q.b-e?3:fr&&!bk?0:!fr&&bk?2:1}}
+/* διάρκεια της κίνησης που προβάλλεται */
+function tEnd(q=p){
+  if(mode==='a')return 5/q.v;if(mode==='w')return Infinity;
+  if(mode==='f'){if(q.fk==='x')return (q.d+q.b)/q.v;const P=phases(q);return P[P.length-1].t0+.12}
+  if(mode==='r'&&q.kd==='v'&&!q.ev)return q.d/q.v;
+  const P=phases(q),L=P[P.length-1],tau=q.m*Req(q)/(q.B*q.l)**2;
+  if(mode==='r'&&q.kd==='c'&&!q.ev)return 5;
+  return Math.min(L.t0+(L.rest?0:6.5*tau),L.t0+60)}
+/* οριακή ταχύτητα */
+function vT(q=p){const k=(q.B*q.l)**2/Req(q);if(mode==='y')return Math.max(0,q.m*G-q.T)/k;if(mode==='f')return q.m*G/k;
+  if(mode==='r'){const F=q.kd==='F'&&!q.ev?q.F:q.ev&&q.ev.k==='hold'?S(q.ev.t+1e-9,q).F:0;return F?Math.max(0,F-q.T)/k:null}return null}
+/* περιστροφή */
+function W(q=p){const h=.5*q.B*q.w,s=q.bd*q.dir;if(q.wk==='d'){const E=h*q.a*q.a,I=E/q.R;return {E,I,V:E,P:I*E,s,r:0}}
+  if(q.wk==='m'){const A=q.len-q.ax,g=q.ax;return {E1:h*A*A,E2:h*g*g,V:Math.abs(h*(A*A-g*g)),A,g,s,I:0}}
+  const pl=q.wk==='p',c=pl?q.len:q.c,i=pl?q.ri:0,E=h*(c*c-i*i),r=q.rm*(c-i),I=q.sw?E/(q.R+r):0,FL=q.B*I*(c-i),xL=(c+i)/2,xF=q.fp==='m'?xL:q.len;
+  return {E,r,I,V:E-I*r,E2:h*(q.len*q.len-c*c),FL,xL,xF,F:FL*xL/xF,P:I*E,s,c,i}}
+/* αγωγός χωρίς κύκλωμα: V_ΚΛ */
+const Va=(q=p)=>q.dr==='p'?q.bd*q.vd*q.B*q.v*q.l:0;
+
+/* ---------- Κλίμακες: ορίζονται από όλες τις ρυθμίσεις της δράσης και αλλάζουν μόνο όταν χρειάζεται ---------- */
+function extents(q){
+  if(mode==='a')return {v:q.v,ts:5/q.v/5};if(mode==='w')return {w:q.w,L:q.wk==='d'?q.a:q.wk==='m'?Math.max(q.ax,q.len-q.ax):q.len,F:Math.max(W(q).FL||0,W(q).F||0)};
+  const T=tEnd(q),o={D:0,D0:0,v:0,F:0,E:0,ts:(T||1)/6.5,tw:T||1};for(let i=0;i<=60;i++){const s=S(T*i/60,q);o.D=Math.max(o.D,s.x);o.D0=Math.min(o.D0,s.x);o.v=Math.max(o.v,Math.abs(s.v));o.F=Math.max(o.F,Math.abs(s.FL),s.F||0,s.w||0,Math.abs(s.Tf||q.T||0));o.E=Math.max(o.E,s.K||0,s.K0||0,s.WF||0,Math.abs(s.U||0),s.Q)}
+  if(mode==='f')o.D=q.fk==='x'?q.d+2*q.b:q.h0+2*q.b+1.4;o.D=Math.max(o.D,.01);return o}
+function fixView(L,grow){
+  const c=(L||[p]).map(extents),m={};for(const e of c)for(const k in e)m[k]=k==='D0'?Math.min(m[k]??0,e[k]):Math.max(m[k]??0,e[k]);
+  if(L||!view.x){view={x:m,g:{},L:L||[{...p}]};return}
+  let ch=false;for(const k in m){const a=Math.abs(m[k]),b=Math.abs(view.x[k]??0);if(a>b*1.03+1e-9||(!grow&&k!=='D0'&&a<b*(k==='F'||k==='v'||k==='w'?.12:.3))){view.x[k]=m[k];ch=ch||k!=='ts'&&k!=='tw'}}
+  if(ch){view.g={};view.L=[{...p}];note='Άλλαξε η κλίμακα του σχήματος.'}}
+function pace(){const n=mode==='w'?p.w/wDisp():1/view.x.ts;if(n<1.35&&n>.75)return 'πραγματικός χρόνος';const f=n>=1?n:1/n,e=10**Math.floor(Math.log10(f)),m=f/e;return (n>=1?'χρόνος ÷ ':'χρόνος × ')+fmt((m<1.5?1:m<3.5?2:m<7.5?5:10)*e,0)}
+/* γωνιακή ταχύτητα προβολής: ανάλογη της πραγματικής μέσα στην ίδια δράση */
+const wDisp=()=>2.2*p.w/view.x.w;
+
+/* δείκτες: F_L, V_ΚΛ, Rολ, Rπλ, υορ (HTML και SVG) */
+const SUBRE=/(F|V)_(L|[Α-Ω]{2})|(R|υ)(ολ|πλ|ορ)/g;
+const subH=t=>t.replace(SUBRE,(m,a,b,c,d)=>`${a||c}<sub>${b||d}</sub>`), subS=t=>t.replace(SUBRE,(m,a,b,c,d)=>`${a||c}<tspan dy="4" font-size=".72em">${b||d}</tspan><tspan dy="-4">\u200b</tspan>`);
+/* ---------- Κοινά στοιχεία σκηνής ---------- */
+const H=k=>hide||(!!p.hq&&p.hq.split(' ').includes(k));
+const time=()=>label(14,16,'t = '+fmt(sim.t,sim.t&&view.x.ts<.05?3:2)+' s',C.text,15,'start',700)+label(626,16,pace(),C.muted,12,'end');
+const into=(x,y,c=C.B)=>circ(x,y,7,'none',c,1.5)+line(x-4.4,y-4.4,x+4.4,y+4.4,c,1.5)+line(x-4.4,y+4.4,x+4.4,y-4.4,c,1.5);
+const outof=(x,y,c=C.B)=>circ(x,y,7,'none',c,1.5)+circ(x,y,2,c,c,1);
+function field(x,y,X,Y,st=54){const n=Math.max(1,Math.round((X-x)/st)),m=Math.max(1,Math.round((Y-y)/st));let s='<g opacity=".5">';for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=(p.bd>0?into:outof)(x+(i+.5)*(X-x)/n,y+(j+.5)*(Y-y)/m);return s+'</g>'}
+const Btag=(x,y)=>(p.bd>0?into:outof)(x,y)+label(x+13,y+1,'B',C.B,16,'start',750);
+function zig(x,y,X,Y,c=C.res){const n=6,L=Math.hypot(X-x,Y-y),ux=(X-x)/L,uy=(Y-y)/L,o=[[x,y]];for(let i=0;i<n;i++){const t=(i+.5)/n*L,s=i%2?8:-8;o.push([x+ux*t-uy*s,y+uy*t+ux*s])}o.push([X,Y]);return poly(o,c,2.6)}
+const wire=(...a)=>poly(a,C.wire,2.6);
+/* ράβδος (χάλκινη) */
+const bar=(x,y,X,Y,w=9,c=C.cu)=>line(x,y,X,Y,c,w);
+const pol=(x,y,s)=>circ(x,y,9,C.bg,s>0?C.plus:C.minus,1.8)+line(x-4.5,y,x+4.5,y,s>0?C.plus:C.minus,2)+(s>0?line(x,y-4.5,x,y+4.5,C.plus,2):'');
+/* βέλος δύναμης ή ταχύτητας από σημείο, σε κλίμακα· η ετικέτα μπαίνει μετά την αιχμή */
+function vec(x,y,dx,dy,val,k,max,c,t,side){const L=Math.abs(val)/view.x[k]*max;if(!Number.isFinite(L)||L<3)return '';const s=Math.sign(val),X=x+dx*s*L,Y=y+dy*s*L;return arrow(x,y,X,Y,c,3.4)+(dx?halo(X+dx*s*6,Y,t,c,15,dx*s>0?'start':'end',750):halo(X+(side||8),Y+dy*s*(side?0:13),t,c,15,side?(side>0?'start':'end'):'middle',750))}
+/* φορτία που κινούνται στο κύκλωμα: κλειστή διαδρομή και μετατόπιση ανάλογη του φορτίου */
+function flow(pts,off){let L=0;const sg=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);sg.push([L,d,pts[i],pts[i+1]]);L+=d}
+  let s='';const n=Math.max(3,Math.round(L/46));for(let i=0;i<n;i++){const u=((i/n*L+off)%L+L)%L,g=sg.find(z=>u<=z[0]+z[1])||sg[sg.length-1],f=(u-g[0])/g[1];s+=circ(g[2][0]+(g[3][0]-g[2][0])*f,g[2][1]+(g[3][1]-g[2][1])*f,3,C.cur,C.bg,.8)}return s}
+const qOff=q=>q/Math.max(1e-9,view.x.qm||1)*900;
+/* ράβδοι ενέργειας */
+function bars(x,y,w,rows,dy=25,lw=120){let s='';rows.forEach(([t,v,c],i)=>{const Y=y+i*dy;s+=label(x,Y,t,c,13,'start',700)+line(x+lw,Y,x+lw+w,Y,C.grid,11)+(v>view.x.E*.004?rect(x+lw-5,Y-5.5,Math.min(1.02,v/view.x.E)*w+5,11,c,'rx="5"'):'')+halo(x+lw+w+10,Y,nice(v)+' J',C.text,13,'start',700)});return s}
+const askBox=(x,y,t='Κάνε πρώτα την πρόβλεψή σου')=>label(x,y,t,C.muted,14);
+
+/* ==========================================================================
+   Διάταξη 1 — Αγωγός μέσα στο πεδίο
+   ========================================================================== */
+function sceneA(){
+  const h=Math.min(300,120+90*p.l),per=p.dr==='p',al=p.dr==='l',fr=Math.min(1,sim.t/(5/p.v)),X=per?(p.vd>0?150+340*fr:490-340*fr):320,yc=al?(p.vd>0?270-70*fr:200+70*fr):235,y0=yc-h/2,y1=yc+h/2,V=Va();
+  let s=time()+field(40,40,600,430)+Btag(560,440);
+  s+=bar(X,y0,X,y1,20)+halo(X,y0-22,'Κ',C.text,17,'middle',800)+halo(X,y1+22,'Λ',C.text,17,'middle',800);
+  // ελεύθερα ηλεκτρόνια
+  const hid=H('pol'),sg=hid?0:Math.sign(V),n=9;for(let i=0;i<n;i++){const u=(i+.5)/n,z=sg?(sg>0?.52+.46*u:.02+.46*u):u;s+=circ(X+(i%2?4:-4),y0+z*h,4,C.minus,C.bg,1)}
+  if(sg)s+=pol(X-24,y0+10,sg)+pol(X-24,y1-10,-sg);
+  // ταχύτητα
+  const L=60+50*Math.min(1,p.v/view.x.v);
+  if(p.dr==='b')s+=(p.vd*p.bd>0?into:outof)(X+44,yc,C.v)+halo(X+60,yc,'υ (παράλληλη στο B)',C.v,16,'start',750);
+  else if(per)s+=arrow(X+14*p.vd,yc-h*.12,X+(14+L)*p.vd,yc-h*.12,C.v,4)+halo(X+(24+L)*p.vd,yc-h*.12,'υ',C.v,18,p.vd>0?'start':'end',800);
+  else s+=arrow(X+30,yc,X+30,yc-L*p.vd,C.v,4)+halo(X+46,yc-L*p.vd,'υ',C.v,18,'start',800);
+  // δύναμη σε ένα ηλεκτρόνιο
+  if(!hid){const d=p.bd*p.vd;if(per)s+=arrow(X+24,yc+h*.2,X+24,yc+h*.2+46*d,C.FL,3.4)+halo(X+36,yc+h*.2+24*d,'F στο e⁻',C.FL,14,'start',750);
+    else if(al)s+=arrow(X,yc+h*.2,X+62*d,yc+h*.2,C.FL,3.2)+halo(X+70*d,yc+h*.2,'F στο e⁻',C.FL,14,d>0?'start':'end',750)}
+  return s+dimV(X-58,y0,y1,'ℓ',C.muted)}
+function metricsA(){const V=Va();return [['V','Διαφορά δυναμικού V_ΚΛ',nice(V)+' V'],['V','ΗΕΔ στα άκρα του',nice(Math.abs(V))+' V'],['pol','Θετικό άκρο',V>0?'Κ (πάνω)':V<0?'Λ (κάτω)':'κανένα'],['','Ρεύμα','0']]}
+
+/* ==========================================================================
+   Διάταξη 2 — Οριζόντιες ράγες (κάτοψη)
+   ========================================================================== */
+const RX0=212,RX1=510,RYC=168;
+const railX=x=>RX0+x/view.x.D*(RX1-RX0);
+function sceneR(){
+  const s0=S(sim.t),h=Math.min(196,96+62*p.l),yt=RYC-h/2,yb=RYC+h/2,X=railX(s0.x),d=p.bd,two=p.two==='2',xR=two?106:64;let s=time();
+  s+=field(160,36,620,300)+Btag(596,300);
+  s+=wire([64,yt],[620,yt])+wire([64,yb],[620,yb]);
+  s+=wire([64,yt],[64,RYC-26])+zig(64,RYC-26,64,RYC+26)+wire([64,RYC+26],[64,yb])+halo(46,RYC,two?'R₁':'R',C.res,15,'end',750);
+  if(two){s+=wire([106,yt],[106,RYC-26])+zig(106,RYC-26,106,RYC+26)+halo(116,RYC-38,'R₂',C.res,15,'start',750)+(p.sw?wire([106,RYC+26],[106,yb]):wire([106,yb-14],[106,yb])+line(106,RYC+30,122,yb-20,C.wire,2.6)+wire([106,RYC+26],[106,RYC+30]))+circ(106,yb-14,3,C.wire,C.wire,1)}
+  if(p.mkx!==undefined)s+=line(railX(p.mkx),yt-8,railX(p.mkx),yb+8,C.ghost,1.8,'stroke-dasharray="6 5"')+halo(railX(p.mkx),yb+37,'στάση με 10 m/s: '+nice(p.mkx)+' m',C.muted,12);
+  s+=bar(X,yt-8,X,yb+8)+halo(X,yt-22,'Κ',C.text,16,'middle',800)+halo(X,yb+23,'Λ',C.text,16,'middle',800);
+  if(s0.x>view.x.D*.02)s+=line(RX0,yb+8,RX0,yb+18,C.muted,1.3)+(X-RX0>105?halo((RX0+X)/2,yb+18,'x = '+nice(s0.x)+' m',C.muted,13):halo(RX0-6,yb+18,'x = '+nice(s0.x)+' m',C.muted,13,'end'));
+  // ρεύμα
+  if(!H('pol')&&Math.abs(s0.I)>1e-6){s+=flow(d>0?[[X,yb],[X,yt],[64,yt],[64,yb],[X,yb]]:[[X,yt],[X,yb],[64,yb],[64,yt],[X,yt]],s0.q/view.x.D*160+s0.x/view.x.D*300);if(two&&p.sw)s+=flow(d>0?[[106,yt],[106,yb]]:[[106,yb],[106,yt]],s0.x/view.x.D*300);
+    s+=arrow(X,RYC+18*d,X,RYC-22*d,C.cur,3)+arrow(d>0?178:152,yt,d>0?150:180,yt,C.cur,3)+halo(165,yt-14,'I',C.cur,16,'middle',800)+pol(X+17,yt-14,d)+pol(X+17,yb+14,-d)}
+  // διανύσματα
+  s+=vec(X+5,yt+h*.2,1,0,s0.v,'v',74,C.v,'υ');
+  if(!H('F'))s+=vec(X+5,RYC+h*.02,1,0,s0.F,'F',82,C.F,'F');
+  if(!H('FL'))s+=vec(X-5,RYC+h*.02,1,0,s0.FL,'F',82,C.FL,'F_L');
+  if(s0.v>1e-9||s0.rest&&s0.F>0)s+=vec(X-5,yt+h*.8,-1,0,s0.Tf,'F',82,C.T,'T');
+  if(H('en'))return s+askBox(320,390,'Ενέργειες: κάνε πρώτα την πρόβλεψή σου');
+  const R=Req(p),ro=[...(p.kd==='u'?[]:[['Έργο της F',s0.WF,C.F]]),['Κινητική K',s0.K,C.v],['Joule στον '+(two?'R₁, R₂':'R'),s0.Q*Rext(p)/R,C.res],['Joule στον r',s0.Q*p.r/R,C.r],...(p.T?[['Τριβή',s0.QT,C.T]]:[])];
+  return s+bars(14,ro.length>4?334:340,390,ro,ro.length>4?24:27,138)}
+function metricsR(){const s=S(sim.t),R=Req(p),o=[['E','ΗΕΔ Bυℓ',nice(s.E)+' V'],['','Συνολική αντίσταση',nice(R)+' Ω'],['I','Ρεύμα I',nice(s.I)+' A'],['V','Τάση στα άκρα V_ΚΛ',nice(p.bd*(s.E-s.I*p.r))+' V'],['FL','Δύναμη Laplace',nice(Math.abs(s.FL))+' N'],['F','Εξωτερική δύναμη F',nice(s.F)+' N'],
+   ['','Ταχύτητα υ',nice(s.v)+' m/s'],['a','Επιτάχυνση α',nice(s.a)+' m/s²'],['q','Φορτίο από διατομή',nice(s.q)+' C']];
+  const vt=vT();if(vt!==null)o.push(['vt','Οριακή ταχύτητα',nice(vt)+' m/s']);
+  if(p.kd==='v'&&!p.ev)o.push(['P','Ισχύς της F',nice(s.F*s.v)+' W'],['P','Θερμική ισχύς Joule',nice(s.I**2*R)+' W'],...(p.T?[['P','Ισχύς της τριβής',nice(p.T*s.v)+' W']]:[]));return o}
+
+/* ==========================================================================
+   Διάταξη 3 — Κατακόρυφες ράγες
+   ========================================================================== */
+function sceneY(){
+  const s0=S(sim.t),w=Math.min(200,96+70*p.l),x0=170-w/2,x1=170+w/2,A=128,B=352,Y=A+(s0.x-view.x.D0)/(view.x.D-view.x.D0)*(B-A),d=p.bd*Math.sign(s0.v);let s=time();
+  s+=field(28,64,318,440)+Btag(290,446);
+  s+=wire([x0,440],[x0,48],[143,48])+zig(143,48,197,48)+wire([197,48],[x1,48],[x1,440])+halo(170,30,'R',C.res,15,'middle',750);
+  s+=bar(x0-8,Y,x1+8,Y)+halo(x0-20,Y,'Κ',C.text,16,'end',800)+halo(x1+20,Y,'Λ',C.text,16,'start',800);
+  const Y0=A-view.x.D0/(view.x.D-view.x.D0)*(B-A);s+=line(x0-14,Y0,x0+10,Y0,C.muted,1.3,'stroke-dasharray="3 3"');
+  if(!H('pol')&&!H('I')&&Math.abs(s0.I)>1e-6){const fw=[[x0,Y],[x1,Y],[x1,48],[x0,48],[x0,Y]];s+=flow(d>0?fw:[...fw].reverse(),s0.s/(view.x.D-view.x.D0)*420);
+    s+=arrow(170-18*d+30,Y,170+22*d+30,Y,C.cur,3)+halo(170+34,Y+17,'I',C.cur,16,'middle',800)+pol(x1-2,Y-17,d)+pol(x0+2,Y-17,-d)}
+  s+=vec(170-w*.33,Y+5*Math.sign(s0.v),0,1,s0.v,'v',62,C.v,'υ',-10);
+  s+=vec(170,Y+5,0,1,s0.w,'F',66,C.w,'mg',s0.v<0?-10:10);
+  if(!H('FL'))s+=vec(170+(s0.v<0?16:0),Y-5*Math.sign(s0.v),0,1,s0.FL,'F',66,C.FL,'F_L',10);
+  if(p.T&&(s0.v||s0.rest))s+=vec(170+w*.28,Y-5*(s0.Tf>0?1:-1),0,-1,s0.Tf,'F',66,C.T,'T',9);
+  if(H('en'))return s+askBox(484,200,'Ενέργειες: κάνε την πρόβλεψή σου');
+  const R=Req(p),up=s0.U<-1e-9;return s+label(346,60,'Ενέργεια από την αρχή της κίνησης',C.muted,13,'start')+barsV(346,92,[[up?'Αύξηση της U':'Μείωση της U',Math.abs(s0.U),C.U],['Κινητική K',s0.K,C.v],['Joule στον R',s0.Q*p.R1/R,C.res],['Joule στον r',s0.Q*p.r/R,C.r],...(p.T?[['Τριβή',s0.QT,C.T]]:[])])+label(346,440,'x = '+nice(s0.x)+' m'+(s0.x<-1e-9?' (πάνω από την αρχή)':''),C.muted,14,'start')}
+/* ράβδοι σε στήλη: τίτλος πάνω, ράβδος κάτω */
+function barsV(x,y,rows){let s='';rows.forEach(([t,v,c],i)=>{const Y=y+i*58;s+=label(x,Y,t,c,14,'start',700)+label(x+270,Y,nice(v)+' J',C.text,14,'end',700)+line(x+5,Y+19,x+265,Y+19,C.grid,12)+(v>view.x.E*.004?rect(x,Y+13,Math.min(1.02,v/view.x.E)*266+3,12,c,'rx="5"'):'')});return s}
+function metricsY(){const s=S(sim.t),R=Req(p);return [['','Ταχύτητα υ',nice(Math.abs(s.v))+' m/s'+(s.v<-1e-9?' ↑':s.v>1e-9?' ↓':'')],['I','Ρεύμα I',nice(Math.abs(s.I))+' A'],['FL','Δύναμη Laplace',nice(Math.abs(s.FL))+' N'],['','Βάρος mg',nice(s.w)+' N'],['a','Συνισταμένη ΣF',nice(Math.abs(s.a*p.m))+' N'],['a','Επιτάχυνση α',nice(Math.abs(s.a))+' m/s²'+(s.a>1e-3?' ↓':s.a<-1e-3?' ↑':'')],
+   ['vt','Οριακή ταχύτητα',nice(vT())+' m/s'],['V','Τάση στα άκρα',nice(Math.abs(s.E-s.I*p.r))+' V'],['','Συνολική αντίσταση',nice(R)+' Ω'],['q','Φορτίο από διατομή',nice(p.B*p.l*Math.abs(s.x)/R)+' C']]}
+
+/* ==========================================================================
+   Διάταξη 4 — Πλαίσιο
+   ========================================================================== */
+const PH=['Είσοδος','Ολόκληρο μέσα','Έξοδος','Έξω από το πεδίο'];
+function frameBox(x0,y0,x1,y1,src){const c=C.cu;return bar(x0,y0,x1,y0,6,c)+bar(x0,y1,x1,y1,6,c)+bar(x0,y0,x0,y1,src==='l'?9:6,src==='l'?C.src:c)+bar(x1,y0,x1,y1,src==='r'?9:6,src==='r'?C.src:c)+(src==='b'?bar(x0,y1,x1,y1,9,C.src):'')}
+function sceneF(){
+  if(p.fk==='y')return sceneFy();
+  const q=S(sim.t),sc=Math.min(440/view.x.D,190/p.l),tot=(p.d+2*p.b)*sc,xz=(440-tot)/2+92+p.b*sc,X1=xz+q.x*sc,X0=X1-p.b*sc,h=p.l*sc,yt=175-h/2,yb=175+h/2,zt=Math.min(yt-22,56),zb=Math.max(yb+22,294);let s=time();
+  s+=rect(xz,zt,p.d*sc,zb-zt,C.reg)+field(xz+2,zt+4,xz+p.d*sc-2,zb-4)+Btag(xz+p.d*sc/2-12,zt-14)+dimH(xz,xz+p.d*sc,zb+10,nice(p.d)+' m');
+  const hd=H('pol')||H('I'),sg=Math.sign(q.I)*p.bd,src=hd||q.ph===1||q.ph===3?'':q.fr?'r':'l';
+  s+=frameBox(X0,yt,X1,yb,src)+halo(X1+3,yt-15,'Κ',C.text,16,'middle',800)+halo(X1+3,yb+16,'Λ',C.text,16,'middle',800)+halo(X0-3,yt-15,'Ν',C.text,16,'middle',800)+halo(X0-3,yb+16,'Μ',C.text,16,'middle',800);
+  if(!hd&&sg){const pt=[[X1,yb],[X1,yt],[X0,yt],[X0,yb],[X1,yb]];s+=flow(sg>0?pt:[...pt].reverse(),q.x/(p.d+p.b)*700);const m=(X0+X1)/2;s+=arrow(m+14*sg,yt,m-16*sg,yt,C.cur,3)+arrow(m-14*sg,yb,m+16*sg,yb,C.cur,3)+halo(m,yt-15,'I',C.cur,16,'middle',800)}
+  const bw=X1-X0,mf=src==='r'?Math.max(20,Math.min(70,bw*.5)):70;s+=arrow((X0+X1)/2-30,175+h*.2,(X0+X1)/2+10,175+h*.2,C.v,3.6)+halo((X0+X1)/2+17,175+h*.2,'υ',C.v,17,'start',800);
+  if(!H('F')){s+=vec(X1+6,175+h*.24,1,0,q.F,'F',mf,C.F,'F');s+=vec(src==='r'?X1-6:X0-6,175-h*.2,-1,0,q.FL,'F',mf,C.FL,'F_L')}
+  if(p.T)s+=vec(X0-6,175+h*.3,-1,0,p.T,'F',70,C.T,'T');
+  s+=label(320,345,H('pol')&&q.ph!==1&&q.ph!==3?PH[q.ph]:PH[q.ph]+(q.ph===1?': η ροή δεν αλλάζει':q.ph===0?': η ροή αυξάνεται':q.ph===2?': η ροή μειώνεται':''),C.text,15,'middle',750);
+  if(H('en'))return s;
+  return s+bars(14,378,390,[['Έργο της F',q.WF,C.F],['Joule στο πλαίσιο',q.Q,C.res],...(p.T?[['Τριβή',q.QT,C.T]]:[])],28,138)}
+function sceneFy(){
+  const q=S(sim.t),sc=370/view.x.D,cx=170,w=p.l*sc,yb0=46+(Math.max(view.h||0,p.h0)+p.b)*sc,Yb=yb0+q.x*sc,Yt=Yb-p.b*sc,x0=cx-w/2,x1=cx+w/2;let s=time();
+  s+=rect(30,yb0,280,444-yb0,C.reg)+field(34,yb0+6,306,440)+line(30,yb0,310,yb0,C.B,1.5,'stroke-dasharray="7 5"')+Btag(278,yb0-14);
+  s+=frameBox(x0,Yt,x1,Yb,q.in?'b':'');
+  if(q.in&&Math.abs(q.I)>1e-6){const pt=[[x0,Yb],[x1,Yb],[x1,Yt],[x0,Yt],[x0,Yb]];s+=flow(p.bd>0?pt:[...pt].reverse(),q.q/(p.B*p.l*p.b/p.Rp)*420)+arrow(cx-15*p.bd,Yb,cx+17*p.bd,Yb,C.cur,3)+halo(cx-24*p.bd,Yb+14,'I',C.cur,15,'middle',800)}
+  const m=(Yt+Yb)/2;s+=vec(x0-16,m,0,1,q.v,'v',60,C.v,'υ',-9)+vec(cx,m,0,1,q.w,'F',66,C.w,'mg',9);if(!H('FL')&&q.in)s+=vec(x1+18,Yb-4,0,1,q.FL,'F',66,C.FL,'F_L',9);
+  s+=label(346,60,q.ph===phases(p).length-1?'Ολόκληρο μέσα στο πεδίο: α = g':q.in?'Είσοδος στο πεδίο':'Ελεύθερη πτώση, πριν από το πεδίο',C.text,14,'start',750);
+  if(H('en'))return s;
+  return s+barsV(346,102,[['Μείωση της U',q.U,C.U],['Κινητική K',q.K,C.v],['Joule στο πλαίσιο',q.Q,C.res]])}
+function metricsF(){const q=S(sim.t);if(p.fk==='y')return [['','Ταχύτητα υ',nice(q.v)+' m/s'],['vt','Οριακή ταχύτητα στην είσοδο',nice(vT())+' m/s'],['I','Ρεύμα I',nice(q.I)+' A'],['FL','Δύναμη Laplace',nice(Math.abs(q.FL))+' N'],['','Βάρος mg',nice(q.w)+' N'],['a','Επιτάχυνση α',nice(Math.abs(q.a))+' m/s²'+(q.a>1e-3?' ↓':q.a<-1e-3?' ↑':'')]];
+  const sg=Math.sign(q.I)*p.bd;return [['Ph','Μαγνητική ροή Φ',nice(q.Phi)+' Wb'],['I','ΗΕΔ στον βρόχο',nice(Math.abs(q.E))+' V'],['I','Ρεύμα I',nice(Math.abs(q.I))+' A'],['pol','Φορά του ρεύματος',sg>0?'αντιωρολογιακά':sg<0?'ωρολογιακά':'—'.replace('—','κανένα ρεύμα')],['V','Τάση V_ΚΛ',nice(q.V)+' V'],['F','Δύναμη Laplace',nice(q.FL)+' N'],['F','Εξωτερική δύναμη F',nice(q.F)+' N'],
+   ['q','Φορτίο (αλγεβρικά)',nice(q.q)+' C'],['q','Φορτίο ανεξάρτητα από φορά',nice(q.qa)+' C']]}
+
+/* ==========================================================================
+   Διάταξη 5 — Περιστροφή
+   ========================================================================== */
+const WO=[235,232];
+const wAng=()=>(p.dir>0?1:-1)*sim.t*wDisp()/p.w*p.w-.5;   // rad, αντιωρολογιακά θετικά
+function sceneW(){
+  const w=W(),k=160/view.x.L,[ox,oy]=WO,a=-(p.dir*sim.a-.45),ux=Math.cos(a),uy=Math.sin(a),at=r=>[ox+ux*r*k,oy+uy*r*k],nx=-uy*p.dir*-1,ny=ux*p.dir*-1;let s=time();
+  s+=field(26,34,452,430)+Btag(26+410,446);
+  const hd=H('pol'),sg=w.s,ring=r=>circ(ox,oy,r*k,'none',C.wire,3.2),lead=(r)=>{const yb=oy+r*k;return line(ox,oy,ox,oy,C.wire)+poly([[ox,oy],[530,oy],[530,oy+30]],C.wire,2,'stroke-dasharray="7 4"')+zig(530,oy+30,530,oy+84)+wire([530,oy+84],[530,yb+14<oy+96?oy+100:yb+14],[ox,yb+14<oy+96?oy+100:yb+14],[ox,yb])+halo(546,oy+57,'R',C.res,16,'start',750)};
+  // φορά περιστροφής
+  const RR=Math.min(182,(p.wk==='d'?p.a:p.wk==='m'?w.A:p.len)*k+15),t0=-.5,t1=.35,pt=t=>[ox+RR*Math.cos(t+Math.PI*1.25),oy+RR*Math.sin(t+Math.PI*1.25)],P=[];for(let i=0;i<=16;i++)P.push(pt(t0+(t1-t0)*i/16));const E=p.dir>0?[P[2],P[0]]:[P[14],P[16]];s+=poly(P,C.v,2.6)+arrow(...E[0],...E[1],C.v,2.6)+halo(...pt(p.dir>0?t0-.14:t1+.14),'ω',C.v,17,'middle',800);
+  if(p.wk==='d'){
+    s+=circ(ox,oy,p.a*k,C.cu,C.cu,2,'opacity=".28"')+circ(ox,oy,p.a*k,'none',C.cu,3)+lead(p.a);for(let i=0;i<8;i++){const b=a+i*TAU/8;s+=line(ox,oy,ox+Math.cos(b)*p.a*k,oy+Math.sin(b)*p.a*k,C.cu,1.5)}
+    if(!hd){s+=pol(ox-16,oy-18,sg)+pol(ox+p.a*k*.72,oy-p.a*k*.72-16,-sg);if(w.I&&!H('I'))s+=arrow(530,oy+(sg>0?92:26),530,oy+(sg>0?118:4),C.cur,3)+halo(512,oy+(sg>0?106:16),'I',C.cur,16,'end',800)}
+    s+=circ(ox,oy,5,C.text,C.text,1)+halo(ox+14,oy+16,'Κέντρο',C.text,13,'start',700)}
+  else if(p.wk==='m'){const A=at(w.A),g=at(-w.g);s+=bar(...g,...A,10)+circ(ox,oy,6,C.bg,C.text,2.5)+halo(ox+14,oy+18,'Ο',C.text,16,'middle',800)+halo(...at(w.A+.0).map((v,i)=>v+(i?uy:ux)*20),'Α',C.text,16,'middle',800)+(w.g>0?halo(...at(-w.g).map((v,i)=>v-(i?uy:ux)*20),'Γ',C.text,16,'middle',800):'');
+    if(!hd&&!H('V')){const o=15,m=(r,ss)=>{const q=at(r);return pol(q[0]+nx*o,q[1]+ny*o,ss)};s+=m(0,sg)+m(w.A*.93,-sg)+(w.g>0?m(-w.g*.9,-sg):'')}}
+  else{const pl=p.wk==='p',Z=at(w.c),A=at(p.len),I0=at(w.i);
+    s+=ring(w.c);if(pl){s+=ring(w.i)+poly([[ox,oy+w.i*k],[ox,oy+w.i*k]],C.wire)+wire([ox+w.i*k,oy],[530,oy],[530,oy+30])+zig(530,oy+30,530,oy+84)+wire([530,oy+84],[530,oy+w.c*k+14],[ox,oy+w.c*k+14],[ox,oy+w.c*k])+halo(546,oy+57,'R',C.res,16,'start',750)}
+    else if(p.sw)s+=lead(w.c);else s+=halo(530,oy+57,'ανοικτό κύκλωμα',C.muted,13);
+    if(pl)s+=line(ox,oy,...I0,C.ghost,9)+bar(...I0,...A,10);else{s+=bar(ox,oy,...A,10);if(p.len>w.c+1e-6)s+=line(...Z,...A,C.r,4)+line(500,oy-120,522,oy-120,C.r,5)+label(530,oy-120,'δεν διαρρέεται',C.r,12,'start')}
+    s+=circ(ox,oy,6,C.bg,C.text,2.5)+halo(ox-14,oy+15,'Ο',C.text,16,'middle',800)+circ(...Z,5,C.text,C.bg,1.5);
+    const out=(r,t)=>{const q=at(r);return halo(q[0]+ux*19,q[1]+uy*19,t,C.text,16,'middle',800)};s+=out(p.len,'Α');if(p.len>w.c+.12*view.x.L)s+=halo(Z[0]-nx*20,Z[1]-ny*20,'Ζ',C.text,16,'middle',800);if(pl)s+=halo(I0[0]-nx*20,I0[1]-ny*20,'Κ',C.text,16,'middle',800);
+    if(!hd){const o=17,m=(r,ss)=>{const q=at(r);return pol(q[0]+nx*o,q[1]+ny*o,ss)};s+=m(w.i+.08*w.c,sg)+m(w.c*.93,-sg);
+      if(w.I&&!H('I')){const u=w.xL+(sg>0?.09:-.09)*w.c,z=w.xL-(sg>0?.11:-.11)*w.c;s+=arrow(...at(u),...at(z),C.cur,3)+arrow(530,oy+(sg>0?8:28),530,oy+(sg>0?30:4),C.cur,3)+halo(514,oy+16,'I',C.cur,16,'end',800)}}
+    // δυνάμεις: κάθετες στον αγωγό
+    const tx=uy*p.dir,ty=-ux*p.dir,f=(r,v,c,t)=>{const q=at(r),L=v/Math.max(1e-9,view.x.F)*66;if(L<3)return '';return arrow(q[0],q[1],q[0]+tx*L,q[1]+ty*L,c,3.4)+halo(q[0]+tx*(L+15*Math.sign(L)),q[1]+ty*(L+15*Math.sign(L)),t,c,15,'middle',750)},fn=(r,v,c,t)=>{const q=at(r),L=v/Math.max(1e-9,view.x.F)*66;if(L<3)return '';return arrow(q[0],q[1],q[0]-tx*L,q[1]-ty*L,c,3.4)+halo(q[0]-tx*(L+15),q[1]-ty*(L+15),t,c,15,'middle',750)};
+    if(w.I&&!H('I')){s+=fn(w.xL,w.FL,C.FL,'F_L');if(!H('F'))s+=f(w.xF,w.F,C.F,'F')}
+  }
+  return s}
+function metricsW(){const w=W(),pn=w.s>0;if(p.wk==='d')return [['E','ΗΕΔ κέντρου – περιφέρειας',nice(w.E)+' V'],['I','Ρεύμα I',nice(w.I)+' A'],['P','Ισχύς στον R',nice(w.P)+' W'],['pol','Θετικός πόλος',pn?'κέντρο':'περιφέρεια']];
+  if(p.wk==='m')return [['E','ΗΕΔ του ΟΑ',nice(w.E1)+' V'],['E','ΗΕΔ του ΟΓ',nice(w.E2)+' V'],['V','Τάση |V_ΑΓ|',nice(w.V)+' V'],['','Μήκος ΟΑ',nice(w.A)+' m'],['V','Το Ο είναι',pn?'θετικό':'αρνητικό']];
+  const pl=p.wk==='p',z=w.c<p.len-1e-9,n=z?'ΟΖ':pl?'ΚΑ':'ΟΑ';return [['E','ΗΕΔ του '+n,nice(w.E)+' V'],['','Αντίσταση του '+n,nice(w.r)+' Ω'],['I','Ρεύμα I',nice(w.I)+' A'],['V','Τάση |V_'+n+'|',nice(w.V)+' V'],...(z?[['V','Τάση |V_ΖΑ|',nice(w.E2)+' V'],['V','Τάση |V_ΟΑ|',nice(w.V+w.E2)+' V']]:[]),['pol','Θετικός πόλος',pn?(pl?'το Κ':'το Ο'):z?'το Ζ':'το Α'],['I','Δύναμη Laplace',nice(w.FL)+' N'],['F','Δύναμη F '+(p.fp==='m'?'στο μέσο':'στο άκρο Α'),nice(w.F)+' N'],['F','Ισχύς της F',nice(w.P)+' W']]}
+
+/* ---------- Γραφικές παραστάσεις ---------- */
+function axes(X0,Y0,X1,Y1,xm,ymin,ymax,xl,yl){let s='';const X=x=>X0+(X1-X0)*x/xm,Y=y=>Y0-(Y0-Y1)*(y-ymin)/(ymax-ymin),z=Y(Math.max(ymin,Math.min(ymax,0))),f=(v,st)=>fmt(Math.abs(v)<st*1e-6?0:v,3);
+  const xs=niceStep(xm),ys=niceStep(ymax-ymin);for(let x=0;x<=xm*1.0001;x+=xs)s+=(x?line(X(x),Y0,X(x),Y1,C.grid,1):'')+label(X(x),Y0+12,f(x,xs),C.muted,11);
+  for(let y=Math.ceil(ymin/ys-1e-9)*ys;y<=ymax+ys*1e-6;y+=ys)s+=line(X0,Y(y),X1,Y(y),C.grid,1)+label(X0-6,Y(y),f(y,ys),C.muted,11,'end');
+  s+=line(X0,z,X1,z,C.frame,1.6)+line(X0,Y0,X0,Y1,C.frame,1.6)+label(X1,Y0+28,xl,C.muted,13,'end')+label(X0+6,Y1-10,yl,C.muted,13,'start');return {s,X,Y}}
+/* σειρές ανά διάγραμμα: [όνομα, χρώμα, τιμή, διακεκομμένη, κλειδί απόκρυψης] */
+function series(k){const y=mode==='y'||mode==='f'&&p.fk==='y';return {v:[['υ',C.v,s=>s.v]],I:[['I',C.cur,s=>s.I*(mode==='f'&&p.fk==='x'?p.bd:1)]],x:[['x',C.v,s=>s.x]],Ph:[['Φ',C.B,s=>s.Phi]],E:[['E',C.U,s=>s.E*p.bd]],V:[['V_ΚΛ',C.U,s=>s.V]],
+  F:mode==='f'&&p.fk==='x'?[['F',C.F,s=>s.F]]:y?[['mg',C.w,s=>s.w,'8 5'],['F_L',C.FL,s=>-s.FL]]:[['F',C.F,s=>s.F],['F_L (μέτρο)',C.FL,s=>-s.FL,'8 5']]}[k]}
+const GY={v:'υ (m/s)',I:'I (A)',x:'x (m)',Ph:'Φ (Wb)',E:'E (V)',V:'V_ΚΛ (V)',F:'Δύναμη (N)'};
+const stepped=k=>mode==='f'&&p.fk==='x'&&k!=='Ph';
+function gRange(k){const key=k+(p.fk||'');if(view.g[key]){const c=calcR(k,[p]),o=view.g[key];if(c[1]<=o[1]*1.02+1e-9&&c[0]>=o[0]*1.02-1e-9)return o}return view.g[key]=calcR(k,[...view.L,p,...ghosts])}
+function calcR(k,L){let a=0,b=0;const se=series(k);for(const q of L){const T=tEnd(q);for(let i=0;i<=80;i++){const s=S(T*i/80,q);for(const z of se){const v=z[2](s);a=Math.min(a,v);b=Math.max(b,v)}}}const d=(b-a)||1;return [a<0?a-d*.08:0,b>0?b+d*.1:0]}
+function pathOf(f,q,T,A){const o=[];if(T<=0)return o;
+  if(p.fk==='x'&&mode==='f'){const br=[...new Set([0,q.b/q.v,q.d/q.v,(q.d+q.b)/q.v,T].filter(t=>t<=T+1e-12))].sort((a,b)=>a-b);for(let i=0;i<br.length-1;i++){const e=(br[i+1]-br[i])*1e-6;o.push([A.X(br[i]),A.Y(f(S(br[i]+e,q)))],[A.X(br[i+1]),A.Y(f(S(br[i+1]-e,q)))])}return o}
+  const ts=[];for(let i=0;i<=160;i++)ts.push(T*i/160);for(const u of phases(q))if(u.t0>0&&u.t0<T)ts.push(u.t0-1e-9*T,u.t0);ts.sort((a,b)=>a-b);for(const t of ts)o.push([A.X(t),A.Y(f(S(t,q)))]);return o}
+const GH={v:'vt0',I:'I',F:'FL',V:'V',E:'I',Ph:'',x:''};
+function graph(){
+  const g=$('graph');if(!g)return;const k=$('gx').value,B=[56,226,462,28];let s='';
+  if(hide){g.innerHTML=label(240,130,'Αποτελέσματα κρυμμένα',C.muted,16);return}
+  if(mode==='a'||mode==='w'){
+    if(p.hq&&/\b(V|E)\b/.test(p.hq)){g.innerHTML=label(240,130,'Κάνε πρώτα την πρόβλεψή σου',C.muted,16);return}
+    const a=mode==='a',L=k==='El',xk=a?(L?'l':'v'):L?(p.wk==='d'?'a':p.wk==='e'?'c':'len'):'w',val=q=>a?Math.abs(Va(q)):q.wk==='m'?W(q).V:W(q).E,x0=p[xk],xm=Math.max(...view.L.map(q=>q[xk]),x0)*1.25,q=x=>({...p,[xk]:x,...(xk==='len'&&p.wk==='m'?{}:{})}),ym=Math.max(...view.L.map(val),val(p),val(q(xm)))*1.08||1,lo=xk==='len'?(p.wk==='m'?p.ax:p.ri):0;
+    const A=axes(...B,xm,0,ym,{l:'ℓ (m)',v:'υ (m/s)',c:'μήκος στο κύκλωμα (m)',len:'μήκος αγωγού (m)',a:'ακτίνα a (m)',w:'ω (rad/s)'}[xk],p.wk==='m'&&!a?'|V_ΑΓ| (V)':'ΗΕΔ (V)');
+    s=A.s+poly(curve(x=>val(q(Math.max(x,1e-6))),lo,xm,100,A.X,A.Y),C.U,3)+line(A.X(x0),A.Y(0),A.X(x0),A.Y(val(p)),C.muted,1.4,'stroke-dasharray="4 4"')+circ(A.X(x0),A.Y(val(p)),6,C.F,C.bg,2)+halo(A.X(x0)-10,A.Y(val(p))-14,nice(val(p))+' V',C.text,14,'end',750);g.innerHTML=subS(s);return}
+  const r=gRange(k),A=axes(...B,Math.max(view.x.tw,tEnd()),r[0],r[1]||1,'t (s)',GY[k]),se=series(k);s=A.s;
+  for(const q of ghosts)for(const z of se)s+=poly(pathOf(z[2],q,tEnd(q),A),C.ghost,2,'stroke-dasharray="6 5"');
+  if(k==='v'&&vT()&&!H('vt')){const v=vT();if(v<=r[1])s+=line(B[0],A.Y(v),B[2],A.Y(v),C.muted,1.5,'stroke-dasharray="3 5"')+halo(B[2]-4,A.Y(v)+(p.fk==='y'||(p.v0||0)>v?12:-11),'υορ = '+nice(v)+' m/s',C.muted,12,'end')}
+  if(p.hq&&(GH[k]&&H(GH[k])||k==='F'&&H('F'))&&!sim.t){g.innerHTML=subS(s)+halo(259,130,'Κάνε πρώτα την πρόβλεψή σου',C.muted,15);return}
+  se.forEach((z,i)=>{const o=pathOf(z[2],p,sim.t,A);s+=poly(o,z[1],3,z[3]?`stroke-dasharray="${z[3]}"`:'');if(se.length>1)s+=line(B[2]-128+i*66,B[3]-14,B[2]-108+i*66,B[3]-14,z[1],3,z[3]?`stroke-dasharray="5 3"`:'')+label(B[2]-104+i*66,B[3]-14,z[0].replace(' (μέτρο)',''),z[1],12,'start',750);
+    const v=z[2](S(sim.t));s+=circ(A.X(sim.t),A.Y(v),4.5,z[1],C.bg,1.4)});
+  g.innerHTML=subS(s)}
+
+/* ---------- Κίνηση ---------- */
+const canPlay=()=>!(mode==='a'&&p.dr==='b')&&!((mode==='r'||mode==='y')&&S(0).rest&&!tEnd());
+const atEnd=()=>sim.t>=tEnd()-1e-9;
+function playText(){const can=canPlay();$('play').disabled=!can;txt('play',playing?'❚❚ Παύση':!can||!sim.t?'▶ Έναρξη':atEnd()?'↻ Επανάληψη':'▶ Συνέχεια')}
+function resetSim(){playing=false;sim={t:p.t||0,a:0,stop:null}}
+function advance(dt){
+  if(mode==='w'){sim.a+=dt*wDisp();sim.t+=dt*wDisp()/p.w;return}
+  sim.t+=dt*view.x.ts;const e=tEnd();if(sim.stop!==null&&sim.t>=sim.stop-1e-12){sim.t=sim.stop;sim.stop=null;playing=false}else if(sim.t>=e){sim.t=e;playing=false}}
+function anim(t){const dt=Math.min(50,t-last)/1000;last=t;if(playing){advance(dt);update()}requestAnimationFrame(anim)}
+requestAnimationFrame(t=>{last=t;anim(t)});
+function play(){if(!canPlay())return;if(!playing&&atEnd())sim.t=0;playing=!playing;note='';if(playing)fixView(null,true);if(playing&&p.hq)delete p.hq;update()}
+/* στιγμή όπου σταματά η προβολή: to (χρόνος), tv (ταχύτητα), tx (θέση), top (ανώτερο σημείο) */
+function stopOf(c){if(c.to!==undefined)return c.to;if(c.top)return phases(p)[1].t0;const f=c.tv!==undefined?s=>s.v-c.tv:c.tx!==undefined?s=>s.x-c.tx:null;if(!f)return null;
+  const T=tEnd();let a=0,g=f(S(0));for(let i=1;i<=400;i++){const t=T*i/400;if(f(S(t))*g<=0){let b=t;for(let j=0;j<50;j++){const m=(a+b)/2;f(S(m))*g>0?a=m:b=m}return b}a=t}return null}
+
+/* ---------- Σύρσιμο στη σκηνή (και από τον πίνακα διδασκαλίας) ---------- */
+function svgPt(e){const sv=$('scene'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());return [q.x,q.y]}
+function hitDrag(x,y){
+  if(mode==='r')return Math.abs(x-railX(S(sim.t).x))<18&&y>40&&y<310?'x':null;
+  if(mode==='y'){const s=S(sim.t),Y=128+(s.x-view.x.D0)/(view.x.D-view.x.D0)*224;return Math.abs(y-Y)<18&&x>30&&x<310?'x':null}
+  if(mode==='f'){if(p.fk==='x'){const g=fxGeo();return x>g.X0-8&&x<g.X1+8&&y>g.yt-10&&y<g.yb+10?'x':null}const sc=370/view.x.D,yb0=46+(Math.max(view.h||0,p.h0)+p.b)*sc,Yb=yb0+S(sim.t).x*sc;return x>40&&x<310&&y>Yb-p.b*sc-6&&y<Yb+8?(sim.t?null:'h0'):null}
+  if(mode==='w'&&p.wk==='e'){const k=160/view.x.L,r=Math.hypot(x-WO[0],y-WO[1])/k;return Math.abs(r-p.c)*k<14?'c':null}
+  return null}
+function fxGeo(){const q=S(sim.t),sc=Math.min(440/view.x.D,190/p.l),tot=(p.d+2*p.b)*sc,xz=(440-tot)/2+92+p.b*sc,X1=xz+q.x*sc,h=p.l*sc;return {sc,xz,X1,X0:X1-p.b*sc,yt:175-h/2,yb:175+h/2}}
+/* σύρσιμο του αγωγού ή του πλαισίου: δείχνει την κατάσταση στη θέση αυτή */
+function scrub(x){const T=tEnd();let b=0,m=1e9;const w=(view.x.D-(view.x.D0||0))*.002;for(let i=0;i<=600;i++){const t=T*i/600,e=Math.abs(S(t).x-x)+w*Math.abs(t-sim.t)/T;if(e<m){m=e;b=t}}playing=false;sim.stop=null;sim.t=b;delete p.hq;update()}
+function dragAt(x,y){
+  if(drag==='x'){if(mode==='r')scrub((x-RX0)/(RX1-RX0)*view.x.D);else if(mode==='y')scrub(view.x.D0+(y-128)/224*(view.x.D-view.x.D0));else{if(dragV===null)dragV=x-fxGeo().X1;const g=fxGeo();scrub((x-dragV-g.xz)/g.sc)}}
+  else if(drag==='h0'){if(dragV===null)dragV=y+p.h0*(370/view.x.D);changed('h0',Math.max(0,Math.min(3,Math.round((dragV-y)/(370/view.x.D)*10)/10)))}
+  else if(drag==='c')changed('c',Math.max(.1,Math.min(p.len,Math.round(Math.hypot(x-WO[0],y-WO[1])/(160/view.x.L)*10)/10)))}
+function onDown(e){const [x,y]=svgPt(e);drag=hitDrag(x,y);dragV=null;if(drag){$('scene').setPointerCapture(e.pointerId);e.preventDefault()}}
+function onMove(e){if(!drag)return;const [x,y]=svgPt(e);dragAt(x,y)}
+function onUp(){drag=null;dragV=null}
+
+/* ---------- Ρυθμίσεις και ενημέρωση ---------- */
+function rescale(L){view={};view.h=L?Math.max(...L.map(q=>q.h0||0)):0;fixView(L)}
+function extraButtons(){const o=[['xB','Αντιστροφή του B']];
+  if(mode==='a')o.push(['xV','Αντιστροφή της υ']);
+  if(mode==='r'){if(p.two==='2')o.push(['xS',p.sw?'Άνοιξε τον διακόπτη':'Κλείσε τον διακόπτη']);if(p.kd!=='u')o.push(['xCut','Κατάργησε την F τώρα']);if(p.kd==='c')o.push(['xHold','Κράτησε την F σταθερή τώρα'])}
+  if(mode==='w'){o.push(['xV','Αντιστροφή της περιστροφής']);if(p.wk==='e'||p.wk==='p'){o.push(['xF',p.fp==='m'?'Βάλε την F στο άκρο Α':'Βάλε την F στο μέσο']);if(p.wk==='e')o.push(['xS',p.sw?'Άνοιξε το κύκλωμα':'Κλείσε το κύκλωμα'])}}
+  if(mode==='r'||mode==='y'||mode==='f')o.push(['xG','Κράτησε την καμπύλη'],['xG0','Σβήσε τις καμπύλες']);return o}
+function graphOpts(want){const cur=want||$('gx').value,o=gOpts();$('gx').innerHTML=o.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('gx').value=o.some(x=>x[0]===cur)?cur:o[0][0]}
+const TIP={a:'',r:'Σύρε τον αγωγό για να δεις την κατάσταση σε κάθε θέση.',y:'Σύρε τον αγωγό για να δεις την κατάσταση σε κάθε θέση.',f:'',w:''};
+function setMode(m,reset=true){
+  mode=m;if(reset){p={...initial[m]};ghosts=[];note='';rescale()}
+  document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  const opt=OPTS[m].map(([k,t,list])=>`<div class="control opt"><label>${t}</label><div class="buttons optrow" data-k="${k}">${list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
+  const sl=keys().map(k=>{const d=defOf(k);return `<div class="control"><label><span id="lb${k}">${d[0]}</span><output id="out${k}"></output></label><input type="range" id="in${k}" min="${d[1]}" max="${d[2]}" step="${d[3]}" value="${p[k]}"></div>`}).join('');
+  const tip=m==='f'?(p.fk==='x'?'Σύρε το πλαίσιο για να δεις την κατάσταση σε κάθε θέση.':'Πριν από την Έναρξη σύρε το πλαίσιο πιο ψηλά.'):m==='w'&&p.wk==='e'?'Σύρε τον κυκλικό αγωγό για να αλλάξεις το σημείο επαφής.':TIP[m];
+  $('controls').innerHTML=opt+`<div class="buttons xbtns" style="margin:4px 0 8px">${extraButtons().map(([id,t])=>`<button type="button" id="${id}">${t}</button>`).join('')}</div>`+(tip?`<p class="small">${tip}</p>`:'')+sl;
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k,v=b.dataset.v;if(String(p[k])===v)return;
+    delete p.hq;delete p.ev;delete p.t;delete p.mkx;ghosts=[];note='';
+    if(k==='two'){p.two=v;p.sw=1}else if(k==='dr')p.dr=v;else Object.assign(p,SUB[v],{bd:p.bd},k==='kd'?{T:p.T}:{});
+    if(k!=='dr')rescale();setMode(mode,false)});
+  const on=(id,f)=>{if($(id))$(id).onclick=()=>{delete p.hq;note='';f()}};
+  const redo=()=>{fixView();setMode(mode,false)};
+  on('xB',()=>{p.bd=-p.bd;update()});on('xV',()=>{if(mode==='a')p.vd=-p.vd;else p.dir=-p.dir;if(mode==='a')sim.t=0;update()});
+  on('xS',()=>{p.sw=p.sw?0:1;if(mode==='r'){delete p.t;redo()}else{const a={...sim};redo();sim=a;update()}});on('xF',()=>{p.fp=p.fp==='m'?'A':'m';const a={...sim};redo();sim=a;update()});
+  const ev=k=>{const t=sim.t,pl=playing;delete p.ev;p.ev={t,k};delete p.t;fixView();sim={t,a:0,stop:null};playing=pl&&!atEnd();update()};
+  on('xCut',()=>ev('cut'));on('xHold',()=>ev('hold'));
+  on('xG',()=>{if(ghosts.length>3)ghosts.shift();ghosts.push({...p});update()});on('xG0',()=>{ghosts=[];update()});
+  keys().forEach(k=>$('in'+k).oninput=()=>changed(k,+$('in'+k).value));
+  resetSim();graphOpts(p.gx);update();
+}
+function changed(k,v){
+  p[k]=+v.toFixed(4);delete p.hq;delete p.mkx;note='';
+  if(k==='len'){if(p.c>p.len||p.wk==='e'&&Math.abs(p.c-(p._l||p.c))<1e-9&&0)p.c=p.len;p.c=Math.min(p.c,p.len);p.ax=Math.min(p.ax,p.len);p.ri=Math.max(.1,Math.min(p.ri,+(p.len-.1).toFixed(2)))}
+  if(mode!=='w'&&!(mode==='a'&&k!=='v')){delete p.ev;delete p.t;playing=false;sim={t:0,a:0,stop:null}}
+  view.h=Math.max(view.h||0,p.h0||0);fixView();update()}
+const METR={a:metricsA,r:metricsR,y:metricsY,f:metricsF,w:metricsW};
+function formula(){return {a:'E = Bυℓ, όταν ο αγωγός, η υ και το B είναι κάθετα ανά δύο',
+  r:'E = Bυℓ · I = E/Rολ · F_L = BIℓ = B²ℓ²υ/Rολ · '+(p.kd==='u'?'Q = ½mυ₀² · Δx = mυ₀Rολ/(B²ℓ²)':p.kd==='F'?'υορ = (F − T)Rολ/(B²ℓ²)':p.kd==='c'?'F = mα + F_L + T':'F = F_L + T'),
+  y:'mg − F_L − T = mα · υορ = (mg − T)Rολ/(B²ℓ²)',f:p.fk==='x'?'E = Bυℓ (είσοδος, έξοδος) · I = E/Rπλ · F_L = BIℓ · q = |ΔΦ|/Rπλ':'mg − B²ℓ²υ/Rπλ = mα · υορ = mgRπλ/(B²ℓ²)',
+  w:p.wk==='d'?'E = ½Bωa²':p.wk==='m'?'|V_ΑΓ| = ½Bω|OA² − ΟΓ²|':p.wk==='p'?'E = ½Bω(ΟΑ² − ΟΚ²)':'E = ½Bω·ΟΖ² · I = E/(R + r) · F·(απόσταση) = F_L·ΟΖ/2'}[mode]}
+function update(){
+  keys().forEach(k=>{const d=defOf(k),v=p[k],i=$('in'+k);if(!i)return;txt('out'+k,nice(v));txt('lb'+k,d[0]);i.min=d[1];i.max=d[2];i.step=d[3];i.value=v});
+  $('controls').querySelectorAll('.optrow[data-k] button').forEach(b=>b.classList.toggle('active',String(p[b.parentNode.dataset.k])===b.dataset.v));
+  $('metrics').innerHTML=METR[mode]().map(([h,k,v])=>`<div class="metric"><span>${subH(k)}</span><strong>${h&&H(h)?'?':v}</strong></div>`).join('');
+  $('formula').innerHTML=p.hq?'':subH(formula());$('metrics').style.visibility=hide?'hidden':'visible';$('formula').style.visibility=hide||p.hq?'hidden':'visible';
+  $('status').innerHTML=subH(status());playText();scene();graph()}
+function status(){
+  if(hide)return 'Αποτελέσματα κρυμμένα. Κάνε πρώτα την πρόβλεψή σου.';
+  if(p.hq)return 'Οι τιμές με «?» εμφανίζονται όταν δοκιμάσεις τη μεταβολή ή αλλάξεις κάτι.';
+  const n=note?' '+note:'';
+  if(mode==='a')return (p.dr==='p'?'Ο αγωγός κόβει δυναμικές γραμμές και γίνεται πηγή.':p.dr==='b'?'Η ταχύτητα είναι παράλληλη στο B: τα ηλεκτρόνια δεν δέχονται μαγνητική δύναμη.':'Η δύναμη στα ηλεκτρόνια είναι κάθετη στον αγωγό: δεν τα μετακινεί προς τα άκρα.')+n;
+  if(mode==='w')return (p.wk==='d'?'Ο δίσκος είναι σαν πολλές ακτίνες συνδεδεμένες παράλληλα.':p.wk==='m'?'Τα δύο τμήματα έχουν τον ίδιο πόλο στο Ο, άρα οι ΗΕΔ αφαιρούνται.':!p.sw?'Ανοικτό κύκλωμα: υπάρχει ΗΕΔ, αλλά όχι ρεύμα.':p.wk==='e'&&p.c<p.len-1e-9?'Ρεύμα διαρρέει μόνο το τμήμα ΟΖ, από τον άξονα έως το σημείο επαφής.':'Για σταθερή ω, η F εξουδετερώνει τη ροπή της δύναμης Laplace.')+n;
+  const s=S(sim.t),v=vT();
+  if(mode==='f'){if(p.fk==='x')return ['Η μπροστινή πλευρά ΚΛ κόβει γραμμές: είναι η πηγή.','Οι δύο πλευρές έχουν ίσες ΗΕΔ που αλληλοαναιρούνται: δεν υπάρχει ρεύμα.','Η πίσω πλευρά ΜΝ είναι τώρα η πηγή: το ρεύμα άλλαξε φορά.','Το πλαίσιο βγήκε από το πεδίο.'][s.ph]+n;
+    return (!s.in?(s.x>0?'Ολόκληρο μέσα: δεν υπάρχει ρεύμα και πέφτει με α = g.':'Πέφτει ελεύθερα πριν μπει στο πεδίο.'):Math.abs(s.v-v)<.01*v?'Η ταχύτητα είναι πρακτικά σταθερή: F_L ≈ mg.':s.v>v?'Μπαίνει πιο γρήγορα από την οριακή ταχύτητα: επιβραδύνεται.':'Επιταχύνεται με επιτάχυνση που μειώνεται.')+n}
+  if(s.rest)return (mode==='r'&&!s.t?'Η F δεν ξεπερνά την τριβή: ο αγωγός μένει ακίνητος.':mode==='y'&&!s.t?'Το βάρος δεν ξεπερνά την τριβή: ο αγωγός μένει ακίνητος.':'Ο αγωγός σταμάτησε.')+n;
+  if(mode==='r'&&p.kd==='v'&&!p.ev)return 'Σταθερή ταχύτητα: η F εξουδετερώνει τη δύναμη Laplace'+(p.T?' και την τριβή.':'.')+n;
+  if(mode==='r'&&p.kd==='c'&&!p.ev)return 'Σταθερή επιτάχυνση: η F μεγαλώνει μαζί με τη δύναμη Laplace.'+n;
+  if(v===null||!v)return (Math.abs(s.v)<.01*Math.abs(S(p.ev?p.ev.t:0).v)?'Ο αγωγός πρακτικά σταμάτησε.':'Επιβραδύνεται, με επιβράδυνση που μειώνεται.')+n;
+  if(s.v<0)return 'Ανεβαίνει: η δύναμη Laplace και το βάρος έχουν την ίδια φορά, προς τα κάτω.'+n;
+  return (Math.abs(s.v-v)<=.01*v?'Η ταχύτητα είναι πρακτικά σταθερή, ίση με την οριακή.':s.v<v?'Επιταχύνεται, με επιτάχυνση που μειώνεται.':'Κινείται πιο γρήγορα από την οριακή ταχύτητα: επιβραδύνεται.')+n}
+function scene(){$('drawing').innerHTML=subS((mode==='a'?sceneA:mode==='r'?sceneR:mode==='y'?sceneY:mode==='f'?sceneF:sceneW)())}
+document.querySelectorAll('.modebar [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('hide').onclick=()=>{hide=!hide;txt('hide',hide?'Εμφάνιση αποτελεσμάτων':'Απόκρυψη αποτελεσμάτων');update()};
+$('reset').onclick=()=>setMode(mode);
+$('play').onclick=play;
+$('gx').onchange=graph;
+$('scene').addEventListener('pointerdown',onDown);$('scene').addEventListener('pointermove',onMove);$('scene').addEventListener('pointerup',onUp);$('scene').addEventListener('pointercancel',onUp);
+
+/* ---------- Δράσεις «Πρόβλεψε» ---------- */
+/* Η μεταβολή (a[3]) είναι μία ρύθμιση ή λίστα βημάτων. run: ξεκινά η κίνηση, cont: συνεχίζει από εκεί που είναι,
+   to/tv/tx/top: πού σταματά, gh: η αρχική καμπύλη μένει για σύγκριση, base: ξεκινά πάλι από τις αρχικές ρυθμίσεις,
+   hq (στις αρχικές): τιμές που δείχνονται με «?» πριν από τη μεταβολή. */
+const stepsOf=a=>Array.isArray(a[3])?a[3]:[a[3]];
+$('acts').innerHTML=activities.map((a,i)=>`<option value="${i}">${i+1}. ${a[0]}</option>`).join('');
+function chgLabel(){const n=stepsOf(activities[+$('acts').value]).length;txt('change','2. Δοκίμασε τη μεταβολή'+(n>1?` (${Math.min(chg+1,n)}/${n})`:''))}
+function activity(){const i=+$('acts').value,a=activities[i];chg=0;txt('task',a[0]);txt('explain',a[4]);$('answer').open=false;$('prev').disabled=i===0;$('nextAct').disabled=i===activities.length-1;chgLabel()}
+const CTL=['run','cont','to','tv','tx','top','gh','base'];
+/* Η κλίμακα του σχήματος χωρά και τις αρχικές ρυθμίσεις και τη μεταβολή, ώστε να συγκρίνονται */
+function apply(which){
+  const a=activities[+$('acts').value],st=stepsOf(a);
+  if(which===2)chg=0;else if(chg>=st.length)chg=0;
+  mode=a[1];const z=a[2].fk||a[2].wk||a[2].kd,L=[{...initial[mode],...(z?SUB[z]:{}),...a[2]}];
+  st.forEach(c=>{const r={...(c.base?L[0]:L[L.length-1]),...c};CTL.forEach(k=>delete r[k]);delete r.hq;if(!c.cont)delete r.t;L.push(r)});
+  const i=which===2?0:chg+1,c=i?st[i-1]:{},t=sim.t,same=c.cont&&JSON.stringify({...p,hq:0,t:0})===JSON.stringify({...L[i-1],hq:0,t:0});
+  playing=false;note='';p={...L[i]};ghosts=c.gh?[{...L[0]}]:[];rescale((a[2].sk?L.slice(1):L).map(q=>{const r={...q};delete r.hq;return r}));setMode(mode,false);
+  if(i){if(c.cont)sim.t=same?t:p.t||stopFrom(st[i-2],L[i-1])||0;delete p.t;chg++;if(c.run||c.cont){sim.stop=stopOf(c);playing=!atEnd()}update()}
+  chgLabel();$('answer').open=false;
+}
+function stopFrom(c,q){if(!c)return 0;const k=p;p=q;const t=stopOf(c);p=k;return t}
+$('acts').onchange=activity;$('setup').onclick=()=>apply(2);$('change').onclick=()=>apply(3);
+$('prev').onclick=()=>{$('acts').selectedIndex--;activity()};$('nextAct').onclick=()=>{$('acts').selectedIndex++;activity()};
+
+/* ---------- Flashcards και εξάσκηση ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],fi=0,flipped=false,missed=[],known=0;
+function flashStart(a=cards){deck=shuffle(a);fi=0;missed=[];known=0;flipped=false;flashShow()}
+function flashShow(){txt('fp',`${Math.min(fi+1,deck.length)}/${deck.length} · Γνωρίζω ${known} · Επανάληψη ${missed.length}`);txt('ft',fi>=deck.length?'Ολοκλήρωσες τις κάρτες!':deck[fi][flipped?1:0]);$('known').disabled=$('miss').disabled=!flipped||fi>=deck.length;$('retry').disabled=!missed.length}
+$('face').onclick=()=>{if(fi<deck.length){flipped=!flipped;flashShow()}};
+function rate(ok){if(!flipped||fi>=deck.length)return;if(ok)known++;else missed.push(deck[fi]);fi++;flipped=false;flashShow()}
+$('known').onclick=()=>rate(true);$('miss').onclick=()=>rate(false);$('all').onclick=()=>flashStart();$('retry').onclick=()=>flashStart(missed);
+const TF=['Σωστό','Λάθος'];
+let quiz=[],qi=0,score=0,answered=false;
+function quizStart(){quiz=shuffle(questions);qi=0;score=0;quizShow()}
+function quizShow(){answered=false;$('nextQ').disabled=true;txt('qp',`${Math.min(qi+1,quiz.length)}/${quiz.length} · Σκορ ${score}`);$('options').innerHTML='';txt('feedback','');if(qi===quiz.length){txt('question',`Τελική βαθμολογία: ${score}/${quiz.length}`);return}const q=quiz[qi];txt('question',q[0]);
+  const opts=q.length===3&&TF.includes(q[1])&&TF.includes(q[2])?TF:shuffle(q.slice(1));
+  opts.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.onclick=()=>{if(answered)return;answered=true;if(a===q[1])score++;Array.from($('options').children).forEach(c=>{c.disabled=true;if(c.dataset.a===q[1])c.classList.add('correct')});if(a!==q[1])b.classList.add('wrong');const f=(a===q[1]?'Σωστά! ':'Σωστή απάντηση: ')+q[1];$('feedback').dataset.raw=f;txt('feedback',f);$('nextQ').disabled=false};$('options').append(b)})}
+$('nextQ').onclick=()=>{qi++;quizShow()};$('restart').onclick=quizStart;
+function tab(id){['experiment','flash','quiz'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('toquiz').onclick=()=>tab('quiz');
+setMode('a');activity();flashStart();quizStart();
+
+</script></body></html>

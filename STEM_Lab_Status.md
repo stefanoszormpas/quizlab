@@ -3,6 +3,7 @@
 | Εργαστήριο | Κατάσταση |
 |---|---|
 | ΚεντρομόλοςLab 01 | Εγκρίθηκε 30/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 56 ερωτήσεις. [Κεντρομόλος δύναμη](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/centripetal-force.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
+| FaradayLab 02 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 32 δράσεις, 40 κάρτες, 87 ερωτήσεις. [Επαγωγή σε κινούμενους αγωγούς](https://stefanoszormpas.github.io/quizlab/physics/grade-c/electromagnetism/moving-conductors.html). Εκκρεμεί δοκιμή Wacom. |
 | WaveLab 03 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 3 διατάξεις, 24 δράσεις, 34 κάρτες, 63 ερωτήσεις. [Στάσιμο κύμα](https://stefanoszormpas.github.io/quizlab/physics/grade-c/waves/standing.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΚυκλικήLab 01 | Εγκρίθηκε 29/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 22 δράσεις, 32 κάρτες, 57 ερωτήσεις. [Ομαλή κυκλική κίνηση](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/circular-motion.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
 | ΒολήLab 01 | Εγκρίθηκε 29/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 24 δράσεις, 34 κάρτες, 64 ερωτήσεις. [Οριζόντια βολή](https://stefanoszormpas.github.io/quizlab/physics/grade-b/mechanics/horizontal-throw.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |

@@ -19,6 +19,7 @@
   python3 shell/build.py gravity                       # → preview/gravitational-field.html
   python3 shell/build.py electric                      # → preview/electric-field.html
   python3 shell/build.py standing                      # → preview/standing.html
+  python3 shell/build.py moving                        # → preview/moving-conductors.html
   python3 shell/build.py compton                       # → preview/compton.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
@@ -448,6 +449,25 @@ LABS = {
             '#c4b5fd': '#7e22ce', '#ffa24d': '#e65100', '#ff6b6b': '#d32f2f', '#ffd477': '#1d5fd1', '#62e4d3': '#0f766e', '#6ee7b7': '#047857',
             '#ffc46b': '#a16207', '#ff9ecf': '#be185d', '#e9b65d': '#b45309', '#2b405b': '#e8edf4', '#cbd5e1': '#334155', '#a8bad1': '#334155',
             '#233c55': '#e1e7ef', '#45607e': '#c3ccd8', '#f3f7ff': '#18263a', '#f472b6': '#db2777', '#94a3b8': '#64748b', '#5b7896': '#8fa3b8',
+        },
+        'patches': [],
+    },
+    'moving': {
+        'src': 'shell/src/moving.html',
+        'out': 'preview/moving-conductors.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (31/12/2026), στο πρότυπο του WaveLab 03: Επαγωγή σε κινούμενους αγωγούς (Τεύχος Β, §7.4–7.6).
+        'css': ['teacher-board.css', 'ext-moving.css'],
+        'js': ['meta-moving.js', 'ext-moving.js', 'teacher-board.js', 'math-moving.js', 'math-render.js'],
+        'actions': 'actions-moving.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: B μωβ, αγωγός χάλκινος, ρεύμα μαύρο, υ μπλε, F πράσινη, δύναμη Laplace κόκκινη, βάρος γκρι,
+        # τριβή ώχρα, R πορτοκαλί, r ροζ, U πετρόλ, ζώνη πεδίου ανοιχτό μωβ.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#e9b65d': '#b45309', '#94a3b8': '#64748b', '#ffa24d': '#e65100', '#ff9ecf': '#be185d',
+            '#ffd477': '#111827', '#6fa8ff': '#1d5fd1', '#6ee7b7': '#047857', '#ff6b6b': '#d32f2f', '#8fa3bd': '#475569', '#ffc46b': '#a16207', '#62e4d3': '#0f766e',
+            '#ff8a80': '#c62828', '#8fb8ff': '#1e50a2', '#7a8ba6': '#8493a6', '#1b1f3d': '#f5effd', '#ff8a3d': '#e65100',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#9aa8b8', '#f3f7ff': '#18263a',
         },
         'patches': [],
     },
