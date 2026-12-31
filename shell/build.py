@@ -20,6 +20,7 @@
   python3 shell/build.py electric                      # → preview/electric-field.html
   python3 shell/build.py standing                      # → preview/standing.html
   python3 shell/build.py moving                        # → preview/moving-conductors.html
+  python3 shell/build.py selfind                       # → preview/self-induction.html
   python3 shell/build.py compton                       # → preview/compton.html
   python3 shell/build.py traveling                     # → preview/traveling.html
   python3 shell/build.py dynamics                      # → preview/dynamics.html
@@ -467,6 +468,25 @@ LABS = {
             '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#e9b65d': '#b45309', '#94a3b8': '#64748b', '#ffa24d': '#e65100', '#ff9ecf': '#be185d',
             '#ffd477': '#111827', '#6fa8ff': '#1d5fd1', '#6ee7b7': '#047857', '#ff6b6b': '#d32f2f', '#8fa3bd': '#475569', '#ffc46b': '#a16207', '#62e4d3': '#0f766e',
             '#ff8a80': '#c62828', '#8fb8ff': '#1e50a2', '#7a8ba6': '#8493a6', '#1b1f3d': '#f5effd', '#ff8a3d': '#e65100',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#9aa8b8', '#f3f7ff': '#18263a',
+        },
+        'patches': [],
+    },
+    'selfind': {
+        'src': 'shell/src/selfind.html',
+        'out': 'preview/self-induction.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (31/12/2026), στο πρότυπο του FaradayLab 02: Αυτεπαγωγή (Τεύχος Β, κεφ. 8).
+        'css': ['teacher-board.css', 'ext-selfind.css'],
+        'js': ['meta-selfind.js', 'ext-selfind.js', 'teacher-board.js', 'math-selfind.js', 'math-render.js'],
+        'actions': 'actions-selfind.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: B και ενέργεια πεδίου μωβ, πηνίο χάλκινο, ρεύμα μαύρο, Eαυτ και F_L κόκκινα, υ μπλε, F πράσινη,
+        # αντιστάτες πορτοκαλί, r και Rπ ροζ, τάσεις πετρόλ, διακόπτης γαλάζιος, λαμπτήρας κίτρινος.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#e9b65d': '#b45309', '#94a3b8': '#64748b', '#ffa24d': '#e65100', '#ff9ecf': '#be185d',
+            '#ffd477': '#111827', '#6fa8ff': '#1d5fd1', '#6ee7b7': '#047857', '#ff6b6b': '#d32f2f', '#8fa3bd': '#475569', '#ffc46b': '#a16207', '#62e4d3': '#0f766e',
+            '#ff8a80': '#c62828', '#8fb8ff': '#1e50a2', '#7a8ba6': '#8493a6', '#33415c': '#dbe3ee', '#ffe27a': '#fbbf24', '#e0b341': '#a16207', '#7dd3fc': '#0369a1', '#86efac': '#15803d',
             '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#9aa8b8', '#f3f7ff': '#18263a',
         },
         'patches': [],

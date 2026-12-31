@@ -110,7 +110,7 @@ html.sl-dark .sl-bar .sl-logo{background:#fff;border-radius:8px;padding:2px 6px}
 .sl-teacher>header{display:none!important}
 .sl-teacher .teacher-main{display:block;position:relative;flex:1;min-height:0;overflow:clip}
 .sl-teacher .teacher-visual{position:absolute;inset:0;display:flex;flex-direction:column;gap:0}
-.sl-teacher .teacher-tools{flex:none;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:4px 6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sl-teacher .teacher-tools{flex:none;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:4px 6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
 .sl-teacher .teacher-tools button{min-height:38px;padding:4px 8px;font-size:13.5px;border-radius:8px;white-space:nowrap}
 .sl-teacher .sl-grp{display:flex;align-items:center;gap:3px;padding-right:6px;margin-right:2px;border-right:1px solid var(--line)}
 .sl-teacher .sl-grp:empty{display:none}
@@ -924,7 +924,7 @@ window.SL_QUIZ_META={
     "$\\alpha = \\dfrac{(5 - 3)\\cdot10}{8} = 2{,}5\\ \\text{m/s}^2$ και $T = m_B(g + \\alpha) = 37{,}5\\ \\text{N}$, ανάμεσα στα δύο βάρη (30 N και 50 N).",
     "$\\alpha = \\dfrac{20}{10} = 2\\ \\text{m/s}^2$ και $T = m_B(g + \\alpha) = 48\\ \\text{N}$ (έλεγχος: $m_A(g - \\alpha) = 48\\ \\text{N}$).",
     "$\\alpha = \\dfrac{m_Ag - m_Bg\\,\\text{ημ}30°}{m_A + m_B} = \\dfrac{40 - 10}{6} = 5\\ \\text{m/s}^2$ και $T = m_A(g - \\alpha) = 20\\ \\text{N}$. Το 3,3 m/s² προκύπτει αν βάλουμε όλο το βάρος του Β αντί για $mg\\,\\text{ημ}\\varphi$.",
-    "$\\alpha = \\dfrac{50 - 24 - 8}{9} = 2\\ \\text{m/s}^2$, $T = m_A(g - \\alpha) = 40\\ \\text{N}$, $\\upsilon = \\alpha t = 6\\ \\text{m/s}$. Η δεύτερη επιλογή αγνοεί την τριβή.",
+    "$\\alpha = \\dfrac{50 - 24 - 8}{9} = 2\\ \\text{m/s}^2$, $T = m_A(g - \\alpha) = 40\\ \\text{N}$, $\\upsilon = \\alpha t = 6\\ \\text{m/s}$. Η τιμή $2{,}9\\ \\text{m/s}^2$ βγαίνει αν αγνοήσουμε την τριβή.",
     "$\\alpha = \\dfrac{30}{6} = 5\\ \\text{m/s}^2$. Το νήμα Α–Β επιταχύνει μόνο το Α: $T_A = 1\\cdot5 = 5\\ \\text{N}$. Το νήμα προς το Γ επιταχύνει τα Α και Β: $T_Γ = 3\\cdot5 = 15\\ \\text{N}$.",
     "$T_1 = 4\\ \\text{N}$ και $T_2 = 3\\ \\text{N}$, κάθετες, με συνισταμένη 5 N. Αυτή εξισορροπεί το βάρος του m′, άρα m′ = 0,5 kg. Το 700 g είναι το λάθος «άθροισμα» 4 + 3.",
     "$T_{στ,max} = 0{,}5\\cdot10 = 5\\ \\text{N} < m_Ag = 40\\ \\text{N}$, άρα ξεκινά. $\\alpha = \\dfrac{40 - 5}{5} = 7\\ \\text{m/s}^2$. Τα 8 m/s² προκύπτουν χωρίς τριβή.",

@@ -69,7 +69,7 @@ ROOMS = [
                 L('Δύναμη Laplace', 'LaplaceLab', 'Ρευματοφόροι αγωγοί, παράλληλοι αγωγοί, πλαίσια και ισορροπία.', (27, 28, 28), PC + 'electromagnetism/laplace.html', 'LaplaceLab'),
                 L('Ηλεκτρομαγνητική επαγωγή', 'FaradayLab', 'Μαγνητική ροή, νόμος Faraday, κανόνας Lenz, μαγνήτης και πηνίο.', (19, 34, 44), PC + 'electromagnetism/faraday.html', 'FaradayLab'),
                 L('Επαγωγή σε κινούμενους αγωγούς', 'FaradayLab 02', 'Ράγες, οριακή ταχύτητα, κινούμενο πλαίσιο, στρεφόμενος αγωγός, δίσκος Faraday.', (32, 40, 87), PC + 'electromagnetism/moving-conductors.html', 'FaradayLab02'),
-                S('Αυτεπαγωγή'),
+                L('Αυτεπαγωγή', 'FaradayLab 03', 'Συντελεστής L, κλείσιμο και άνοιγμα κυκλώματος, ενέργεια πηνίου, παράλληλοι κλάδοι, πηνίο σε ράγες.', (26, 36, 88), PC + 'electromagnetism/self-induction.html', 'FaradayLab03'),
             ]),
             ('Κβαντική φυσική', [
                 L('Φωτοηλεκτρικό φαινόμενο', 'QuantumLab 01', 'Εικονικό φωτοκύτταρο, τάση αποκοπής και γραφικές παραστάσεις.', (13, 33, 39), PC + 'quantum/photoelectric.html', 'QuantumLab01-photoelectric'),
