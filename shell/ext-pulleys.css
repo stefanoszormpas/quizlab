@@ -1,0 +1,71 @@
+/* ---------- ΣτερεόLab 03 — ειδικοί κανόνες για το κοινό κέλυφος ---------- */
+#teacher,#theme{display:none!important}                 /* Teacher Mode και θέμα: στη μπάρα */
+.sl-steps{display:flex;gap:8px;margin-top:2px}
+.sl-steps button{flex:1;min-height:40px;font-weight:750;font-size:18px;touch-action:manipulation;padding:4px}
+/* Δράσεις «Πρόβλεψε» (§3.1) */
+#task{white-space:pre-line;font-size:17px;line-height:1.6}
+#task .sl-predict{margin-top:8px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 8%,transparent);font-weight:650;white-space:normal}
+#explain{font-size:16px;line-height:1.6}
+.sl-playbar button{white-space:nowrap;font-size:15px;padding:6px 4px}
+.sl-teach-btn.active{background:var(--sl-orange,#ff7a00);border-color:var(--sl-orange,#ff7a00)}
+html.sl-light .stage{background:#fff}
+@media (max-width:760px){
+  .modebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .modebar button{white-space:nowrap}
+  .control input[type=range]{height:28px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tools{flex-wrap:wrap}
+}
+.sl-topts strong{display:block;margin-top:8px}
+.sl-topts .buttons{gap:4px}
+html.sl-light .optrow button.active{color:#fff}
+@media (max-width:760px){.optrow button{font-size:13px;padding:6px 6px}}
+/* Τύποι MathJax (§11): ίδιο μέγεθος με το κείμενο γύρω τους */
+.sl-math{display:inline-block;font-size:1.06em;line-height:1;white-space:nowrap}
+/* width/height:auto: το SVG κρατά το δικό του μέγεθος· αλλιώς ο γενικός κανόνας svg{width:100%} το τεντώνει όταν ακολουθεί στίξη (15/12/2026) */
+.sl-math{max-width:100%}
+.sl-math svg{display:inline-block;width:auto;height:auto;max-width:100%;overflow:visible}
+
+.sl-playbar button:disabled{opacity:.4}
+/* Σύρσιμο λαβών στη σκηνή· μόνο οι λαβές δεσμεύουν την αφή, η σελίδα κυλά κανονικά */
+#scene{touch-action:pan-y}
+#controls .small{margin:6px 0 0}
+.metric strong{overflow-wrap:anywhere}
+.metric strong small{font-size:.68em;font-weight:650}
+.metric sub,.small sub{font-size:.7em}
+/* Γραμμή «Δίνονται» στις ερωτήσεις υπολογισμού */
+#given{margin:4px 0 14px;padding:8px 12px;border-left:4px solid var(--sl-orange,#ff7a00);border-radius:6px;background:color-mix(in srgb,#ff7a00 7%,transparent);font-size:15.5px;line-height:1.75;color:inherit}
+/* Σχήμα μέσα στην εκφώνηση */
+.dq-fig .c{stroke-width:2.8}
+.dq-fig{margin:12px auto 4px;max-width:420px}
+.dq-fig svg{width:100%;height:auto;min-height:0}
+.dq-fig .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.dq-fig .d{stroke:currentColor;stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.dq-fig text{fill:currentColor;font-size:15px;font-weight:700;text-anchor:middle}
+.dq-fig text.s{font-size:11px;font-weight:600}
+
+/* Ενδείξεις κάτω από τη σκηνή και ρυθμιστικό με −/+ στην ίδια γραμμή: το πείραμα και οι ρυθμίσεις έχουν ίδιο ύψος */
+#experiment .layout{align-items:start}
+.control:not(.opt){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.control:not(.opt) label{grid-column:1/-1}
+.control:not(.opt) .sl-steps{margin:0}
+.control:not(.opt) .sl-steps button{width:44px;flex:none}
+#metrics{margin:14px 0 0}
+.metric strong{font-size:clamp(17px,1.9vw,21px)}
+.metric{padding:9px 11px}
+/* Πίνακας: στενή κάρτα παραμέτρων */
+#slTctl{width:222px;right:4px;padding:8px}
+#slTctl .sl-tctl-n{font-size:15px}
+#slTctl .sl-tctl-ctl button{width:34px;min-width:34px;padding:0}
+#slTctl .sl-tctl-ctl input{min-width:0}
+
+.metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* Κουμπιά κίνησης κάτω από τη σκηνή (γεγονός, στάσεις) */
+#evbar{margin-top:8px}
+#evbar button:disabled{opacity:.45}
+
+#formula{line-height:1.7}#formula sub{font-size:.7em}
+
+/* Οι ετικέτες των σχημάτων διαβάζονται πάνω από τις γραμμές */
+.dq-fig text{paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
