@@ -89,6 +89,7 @@ ROOMS = [
                 L('Ηλεκτρομαγνητική επαγωγή', 'FaradayLab', 'Μαγνητική ροή, νόμος Faraday, κανόνας Lenz, μαγνήτης και πηνίο.', (19, 34, 44), PC + 'electromagnetism/faraday.html', 'FaradayLab'),
                 L('Επαγωγή σε κινούμενους αγωγούς', 'FaradayLab 02', 'Ράγες, οριακή ταχύτητα, κινούμενο πλαίσιο, στρεφόμενος αγωγός, δίσκος Faraday.', (32, 40, 87), PC + 'electromagnetism/moving-conductors.html', 'FaradayLab02'),
                 L('Αυτεπαγωγή', 'FaradayLab 03', 'Συντελεστής L, κλείσιμο και άνοιγμα κυκλώματος, ενέργεια πηνίου, παράλληλοι κλάδοι, πηνίο σε ράγες.', (26, 36, 88), PC + 'electromagnetism/self-induction.html', 'FaradayLab03'),
+                L('Εναλλασσόμενη τάση και ρεύμα', 'ΕναλλασσόμενοLab', 'Στρεφόμενο πλαίσιο, φάση και χρονικές στιγμές, ενεργές τιμές, ισχύς και θερμότητα, λαμπτήρες και συσκευές.', (29, 34, 104), PC + 'electromagnetism/alternating.html', 'AlternatingLab'),
             ]),
             ('Κβαντική φυσική', [
                 L('Μέλαν σώμα', 'QuantumLab 03', 'Καμπύλη I(λ), νόμος του Wien, ολική ένταση, κλασική πρόβλεψη και κβάντα του Planck.', (23, 36, 78), PC + 'quantum/blackbody.html', 'BlackbodyLab'),
