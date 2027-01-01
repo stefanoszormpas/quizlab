@@ -3,6 +3,7 @@
 | Εργαστήριο | Κατάσταση |
 |---|---|
 | ΚρούσειςLab 01 | Εγκρίθηκε 01/01/2027, δημοσιευμένο στο main, κοινό κέλυφος. 6 διατάξεις, 33 δράσεις, 44 κάρτες, 124 ερωτήσεις. [Κεντρική ελαστική κρούση](https://stefanoszormpas.github.io/quizlab/physics/grade-c/collisions/elastic.html). Εκκρεμεί δοκιμή με γραφίδα Wacom. |
+| ΚρούσειςLab 02 | Εγκρίθηκε 01/01/2027, δημοσιευμένο στο main, κοινό κέλυφος. 7 διατάξεις, 34 δράσεις, 45 κάρτες, 124 ερωτήσεις. [Ανελαστική και πλαστική κρούση, έκρηξη](https://stefanoszormpas.github.io/quizlab/physics/grade-c/collisions/inelastic.html). Εκκρεμεί δοκιμή με γραφίδα Wacom. |
 | ΤαλάντωσηLab 03 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 26 δράσεις, 42 κάρτες, 105 ερωτήσεις. [Κρούσεις με ταλαντωτή](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/collisions.html). Εκκρεμεί δοκιμή με γραφίδα Wacom. |
 | ΤαλάντωσηLab 04 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 5 διατάξεις, 27 δράσεις, 42 κάρτες, 106 ερωτήσεις. [Φθίνουσες και εξαναγκασμένες ταλαντώσεις](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/damped-forced.html). Εκκρεμεί δοκιμή με γραφίδα Wacom. |
 | ΤαλάντωσηLab 02 | Εγκρίθηκε 31/12/2026, δημοσιευμένο στο main, κοινό κέλυφος. 4 διατάξεις, 31 δράσεις, 42 κάρτες, 109 ερωτήσεις. [Ταλαντωτής μάζα–ελατήριο](https://stefanoszormpas.github.io/quizlab/physics/grade-c/oscillations/spring.html). Δοκιμή με γραφίδα Wacom εκκρεμεί. |
