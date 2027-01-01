@@ -24,6 +24,7 @@
   python3 shell/build.py compton                       # → preview/compton.html
   python3 shell/build.py matter                        # → preview/matter.html
   python3 shell/build.py shm                           # → preview/shm.html
+  python3 shell/build.py elastic                       # → preview/elastic.html
   python3 shell/build.py oscoll                        # → preview/oscoll.html
   python3 shell/build.py osdamp                        # → preview/osdamp.html
   python3 shell/build.py spring                        # → preview/spring.html
@@ -467,6 +468,24 @@ LABS = {
         'actions': 'actions-osdamp.json',
         'actions_format': 'global',
         # Ρόλοι χρώματος: x πετρόλ, υ μπλε, Fεπ/U πορτοκαλί, Fαν μωβ, Fδ, ταλαντωτής Β και K πράσινο, E κίτρινο, θερμότητα και ΘΙ κόκκινο, ελατήριο γκρι-μπλε.
+        'palette': {
+            '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
+            '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
+            '#a8bad1': '#334155', '#233c55': '#e1e7ef', '#45607e': '#8fa3b8', '#f3f7ff': '#18263a',
+            '#cbd5e1': '#2b3a52', '#7c8ba1': '#5f6d82', '#eef4fb': '#a9b8cc',
+        },
+        'patches': [],
+    },
+    'elastic': {
+        'src': 'shell/src/elastic.html',
+        'out': 'preview/elastic.html',
+        'subject': 'Φυσική Γ΄ Λυκείου',
+        # Νέο εργαστήριο (01/01/2027), στο πρότυπο του ΤαλάντωσηLab 03: ΚρούσειςLab 01, Κεντρική ελαστική κρούση (Τεύχος Α, κεφ. 1 §1).
+        'css': ['teacher-board.css', 'ext-elastic.css'],
+        'js': ['meta-elastic.js', 'ext-elastic.js', 'teacher-board.js', 'math-elastic.js', 'math-render.js'],
+        'actions': 'actions-elastic.json',
+        'actions_format': 'global',
+        # Ρόλοι χρώματος: Σ₁ μπλε, Σ₂ πράσινο, Σ₃ ή σφαίρα μωβ, δυνάμεις μωβ, βάρος πορτοκαλί, θερμότητα κόκκινο, ελατήριο γκρι-μπλε.
         'palette': {
             '#0b1628': '#ffffff', '#142238': '#ffffff', '#c4b5fd': '#7e22ce', '#ffa24d': '#d9480f', '#6fa8ff': '#1d5fd1', '#1e3a5f': '#dbeafe',
             '#6ee7b7': '#047857', '#ffd477': '#062a5e', '#62e4d3': '#0f766e', '#ff6b6b': '#d32f2f', '#4ade80': '#15803d', '#94a3b8': '#64748b',
