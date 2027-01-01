@@ -1694,7 +1694,7 @@ function restoreTool(){if(prevTool){const t=prevTool;prevTool=null;teacherSelect
    7. ΕΞΑΣΚΗΣΗ — αποτελέσματα /20, ανασκόπηση, ανάλυση ανά ενότητα (§15.7)
    Ο προσαρμογέας (adapter) του εργαστηρίου δίνει τα στοιχεία και τις συναρτήσεις.
    ========================================================================== */
-SL.quizResults=function(ad){
+SL.quizResults=function(ad){window.SL_LINK_ADAPTER=ad;
   const META=window.SL_QUIZ_META&&Array.isArray(window.SL_QUIZ_META.tags)&&window.SL_QUIZ_META.tags.length===ad.bankSize()?window.SL_QUIZ_META:null;
   if(window.SL_QUIZ_META&&!META)console.warn('SL_QUIZ_META: ο αριθμός ετικετών δεν ταιριάζει με την τράπεζα ερωτήσεων — η ανάλυση ανά ενότητα απενεργοποιήθηκε.');
   const KEY='stemlab-best:'+(ad.key||document.title);
@@ -1812,7 +1812,19 @@ function init(){
   try{lab().init&&lab().init()}catch(e){console.error(e)}
   remapInline();
   rerender();
+  openFromLink();
 }
+/* Σύνδεσμος κατευθείαν σε δράση: <εργαστήριο>.html#act-27 ανοίγει τη δράση 27 με τις αρχικές ρυθμίσεις.
+   Χρησιμοποιείται από τη Μελέτη και από τα QR του βιβλίου. Άγνωστος αριθμός: ανοίγει κανονικά το εργαστήριο. */
+function openFromLink(){
+  const m=/^#act-(\d{1,3})$/.exec(location.hash);if(!m)return;
+  if(window.parent!==window)document.querySelectorAll('.sl-bar a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+  const q=window.SL_LINK_ADAPTER;if(!q)return;
+  const t=q.activityTitles?q.activityTitles():[],i=+m[1]-1;
+  if(i<0||(t.length&&i>=t.length))return;
+  try{q.goActivity(i)}catch(e){console.error(e)}
+}
+addEventListener('hashchange',openFromLink);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
